@@ -12,7 +12,11 @@ def sh(cmd, **kw):
 
 # 1. unpack toolkit + project (node_modules is bundled when the dataset was built with --with-node-modules, so no internet is needed)
 if not RS.exists():
-    with tarfile.open(next(Path('/kaggle/input').rglob('*.tar.gz'))) as t: t.extractall(WORK)
+    tars = list(Path('/kaggle/input').rglob('*.tar.gz'))   # Kaggle usually unpacks the archive itself: then the mounted dataset already holds the rs/ folder
+    if tars:
+        with tarfile.open(tars[0]) as t: t.extractall(WORK)
+    else:
+        src = next(p for p in Path('/kaggle/input').rglob('rs') if p.is_dir() and (p / 'tools').exists()); shutil.copytree(src, RS, symlinks=True)
 os.chdir(RS)
 env = dict(os.environ, NODE_USE_ENV_PROXY='1')
 
