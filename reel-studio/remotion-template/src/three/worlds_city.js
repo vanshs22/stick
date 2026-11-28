@@ -49,8 +49,6 @@ function hollowShop(scene, bd, { x0, zc, w, d, h, front, sideM, roofM, night }) 
   // awning and sign over the door, outside
   const aw = sh(new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.08, w - 0.6), mat({ map: canvasTex('awn', 128, 64, (c) => { for (let i = 0; i < 12; i++) { c.fillStyle = i % 2 ? '#F4F1EA' : '#C8372D'; c.fillRect(i * 10.7, 0, 10.7, 64); } }, [1, 1]) }))); aw.position.set(x0 + 0.4, 2.75, zc); aw.rotation.z = -0.28; g.add(aw);
   const sg = document.createElement('canvas'); sg.width = 512; sg.height = 128; { const c = sg.getContext('2d'); c.fillStyle = '#2B2E34'; c.fillRect(0, 0, 512, 128); c.fillStyle = '#F2D27A'; c.font = '900 84px Arial'; c.textAlign = 'center'; c.fillText('BAKERY', 256, 98); } const sp = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 0.8), new THREE.MeshStandardMaterial({ map: new THREE.CanvasTexture(sg), emissive: '#fff', emissiveMap: new THREE.CanvasTexture(sg), emissiveIntensity: night ? 1.2 : 0.2 })); sp.rotation.y = Math.PI / 2; sp.position.set(x0 + 0.02, 3.25, zc); g.add(sp);
-  // shop window beside the door: glass plus bread on a shelf
-  for (const zz of [zc + 2.1, zc - 2.1]) { const gl = new THREE.Mesh(new THREE.PlaneGeometry(1.8, 1.4), new THREE.MeshPhysicalMaterial({ color: '#9ECBE6', transparent: true, opacity: 0.28, roughness: 0.05 })); gl.rotation.y = Math.PI / 2; gl.position.set(x0 + 0.02, 1.35, zz); g.add(gl); }
 }
 export function cityStreet(E, o = {}) {
   const time = o.time || 'day', night = time === 'night', scene = new THREE.Scene(), [top, hor, gnd] = SKY[time] || SKY.day, S = SUN[time] || SUN.day, U = { t: 0 };
