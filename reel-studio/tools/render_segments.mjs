@@ -11,7 +11,7 @@ import { createRequire } from 'node:module';
 import { BROWSER_OPTS } from './lib/pipeline.mjs';
 import { parseShard, pickShard } from './lib/shard.mjs';
 const a = process.argv.slice(2), P = path.resolve(a[0] || '.'), opt = (k, d) => (a.includes(k) ? a[a.indexOf(k) + 1] : d);
-const scale = Number(opt('--scale', 1)), only = opt('--shots', '')?.split(',').filter(Boolean), force = a.includes('--force');
+const every = Math.max(1, Number(opt('--fps-div', 1)) || 1), scale = Number(opt('--scale', 1)), only = opt('--shots', '')?.split(',').filter(Boolean), force = a.includes('--force');
 const R = path.join(P, 'remotion'), req = createRequire(path.join(R, 'package.json'));
 const { bundle } = req('@remotion/bundler'), { renderMedia, selectComposition } = req('@remotion/renderer');
 const TL = JSON.parse(fs.readFileSync(path.join(P, 'data/timeline.json'), 'utf8')), fps = TL.fps, fr = (s) => Math.round(s * fps);
@@ -28,7 +28,7 @@ const rebase = (x, o) => (Array.isArray(x) ? x.map((v) => rebase(v, o)) : x && t
 const hashOf = (s, i) => {
   const t0 = s.start, t1 = s.end, chunks = (TL.captions?.chunks || []).filter((c) => c.t1 > t0 && c.t0 < t1), anchors = Object.fromEntries(Object.entries(s.anchors || {}).map(([k, v]) => [k, +(v - t0).toFixed(3)]));
   const shot = { ...rebase({ ...s, anchors: undefined, props: undefined }, t0), anchors, props: s.props }, uses = s.component === 'RemocnBlock' ? remocnCode : '';
-  return h(shot, rebase(chunks, t0), code, uses, pub, scale, TL.width, TL.height, fps, i === TL.shots.length - 1 ? +(TL.duration - t0).toFixed(3) : +(t1 - t0).toFixed(3));
+  return h(shot, rebase(chunks, t0), code, uses, pub, scale, every, TL.width, TL.height, fps, i === TL.shots.length - 1 ? +(TL.duration - t0).toFixed(3) : +(t1 - t0).toFixed(3));
 };
 const dir = path.join(P, 'renders/segments'); fs.mkdirSync(dir, { recursive: true });
 const plan = TL.shots.map((s, i) => ({ id: s.id, from: fr(s.start), to: (i === TL.shots.length - 1 ? fr(TL.duration) : fr(s.end)) - 1, hash: hashOf(s, i) })).map((p) => ({ ...p, file: path.join(dir, `${p.id}-${p.hash}.mp4`) }));
@@ -40,7 +40,7 @@ if (todo.length) {
   const chromiumOptions = { gl: process.env.REMOTION_GL || undefined }, comp = await selectComposition({ serveUrl, id: 'Reel', inputProps: { captions: true, safeZones: false }, chromiumOptions, ...BROWSER_OPTS });
   for (const p of todo) {
     const tmp = p.file + '.part.mp4';
-    await renderMedia({ composition: comp, serveUrl, codec: 'h264', outputLocation: tmp, inputProps: { captions: true, safeZones: false }, frameRange: [p.from, p.to], muted: true, scale, concurrency: Number(process.env.REMOTION_CONCURRENCY || Math.min(12, Math.max(2, os.cpus().length - 2))), timeoutInMilliseconds: 300000, chromiumOptions, ...BROWSER_OPTS, overwrite: true });
+    await renderMedia({ composition: comp, serveUrl, codec: 'h264', outputLocation: tmp, inputProps: { captions: true, safeZones: false }, frameRange: [p.from, p.to], muted: true, scale, ...(every > 1 ? { everyNthFrame: every } : {}), concurrency: Number(process.env.REMOTION_CONCURRENCY || Math.min(12, Math.max(2, os.cpus().length - 2))), timeoutInMilliseconds: 300000, chromiumOptions, ...BROWSER_OPTS, overwrite: true });
     fs.renameSync(tmp, p.file); console.log(`  ${p.id}: frames ${p.from}-${p.to} -> ${path.basename(p.file)}`);
   }
   console.log(`rendered in ${Math.round((Date.now() - t0) / 1000)} s`);

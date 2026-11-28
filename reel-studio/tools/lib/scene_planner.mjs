@@ -2,6 +2,7 @@
 // Rules come from foundation/playbooks (camera: measured-move-mix, move-envelope-on-the-word, one-take-travels-between-subjects, dissolve-at-place-or-time-change;
 // acting; hook-cta) and skills/reel-director/SCENE-PLANNING.md. Pure functions: same script in, same plan out.
 import { compileStage, checkChoreo } from './choreo.mjs';
+import { simShot } from './world_sim.mjs';
 import { solvePose } from '../../remotion-template/src/three/cinema.js';
 const rnd = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 export const LOCATIONS = {
@@ -12,12 +13,12 @@ const OBJECTS = [  // a noun in the line becomes a hero object (insert shot) whe
   { re: /\bsign\b/i, kind: 'roadsign', city: [-7.2, -3], country: [2.6, -1.8], opts: { text: 'DETOUR', w: 1.6, h: 0.9 } },
   { re: /\bfence\b/i, ins: 'wide', kind: 'plankfence', country: [0, -1.8], opts: { len: 5.5, h: 1.2 } },
   { re: /\bhat\b/i, kind: 'hat3d', country: [0, -1.5], city: [-5.2, -1.5], opts: {} },
-  { re: /\b(car|truck|bus|buses)\b/i, ins: 'wide', kind: 'car', city: [2.0, -4], country: [4.5, -3], opts: { carKind: 'pickup', color: '#C0392B' } },
+  { re: /\b(car|truck|bus|buses)\b/i, ins: 'wide', kind: 'car', city: [3.4, -4], country: [4.5, -3], opts: { carKind: 'pickup', color: '#C0392B' } },
   { re: /\bbench\b/i, kind: 'bench', city: [-7.4, -2], country: [3, -2], opts: { rotY: 1.57 } },
   { re: /\bgate\b/i, ins: 'wide', kind: 'plankfence', country: [0, -2.2], opts: { len: 3.2, h: 1.1 } },
 ];
 const FILL = {   // set dressing that gives foreground / midground / background layers around the stage (the world adds buildings, trees, parked cars)
-  city: [{ kind: 'bin', at: [-6.9, 4.2] }, { kind: 'hydrant', at: [-6.6, -5.5] }, { kind: 'bench', at: [-7.5, -9], opts: { rotY: 1.57 } }, { kind: 'car', at: [2.2, -18], opts: { carKind: 'hatch', color: '#2E6FB5' } }],
+  city: [{ kind: 'bin', at: [-6.9, 4.2] }, { kind: 'hydrant', at: [-6.6, -5.5] }, { kind: 'bench', at: [-7.5, -9], opts: { rotY: 1.57 } }, { kind: 'car', at: [3.4, -18], opts: { carKind: 'hatch', color: '#2E6FB5', rotY: 3.14159 } }],
   country: [{ kind: 'stump', at: [-2.8, 2.6] }, { kind: 'roadsign', at: [3.4, -6], opts: { text: 'FARM', w: 1.2, h: 0.7 } }, { kind: 'plankfence', at: [-9, -6], opts: { len: 7, h: 1 } }],
 };
 const MOOD = { shock: 'shock', calm: 'neutral', sarcastic: 'smug', whisper: 'neutral', curious: 'neutral', fear: 'scared', anger: 'angry', joy: 'happy', surprise: 'shock', sad: 'sad', proud: 'smug', neutral: 'neutral', smug: 'smug', determined: 'determined', worry: 'scared', excited: 'happy' };
@@ -45,6 +46,8 @@ function fitCityCamera(keys, cast, props3d) {
     for (let s = s0, i = 0; i < 7 && !done; i++, s *= 0.9) for (const az of [k.az || 0, (k.az || 0) * 0.6, (k.az || 0) * 0.3, 0, 12, 22, 35]) { let pose; try { pose = solvePose({ framing: k.framing, angle: k.angle, subject: k.subject, az, roll: k.roll, distScale: s }, subj); } catch { done = true; break; } if (ok(pose.pos)) { k.az = +az.toFixed(1); k.distScale = +s.toFixed(2); done = true; break; } }   // keep the lens distance, give up azimuth first
     if (!done) { k.angle = 'high-angle'; } }
 }
+/** sound events that follow the choreography: a rattle is a knock (thud), an opening door is a whoosh, a shock is a pop; each says what happens on screen */
+function sfxOf(st, dur) { const out = []; for (const a of st.actions || []) { const off = +((a.at ?? 0) * dur).toFixed(2); if (a.do === 'rattle') out.push({ type: 'thud', at: 'start', offset: off, gain: 0.5, why: 'the stuck door rattles under his push' }); else if (a.do === 'open') out.push({ type: 'whoosh', at: 'start', offset: off, gain: 0.45, why: 'the door swings open toward the street' }); else if (a.do === 'mood' && a.mood === 'shock') out.push({ type: 'pop', at: 'start', offset: off, gain: 0.45, why: 'the character is shocked: a pop under the bang mark' }); } return out; }
 /** plan the shots: returns { shots, ledger } */
 export function planScenes(script, opts = {}) {
   const lines = script.lines, n = lines.length, shots = [], ledger = []; let prevPlace = null, prevFrame = '', prevAngle = '', sign = 1;
@@ -82,8 +85,8 @@ export function planScenes(script, opts = {}) {
     const trans = purpose === 'reveal' ? { type: 'whip', sound: 'whoosh', why: 'The new thing arrives on the whip so the reveal is a camera move, not a cut' } : { type: 'cut', sound: 'none' };
     const key = wordsOf(l.text)[Math.min(wordsOf(l.text).length - 1, Math.floor(f * wordsOf(l.text).length))];
     shots.push({ id: `S${String(i + 1).padStart(2, '0')}`, line_ids: [l.id], visual_intent: `${purpose} in the ${place === 'city' ? 'city street' : 'country'}: ${why}`, shot_type: '3d-scene', component: 'Stage3D', approach: 'physical-3d', why_renderer: 'The world and the camera tell the story; the sprite actor stands inside it.',
-      props: { world: LOCATIONS[place].world, worldOpts: { time, ink: opts.ink ?? 0.8, ...(st.worldOpts || {}) }, cast, props3d, camera }, anchors: [{ name: 'a0', line: l.id, word: String(key).toLowerCase() }], overlays: [], transition_out: trans });
-    shots.at(-1).choreo = [...notes, ...checkChoreo(shots.at(-1), dur, { roadHalf: place === 'city' ? 4.5 : 0 })]; shots.at(-1)._dur = dur;
+      props: { world: LOCATIONS[place].world, worldOpts: { time, ink: opts.ink ?? 0.8, ...(place === 'city' ? { walkers: [1, 2] } : {}), ...(st.worldOpts || {}) }, cast, props3d, camera }, anchors: [{ name: 'a0', line: l.id, word: String(key).toLowerCase() }], overlays: [], sfx: sfxOf(st, dur), transition_out: trans });
+    shots.at(-1).choreo = [...notes, ...checkChoreo(shots.at(-1), dur, { roadHalf: place === 'city' ? 4.5 : 0 }), ...simShot(shots.at(-1), dur)]; shots.at(-1)._dur = dur;
     ledger.push({ shot: shots.at(-1).id, place, time, purpose, framing: keys[0].framing, angle: keys[0].angle, subject: keys[0].subject, move: `take ${keys.map((k) => k.framing).join(' > ')}`, transition: trans.type, cast: cast.map((c) => c.id).join('+'), hero: obj?.kind || '' });
     prevPlace = place; prevFrame = keys[0].framing; prevAngle = keys[0].angle;
   });

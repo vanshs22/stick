@@ -98,11 +98,12 @@
       "id": "fill_car_3",
       "kind": "car",
       "at": [
-       2.2,
+       3.4,
        -18
       ],
       "carKind": "hatch",
-      "color": "#2E6FB5"
+      "color": "#2E6FB5",
+      "rotY": 3.14159
      },
      {
       "id": "door",
@@ -178,6 +179,7 @@
     }
    ],
    "overlays": [],
+   "sfx": [],
    "transition_out": {
     "type": "cut",
     "sound": "none"
@@ -270,11 +272,12 @@
       "id": "fill_car_3",
       "kind": "car",
       "at": [
-       2.2,
+       3.4,
        -18
       ],
       "carKind": "hatch",
-      "color": "#2E6FB5"
+      "color": "#2E6FB5",
+      "rotY": 3.14159
      },
      {
       "id": "door",
@@ -345,6 +348,22 @@
     }
    ],
    "overlays": [],
+   "sfx": [
+    {
+     "type": "thud",
+     "at": "start",
+     "offset": 1.63,
+     "gain": 0.5,
+     "why": "the stuck door rattles under his push"
+    },
+    {
+     "type": "thud",
+     "at": "start",
+     "offset": 2.68,
+     "gain": 0.5,
+     "why": "the stuck door rattles under his push"
+    }
+   ],
    "transition_out": {
     "type": "cut",
     "sound": "none"
@@ -477,11 +496,12 @@
       "id": "fill_car_3",
       "kind": "car",
       "at": [
-       2.2,
+       3.4,
        -18
       ],
       "carKind": "hatch",
-      "color": "#2E6FB5"
+      "color": "#2E6FB5",
+      "rotY": 3.14159
      },
      {
       "id": "door",
@@ -548,6 +568,7 @@
     }
    ],
    "overlays": [],
+   "sfx": [],
    "transition_out": {
     "type": "cut",
     "sound": "none"
@@ -672,11 +693,12 @@
       "id": "fill_car_3",
       "kind": "car",
       "at": [
-       2.2,
+       3.4,
        -18
       ],
       "carKind": "hatch",
-      "color": "#2E6FB5"
+      "color": "#2E6FB5",
+      "rotY": 3.14159
      },
      {
       "id": "door",
@@ -747,6 +769,15 @@
     }
    ],
    "overlays": [],
+   "sfx": [
+    {
+     "type": "whoosh",
+     "at": "start",
+     "offset": 1.37,
+     "gain": 0.45,
+     "why": "the door swings open toward the street"
+    }
+   ],
    "transition_out": {
     "type": "cut",
     "sound": "none"
@@ -839,11 +870,12 @@
       "id": "fill_car_3",
       "kind": "car",
       "at": [
-       2.2,
+       3.4,
        -18
       ],
       "carKind": "hatch",
-      "color": "#2E6FB5"
+      "color": "#2E6FB5",
+      "rotY": 3.14159
      },
      {
       "id": "door",
@@ -906,6 +938,7 @@
     }
    ],
    "overlays": [],
+   "sfx": [],
    "transition_out": {
     "type": "cut",
     "sound": "none"
