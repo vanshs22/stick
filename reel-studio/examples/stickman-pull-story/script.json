@@ -38,6 +38,12 @@
         "actions": [
           {
             "who": "otto",
+            "do": "carry",
+            "at": 0.0,
+            "item": "cake"
+          },
+          {
+            "who": "otto",
             "do": "walk",
             "to": [
               -5.4,
@@ -112,6 +118,12 @@
           }
         ],
         "actions": [
+          {
+            "who": "otto",
+            "do": "carry",
+            "at": 0.0,
+            "item": "cake"
+          },
           {
             "who": "otto",
             "do": "walk",
@@ -723,6 +735,12 @@
         "actions": [
           {
             "who": "otto",
+            "do": "carry",
+            "at": 0.0,
+            "item": "cake"
+          },
+          {
+            "who": "otto",
             "do": "mood",
             "mood": "curious",
             "at": 0.02
@@ -833,6 +851,12 @@
           }
         ],
         "actions": [
+          {
+            "who": "otto",
+            "do": "carry",
+            "at": 0.0,
+            "item": "cake"
+          },
           {
             "who": "otto",
             "do": "mood",
@@ -1065,6 +1089,12 @@
           }
         ],
         "actions": [
+          {
+            "who": "otto",
+            "do": "carry",
+            "at": 0.0,
+            "item": "cake"
+          },
           {
             "who": "otto",
             "do": "look",

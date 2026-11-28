@@ -2529,9 +2529,9 @@ export const romanFront = (p, key, opts = {}) => {
   // ---- legs ----
   const dress = !!O.dress;
   for (const side of [-1, 1]) {
-    const up = Math.max(0, Math.sin(Math.PI * 2 * (step + (side > 0 ? 0.5 : 0)))) * 30 * (step ? 1 : 0);
-    const hx = cx + side * 16 * u, fx = cx + side * 22 * u, fy = sole - 4 * u - up;
-    p.stroke(curve([hx, hipY], [(hx + fx) / 2 + side * 2 * u, (hipY + fy) / 2], [fx, fy]), 5.8 * u, legCol);
+    const th = Math.PI * 2 * (step + (side > 0 ? 0.5 : 0)), up = Math.max(0, Math.cos(th)) * 26 * (step ? 1 : 0), reach = step ? Math.sin(th) * 24 * u * (0.55 + Math.abs(facing)) : 0;   // stride: the foot swings forward while lifted, then plants and slides back under the body
+    const hx = cx + side * 16 * u, fx = cx + side * 22 * u + reach, fy = sole - 4 * u - up;
+    p.stroke(curve([hx, hipY], [(hx + fx) / 2 + side * 2 * u + (step ? Math.max(0, Math.cos(th)) * 7 * u : 0), (hipY + fy) / 2], [fx, fy]), 5.8 * u, legCol);
     const sandal = O.helmet ? LEATHER : "#5a3b2a";
     p.stroke([[fx - side * 3 * u, fy], [fx + side * 13 * u, fy + 0.5 * u]], 7.5 * u + 3, INK);
     p.stroke([[fx - side * 3 * u, fy], [fx + side * 13 * u, fy + 0.5 * u]], 7.5 * u, sandal);
@@ -2562,6 +2562,7 @@ export const romanFront = (p, key, opts = {}) => {
     }
   };
   const arms = [arm(-1, L), arm(1, R)];
+  if (step) arms.forEach((a, i) => { const pose = i ? R : L; if (pose !== 'hang') return; const sw = Math.sin(Math.PI * 2 * (step + (i ? 0 : 0.5))) * 13 * u * (0.55 + Math.abs(facing)); a.pts[1][0] += sw * 0.5; a.pts[2][0] += sw; a.pts[2][1] -= Math.abs(sw) * 0.12; });   // arms counter-swing the legs
   const drawArm = (a) => {
     p.stroke(curve(a.pts[0], a.pts[1], a.pts[2]), 5.2 * u, armCol);
     const [hx, hy] = a.pts[2];
