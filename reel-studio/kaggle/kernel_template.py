@@ -12,7 +12,7 @@ def sh(cmd, **kw):
 
 # 1. unpack toolkit + project (node_modules is bundled when the dataset was built with --with-node-modules, so no internet is needed)
 if not RS.exists():
-    with tarfile.open(next(IN.glob('*.tar.gz'))) as t: t.extractall(WORK)
+    with tarfile.open(next(Path('/kaggle/input').rglob('*.tar.gz'))) as t: t.extractall(WORK)
 os.chdir(RS)
 env = dict(os.environ, NODE_USE_ENV_PROXY='1')
 
@@ -23,7 +23,7 @@ if not (RS / 'remotion-template/node_modules').exists():
     sh('cd remotion-template && npm ci --no-audit --no-fund')
 
 # 3. probe: which WebGL backend reaches the GPU, is NVENC usable
-sh('node tools/gpu_probe.mjs')
+sh('nvidia-smi -L; nvidia-smi --query-gpu=name,memory.total --format=csv'); sh('node tools/gpu_probe.mjs')
 probe = json.loads((Path.home() / '.reel-studio/gpu-probe.json').read_text())
 gl = probe['recommended_gl']; print('RECOMMENDED GL:', gl, '| GPU rendering:', probe['gpu_rendering'])
 if CFG['probe_only']: sys.exit(0)
