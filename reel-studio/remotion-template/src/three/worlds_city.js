@@ -86,7 +86,7 @@ export function cityStreet(E, o = {}) {
   // driving traffic: two lanes, every car in a lane has the same speed and 21 m between neighbours, so nothing ever overlaps; wheels spin with the distance
   [[-1, -1.35, 5.0], [1, 1.35, 5.6]].forEach(([dir, lx, sp], li) => { ['taxi', 'sedan', 'bus', 'van', 'hatch'].forEach((kd, k) => { const c = buildCar(kd, cols[(k * 3 + li) % cols.length]); c.position.set(lx, 0, 0); c.rotation.y = dir < 0 ? Math.PI : 0; scene.add(c); cars.push({ c, lx, z0: k * 21 + li * 7, dir: -dir, sp, r: kd === 'bus' ? 0.5 : kd === 'van' ? 0.42 : 0.34 }); }); });
   const LOOP = 105;
-  const placeCars = (t) => cars.forEach((k) => { const d = (((k.z0 + k.dir * k.sp * t) % LOOP) + LOOP) % LOOP; k.c.position.z = 25 - d; k.c.userData.wheels?.forEach((wh) => { wh.rotation.x = -k.dir * (k.sp * t) / k.r; }); });
+  const placeCars = (t) => cars.forEach((k) => { const d = (((k.z0 + k.dir * k.sp * t) % LOOP) + LOOP) % LOOP; k.c.position.z = 25 - d; k.c.visible = !(o.clearZ && k.c.position.z > o.clearZ[0] && k.c.position.z < o.clearZ[1]);   /* a shot from across the street clears the lanes in front of the lens */ k.c.userData.wheels?.forEach((wh) => { wh.rotation.x = -k.dir * (k.sp * t) / k.r; }); });
   placeCars(0);
   // pedestrians: low-res toon walkers on the sidewalks, one lane per direction, spaced 6 m or more, 4-frame walk cycle
   const walkers = makeWalkers(scene, RW, SW, night, o.walkers);

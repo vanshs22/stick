@@ -712,6 +712,102 @@
     "only medium shots of the hero"
    ],
    "check": "camera"
+  },
+  {
+   "id": "one-dominant-move-per-shot",
+   "when": "planning the camera of any shot",
+   "do": "One intent per shot: hold (creep only), push, pull or follow. One dominant, monotonic move that lands on the key word; speed peak near 40 percent of the move; no direction reversals; a new angle is a new shot. Camera moving about half the time at 6-12 percent frame width per second.",
+   "parameters": {
+    "moving_share": [
+     0.45,
+     0.7
+    ],
+    "speed_pct_w_per_s": [
+     6,
+     12
+    ],
+    "peak_at": [
+     0.3,
+     0.5
+    ],
+    "max_orbit_deg": 35
+   },
+   "evidence": [
+    {
+     "ref": "camera_logic.py",
+     "note": "refs and kit: moving 0.47-0.70, speed 6-12, peak 0.31-0.42; rejected draft: moving 0.95, speed 18.9, peak 0.71"
+    }
+   ],
+   "anti_patterns": [
+    "keys that alternate sides",
+    "orbiting while the character walks",
+    "moving the whole shot"
+   ],
+   "check": "camera"
+  },
+  {
+   "id": "two-shot-for-interactions",
+   "when": "a character acts on a door, object or partner",
+   "do": "Shoot the interaction from across the street or the far side with a long lens so the person and the thing are in one frame at medium size; never cut the door out of the frame while he pushes or pulls; the action happens within arm reach.",
+   "parameters": {
+    "tele_fov_deg": {
+     "wide": 30,
+     "medium-wide": 22,
+     "medium": 16
+    },
+    "reach_m": 1.0
+   },
+   "evidence": [
+    {
+     "ref": "camera_logic.py",
+     "note": "user review: door action far from the door, door not in frame"
+    }
+   ],
+   "anti_patterns": [
+    "reach from 1.5 m away",
+    "close-up on the face while the door action happens off frame"
+   ],
+   "check": "camera"
+  },
+  {
+   "id": "facing-follows-target",
+   "when": "any character stands, speaks or walks in the shot",
+   "do": "He faces where he walks; standing, he faces his look-at target (door, partner, camera on a direct address). The sprite flips by the target direction on the camera right vector.",
+   "parameters": {},
+   "evidence": [
+    {
+     "ref": "camera_logic.py",
+     "note": "user review: face on the wrong side"
+    }
+   ],
+   "anti_patterns": [
+    "default 3/4 turn for every standing actor"
+   ],
+   "how_by_engine": {
+    "sprite-in-3d": "cast.lookAt [[t, id|camera]]; sprite.faceCamera computes flip and turn"
+   },
+   "check": "acting"
+  },
+  {
+   "id": "walk-speed-from-distance",
+   "when": "a character walks",
+   "do": "Duration = distance / 1.3 m/s (0.9-1.5 natural, never above 1.9). If the line is too short, shorten the path or split the beat; foot phase follows distance.",
+   "parameters": {
+    "speed_m_s": [
+     0.9,
+     1.5
+    ]
+   },
+   "evidence": [
+    {
+     "ref": "camera_logic.py",
+     "note": "user review: irrational walking, glide"
+    }
+   ],
+   "anti_patterns": [
+    "3 m in 1.5 s"
+   ],
+   "check": "logic"
   }
  ]
 }

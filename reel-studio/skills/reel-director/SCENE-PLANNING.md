@@ -81,3 +81,13 @@ Hard rules (enforced by `tools/story_motion_check.mjs`, run it on every storyboa
 5. The camera never sits inside a character or a wall: key distances are fitted (`distScale`), interior shots use `stage.interior` and a camera inside the hollow shop (x -12.8..-7.95).
 Use the density table: a 15-20 s short = 8-12 shots, each 1.2-2.5 s.
 
+## 11. Camera, body and face logic (rewritten after the "unnatural camera, wrong-side faces, door never entered" review)
+Measured in docs/styles/CAMERA-LOGIC-MEASURED.md (`tools/reference/camera_logic.py`). The first Pull moved 95 percent of the time at 19 percent width/s with the speed peak at the end; references and the kit move about half the time at 6-12 percent with the peak at 40 percent.
+1. **One intent per shot** (`stage.camera: {intent: hold|push|pull|follow, subject, framing | from_, to, at, az, inside}`, compiled by `camFromIntent`): `hold` = still plus a 5 percent creep, `push`/`pull` = one framing step landing on the key word, `follow` = the live subject. No az sign flips, no orbit over 35 degrees, no subject hops inside a shot (critic `camera reverses`, `orbits`, `hops`). New angle = new shot (cut).
+2. **Camera side by framing class**: wide, medium-wide, and two-shots of an interaction are shot from ACROSS the street (az 80, long lens 16-30 degrees so a medium stays a medium at 13 m, cars and walkers in the lens line cleared with `worldOpts.clearZ`); close-ups along the sidewalk (az 38); interior shots from inside (az 0-75, camera x inside the shop). Door subjects are turned 90 degrees (planner compensates).
+3. **Interactions need both parties in frame**: the person and the thing (door, partner, object) are in the same shot; reach, push, pull happen within arm reach (1.0 m of the handle; critic).
+4. **Walking**: speed 0.9-1.5 m/s (choreo `compileStage` sets duration = distance / speed; the planner reports a walk that does not fit the real line duration; critic flags running/crawling), stride and foot phase from distance, lead room toward the walking side, the passer-by crosses the whole frame.
+5. **Faces**: every character faces where he walks, else his `lookAt` target (door, partner, camera); the sprite flips by the target direction projected on the camera's right vector, so a face can never point away from the action. Set `lookAt` for every standing actor in the line's cast and with `do: look`.
+6. **Enter means the cut inside** (section 10): the walk continues through the opening, the next shot is inside.
+7. Check order: `plan_scenes` (ledger, choreography, world_sim, walk and reach proofs) -> `check_cinematography` (0 major) -> `story_motion_check` -> stills of every shot -> render -> `camera_logic.py` on the video and compare with the table.
+

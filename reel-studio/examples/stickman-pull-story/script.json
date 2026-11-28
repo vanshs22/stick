@@ -40,25 +40,18 @@
       "who": "otto",
       "do": "walk",
       "to": [
-       -5.2,
-       2.6
+       -5.4,
+       3.9
       ],
-      "at": 0.0,
-      "dur": 0.9
-     },
-     {
-      "who": "otto",
-      "do": "mood",
-      "mood": "worried",
-      "at": 0.7
+      "at": 0.0
      }
     ],
     "cast": [
      {
       "id": "otto",
       "at": [
-       -5.2,
-       4.4
+       -5.4,
+       5.1
       ],
       "pose": [
        [
@@ -76,23 +69,10 @@
      }
     ],
     "camera": {
-     "keys": [
-      {
-       "t": 0,
-       "framing": "medium-close-up",
-       "angle": "eye-level",
-       "subject": "otto",
-       "az": 18
-      },
-      {
-       "t": 1,
-       "framing": "medium",
-       "angle": "eye-level",
-       "subject": "otto",
-       "az": -6
-      }
-     ],
-     "why": "Open close on the courier and the box so the claim is a face and a cake, with the street already moving behind him."
+     "why": "Start close on the courier as he walks into frame carrying the box: the claim is a face and a cake.",
+     "intent": "hold",
+     "subject": "otto",
+     "framing": "medium-wide"
     }
    },
    "delivery": {
@@ -137,11 +117,16 @@
       "who": "otto",
       "do": "walk",
       "to": [
-       -6.3,
-       0.4
+       -6.0,
+       1.0
       ],
-      "at": 0.1,
-      "dur": 0.8
+      "at": 0.0
+     },
+     {
+      "who": "otto",
+      "do": "look",
+      "target": "door",
+      "at": 0.0
      },
      {
       "who": "otto",
@@ -154,8 +139,8 @@
      {
       "id": "otto",
       "at": [
-       -5.2,
-       2.6
+       -5.4,
+       3.9
       ],
       "pose": [
        [
@@ -173,30 +158,10 @@
      }
     ],
     "camera": {
-     "keys": [
-      {
-       "t": 0,
-       "framing": "medium",
-       "angle": "eye-level",
-       "subject": "otto",
-       "az": -30
-      },
-      {
-       "t": 0.55,
-       "framing": "medium-wide",
-       "angle": "eye-level",
-       "subject": "otto",
-       "az": 20
-      },
-      {
-       "t": 1,
-       "framing": "medium-wide",
-       "angle": "eye-level",
-       "subject": "door",
-       "az": 34
-      }
-     ],
-     "why": "Follow him down the sidewalk and arc to the door so we see the distance he has to cover and the target at the end of it."
+     "why": "From across the street so the viewer sees him walk to the door he has to get through.",
+     "intent": "hold",
+     "subject": "otto",
+     "framing": "wide"
     }
    }
   },
@@ -235,9 +200,18 @@
     "actions": [
      {
       "who": "otto",
-      "do": "pose",
-      "pose": "carry",
-      "at": 0
+      "do": "walk",
+      "to": [
+       -7.0,
+       0.35
+      ],
+      "at": 0.0
+     },
+     {
+      "who": "otto",
+      "do": "look",
+      "target": "door",
+      "at": 0.0
      },
      {
       "who": "otto",
@@ -250,8 +224,8 @@
      {
       "id": "otto",
       "at": [
-       -6.3,
-       0.4
+       -6.0,
+       1.0
       ],
       "pose": [
        [
@@ -262,30 +236,26 @@
       "mood": [
        [
         0,
-        "determined"
+        "curious"
        ]
       ],
-      "height": 2.0
+      "height": 2.0,
+      "lookAt": [
+       [
+        0,
+        "door"
+       ]
+      ]
      }
     ],
     "camera": {
-     "keys": [
-      {
-       "t": 0,
-       "framing": "medium-close-up",
-       "angle": "low-angle",
-       "subject": "door",
-       "az": 38
-      },
-      {
-       "t": 1,
-       "framing": "close-up",
-       "angle": "eye-level",
-       "subject": "door",
-       "az": 26
-      }
-     ],
-     "why": "Push in on the sign so the viewer reads the word before the character does."
+     "why": "Push in on the door and its sign so the viewer reads the word before he does.",
+     "intent": "push",
+     "subject": "door",
+     "from_": "medium-wide",
+     "to": "medium-close-up",
+     "at": 0.5,
+     "az": 38
     }
    },
    "delivery": {
@@ -330,12 +300,12 @@
       "who": "otto",
       "do": "pose",
       "pose": "push",
-      "at": 0.12
+      "at": 0.1
      },
      {
       "prop": "door",
       "do": "rattle",
-      "at": 0.15,
+      "at": 0.12,
       "dur": 0.2
      },
      {
@@ -361,8 +331,8 @@
      {
       "id": "otto",
       "at": [
-       -6.3,
-       0.4
+       -7.0,
+       0.35
       ],
       "pose": [
        [
@@ -373,38 +343,23 @@
       "mood": [
        [
         0,
-        "determined"
+        "worried"
        ]
       ],
-      "height": 2.0
+      "height": 2.0,
+      "lookAt": [
+       [
+        0,
+        "door"
+       ]
+      ]
      }
     ],
     "camera": {
-     "why": "Medium on the push, then creep to his face for the second try: the repeat is the joke.",
-     "keys": [
-      {
-       "t": 0,
-       "framing": "wide",
-       "angle": "low-angle",
-       "subject": "door",
-       "az": 24
-      },
-      {
-       "t": 0.6,
-       "framing": "medium-close-up",
-       "angle": "eye-level",
-       "subject": "otto",
-       "az": -8,
-       "distScale": 1.3
-      },
-      {
-       "t": 1,
-       "framing": "close-up",
-       "angle": "eye-level",
-       "subject": "otto",
-       "az": -4
-      }
-     ]
+     "why": "Stay on him while the door refuses him twice: the repeat is the joke.",
+     "intent": "hold",
+     "subject": "otto",
+     "framing": "medium-close-up"
     }
    }
   },
@@ -446,18 +401,36 @@
       "do": "walk",
       "to": [
        -4.9,
-       -1.2
+       -0.2
       ],
-      "at": 0.05,
-      "dur": 0.9
+      "at": 0.0,
+      "speed": 1.1
+     },
+     {
+      "who": "otto",
+      "do": "look",
+      "target": "mabel",
+      "at": 0.45
+     },
+     {
+      "who": "mabel",
+      "do": "mood",
+      "mood": "smug",
+      "at": 0.6
+     },
+     {
+      "who": "otto",
+      "do": "mood",
+      "mood": "annoyed",
+      "at": 0.8
      }
     ],
     "cast": [
      {
       "id": "otto",
       "at": [
-       -6.3,
-       0.4
+       -7.0,
+       0.35
       ],
       "pose": [
        [
@@ -471,7 +444,13 @@
         "frustrated"
        ]
       ],
-      "height": 2.0
+      "height": 2.0,
+      "lookAt": [
+       [
+        0,
+        "door"
+       ]
+      ]
      },
      {
       "id": "mabel",
@@ -480,7 +459,7 @@
       "height": 2.0,
       "at": [
        -4.9,
-       6.0
+       2.4
       ],
       "pose": [
        [
@@ -498,30 +477,10 @@
      }
     ],
     "camera": {
-     "keys": [
-      {
-       "t": 0,
-       "framing": "wide",
-       "angle": "eye-level",
-       "subject": "otto",
-       "az": -38
-      },
-      {
-       "t": 0.5,
-       "framing": "medium-wide",
-       "angle": "eye-level",
-       "subject": "mabel",
-       "az": -30
-      },
-      {
-       "t": 1,
-       "framing": "medium",
-       "angle": "eye-level",
-       "subject": "mabel",
-       "az": -18
-      }
-     ],
-     "why": "Wide enough to see him cross the whole frame, the courier stuck at the door in the background."
+     "why": "Across the street so a man crosses the frame from one side to the other past the stuck courier.",
+     "intent": "hold",
+     "subject": "mabel",
+     "framing": "medium-wide"
     }
    }
   },
@@ -563,16 +522,22 @@
       "do": "walk",
       "to": [
        -4.9,
-       -6.5
+       -2.3
       ],
-      "at": 0.1,
-      "dur": 0.85
+      "at": 0.0,
+      "speed": 1.0
      },
      {
       "who": "mabel",
       "do": "mood",
       "mood": "smug",
       "at": 0.1
+     },
+     {
+      "who": "mabel",
+      "do": "look",
+      "target": "otto",
+      "at": 0.0
      },
      {
       "who": "otto",
@@ -585,8 +550,8 @@
      {
       "id": "otto",
       "at": [
-       -6.3,
-       0.4
+       -7.0,
+       0.35
       ],
       "pose": [
        [
@@ -600,7 +565,13 @@
         "frustrated"
        ]
       ],
-      "height": 2.0
+      "height": 2.0,
+      "lookAt": [
+       [
+        0,
+        "mabel"
+       ]
+      ]
      },
      {
       "id": "mabel",
@@ -609,7 +580,7 @@
       "height": 2.0,
       "at": [
        -4.9,
-       -1.2
+       -0.2
       ],
       "pose": [
        [
@@ -623,34 +594,22 @@
         "smug"
        ]
       ],
-      "speaks": false
+      "speaks": false,
+      "lookAt": [
+       [
+        0,
+        "otto"
+       ]
+      ]
      }
     ],
     "camera": {
-     "keys": [
-      {
-       "t": 0,
-       "framing": "medium-wide",
-       "angle": "eye-level",
-       "subject": "mabel",
-       "az": -26
-      },
-      {
-       "t": 0.6,
-       "framing": "medium",
-       "angle": "eye-level",
-       "subject": "mabel",
-       "az": -14
-      },
-      {
-       "t": 1,
-       "framing": "medium-wide",
-       "angle": "eye-level",
-       "subject": "otto",
-       "az": -6
-      }
-     ],
-     "why": "Stay on the passer-by as he glances back, then drift so the courier sits in the corner of the frame: the look is the line."
+     "why": "Stay on the passer-by as he keeps walking and glances back: the look is the line.",
+     "intent": "push",
+     "subject": "mabel",
+     "from_": "medium-close-up",
+     "to": "close-up",
+     "at": 0.5
     }
    }
   },
@@ -691,38 +650,43 @@
       "who": "otto",
       "do": "mood",
       "mood": "curious",
-      "at": 0.05
-     },
-     {
-      "who": "otto",
-      "do": "walk",
-      "to": [
-       -5.7,
-       0.4
-      ],
-      "at": 0.12,
-      "dur": 0.15
+      "at": 0.02
      },
      {
       "who": "otto",
       "do": "pose",
       "pose": "reach",
-      "at": 0.34
+      "at": 0.1
      },
      {
       "prop": "door",
       "do": "open",
-      "at": 0.45,
-      "dur": 0.4,
+      "at": 0.3,
+      "dur": 0.45,
       "swing": "out"
+     },
+     {
+      "who": "otto",
+      "do": "walk",
+      "to": [
+       -6.1,
+       0.4
+      ],
+      "at": 0.32
+     },
+     {
+      "who": "otto",
+      "do": "mood",
+      "mood": "proud",
+      "at": 0.85
      }
     ],
     "cast": [
      {
       "id": "otto",
       "at": [
-       -6.3,
-       0.4
+       -7.0,
+       0.35
       ],
       "pose": [
        [
@@ -736,37 +700,21 @@
         "worried"
        ]
       ],
-      "height": 2.0
+      "height": 2.0,
+      "lookAt": [
+       [
+        0,
+        "door"
+       ]
+      ]
      }
     ],
     "camera": {
-     "keys": [
-      {
-       "t": 0,
-       "framing": "close-up",
-       "angle": "eye-level",
-       "subject": "otto",
-       "az": -20,
-       "distScale": 1.65
-      },
-      {
-       "t": 0.5,
-       "framing": "medium-wide",
-       "angle": "eye-level",
-       "subject": "door",
-       "az": 52,
-       "distScale": 1.5
-      },
-      {
-       "t": 1,
-       "framing": "medium-wide",
-       "angle": "low-angle",
-       "subject": "otto",
-       "az": 20,
-       "distScale": 1.2
-      }
-     ],
-     "why": "Pull back and arc so the door swings out clear of him: the camera shows the fix, not just says it."
+     "why": "From across the street so the door swings out toward us while he steps back: the fix is visible, door and man together.",
+     "intent": "hold",
+     "subject": "otto",
+     "framing": "medium",
+     "az": 80
     }
    },
    "delivery": {
@@ -814,28 +762,28 @@
       "who": "otto",
       "do": "mood",
       "mood": "proud",
-      "at": 0.1
+      "at": 0.05
      },
      {
       "who": "otto",
       "do": "enter",
       "through": "door",
-      "at": 0.3,
-      "dur": 0.5,
-      "beyond": 0.9
+      "at": 0.0,
+      "beyond": 2.2,
+      "speed": 1.6
      }
     ],
     "cast": [
      {
       "id": "otto",
       "at": [
-       -5.7,
+       -6.1,
        0.4
       ],
       "pose": [
        [
         0,
-        "reach"
+        "carry"
        ]
       ],
       "mood": [
@@ -844,34 +792,20 @@
         "curious"
        ]
       ],
-      "height": 2.0
+      "height": 2.0,
+      "lookAt": [
+       [
+        0,
+        "door"
+       ]
+      ]
      }
     ],
     "camera": {
-     "keys": [
-      {
-       "t": 0,
-       "framing": "medium-wide",
-       "angle": "eye-level",
-       "subject": "door",
-       "az": 30
-      },
-      {
-       "t": 0.5,
-       "framing": "medium",
-       "angle": "eye-level",
-       "subject": "door",
-       "az": 22
-      },
-      {
-       "t": 1,
-       "framing": "medium-wide",
-       "angle": "low-angle",
-       "subject": "door",
-       "az": 12
-      }
-     ],
-     "why": "Follow him in: the camera holds on the open doorway so the viewer sees him cross the threshold and the shop swallow him."
+     "why": "Follow him across the street frame into the doorway: he crosses the threshold and the shop takes him.",
+     "intent": "follow",
+     "subject": "door",
+     "framing": "wide"
     }
    }
   },
@@ -916,31 +850,42 @@
       "who": "otto",
       "do": "walk",
       "to": [
-       -9.7,
+       -10.6,
        0.2
       ],
-      "at": 0.05,
-      "dur": 0.7
+      "at": 0.0
+     },
+     {
+      "who": "otto",
+      "do": "look",
+      "target": "rex",
+      "at": 0.0
+     },
+     {
+      "who": "rex",
+      "do": "look",
+      "target": "otto",
+      "at": 0.0
      },
      {
       "who": "rex",
       "do": "pose",
       "pose": "hold",
-      "at": 0.55
+      "at": 0.5
      },
      {
       "who": "rex",
       "do": "mood",
       "mood": "smug",
-      "at": 0.6
+      "at": 0.55
      }
     ],
     "cast": [
      {
       "id": "otto",
       "at": [
-       -8.62,
-       0.4
+       -9.92,
+       0.3
       ],
       "pose": [
        [
@@ -954,7 +899,13 @@
         "proud"
        ]
       ],
-      "height": 2.0
+      "height": 2.0,
+      "lookAt": [
+       [
+        0,
+        "rex"
+       ]
+      ]
      },
      {
       "id": "rex",
@@ -977,37 +928,23 @@
         "neutral"
        ]
       ],
-      "speaks": false
+      "speaks": false,
+      "lookAt": [
+       [
+        0,
+        "otto"
+       ]
+      ]
      }
     ],
     "camera": {
-     "keys": [
-      {
-       "t": 0,
-       "framing": "wide",
-       "angle": "eye-level",
-       "subject": "rex",
-       "az": 72,
-       "distScale": 0.45
-      },
-      {
-       "t": 0.6,
-       "framing": "medium",
-       "angle": "eye-level",
-       "subject": "rex",
-       "az": 66,
-       "distScale": 0.7
-      },
-      {
-       "t": 1,
-       "framing": "medium",
-       "angle": "eye-level",
-       "subject": "rex",
-       "az": 60,
-       "distScale": 0.62
-      }
-     ],
-     "why": "Cut inside: the courier crosses the room toward a cashier who was ready the whole time, so the joke lands on the pen."
+     "why": "Cut inside, looking back out toward the door: the courier crosses the room to a cashier who was ready the whole time.",
+     "intent": "hold",
+     "subject": "rex",
+     "framing": "medium-close-up",
+     "az": 0,
+     "ds": 1.0,
+     "inside": true
     },
     "interior": true
    },
@@ -1055,6 +992,12 @@
     "actions": [
      {
       "who": "otto",
+      "do": "look",
+      "target": "camera",
+      "at": 0.0
+     },
+     {
+      "who": "otto",
       "do": "pose",
       "pose": "point",
       "at": 0.45
@@ -1070,7 +1013,7 @@
      {
       "id": "otto",
       "at": [
-       -9.7,
+       -10.6,
        0.2
       ],
       "pose": [
@@ -1085,7 +1028,13 @@
         "proud"
        ]
       ],
-      "height": 2.0
+      "height": 2.0,
+      "lookAt": [
+       [
+        0,
+        "camera"
+       ]
+      ]
      },
      {
       "id": "rex",
@@ -1108,29 +1057,24 @@
         "happy"
        ]
       ],
-      "speaks": false
+      "speaks": false,
+      "lookAt": [
+       [
+        0,
+        "otto"
+       ]
+      ]
      }
     ],
     "camera": {
-     "keys": [
-      {
-       "t": 0,
-       "framing": "medium-close-up",
-       "angle": "eye-level",
-       "subject": "otto",
-       "az": 75,
-       "distScale": 0.5
-      },
-      {
-       "t": 1,
-       "framing": "close-up",
-       "angle": "eye-level",
-       "subject": "otto",
-       "az": 68,
-       "distScale": 0.6
-      }
-     ],
-     "why": "A calm push on the courier at the counter while the question is asked, the last frame on him looking at us."
+     "why": "A calm push on the courier at the counter while the question is asked, the last frame on him looking at us.",
+     "intent": "push",
+     "subject": "otto",
+     "from_": "medium",
+     "to": "medium-close-up",
+     "inside": true,
+     "az": 75,
+     "ds": 0.58
     },
     "interior": true
    },
