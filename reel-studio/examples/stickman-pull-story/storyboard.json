@@ -6,7 +6,7 @@
    "line_ids": [
     "L01"
    ],
-   "visual_intent": "hook in the city street: Open wide on the door so the viewer knows the goal, then follow the courier in and push onto his face at the word six.",
+   "visual_intent": "hook in the city street: Open close on the courier and the box so the claim is a face and a cake, with the street already moving behind him.",
    "shot_type": "3d-scene",
    "component": "Stage3D",
    "approach": "physical-3d",
@@ -19,7 +19,8 @@
      "walkers": [
       1,
       2
-     ]
+     ],
+     "hollow": true
     },
     "cast": [
      {
@@ -28,8 +29,8 @@
       "char": "otto",
       "height": 2,
       "at": [
-       -4.9,
-       3.4
+       -5.2,
+       4.4
       ],
       "pose": [
        [
@@ -41,6 +42,10 @@
        [
         0,
         "determined"
+       ],
+       [
+        1.12,
+        "worried"
        ]
       ],
       "speaks": false,
@@ -51,16 +56,182 @@
       "path": [
        [
         0,
-        -4.9,
-        3.4
+        -5.2,
+        4.4
        ],
        [
-        0.51,
-        -4.9,
-        3.4
+        1.44,
+        -5.2,
+        2.6
+       ]
+      ]
+     }
+    ],
+    "props3d": [
+     {
+      "id": "fill_bin_0",
+      "kind": "bin",
+      "at": [
+       -6.9,
+       4.2
+      ]
+     },
+     {
+      "id": "fill_hydrant_1",
+      "kind": "hydrant",
+      "at": [
+       -6.6,
+       -5.5
+      ]
+     },
+     {
+      "id": "fill_bench_2",
+      "kind": "bench",
+      "at": [
+       -7.5,
+       -9
+      ],
+      "rotY": 1.57
+     },
+     {
+      "id": "fill_car_3",
+      "kind": "car",
+      "at": [
+       3.4,
+       -18
+      ],
+      "carKind": "hatch",
+      "color": "#2E6FB5",
+      "rotY": 3.14159
+     },
+     {
+      "id": "door",
+      "kind": "shopdoor",
+      "at": [
+       -7.72,
+       0
+      ],
+      "face": 1,
+      "swing": "out",
+      "sign": "PULL"
+     }
+    ],
+    "camera": {
+     "framing": "medium-close-up",
+     "angle": "eye-level",
+     "subject": "otto",
+     "focus": {
+      "target": "otto",
+      "aperture": 0.0015
+     },
+     "constraints": [
+      "subject stays in the safe frame",
+      "camera never inside a prop or the ground"
+     ],
+     "movement": {
+      "type": "take",
+      "duration": "shot",
+      "why": "Open close on the courier and the box so the claim is a face and a cake, with the street already moving behind him. (line L01, key word at 75% of the line)",
+      "keys": [
+       {
+        "t": 0,
+        "framing": "medium-close-up",
+        "angle": "eye-level",
+        "subject": "otto",
+        "az": 5.4,
+        "distScale": 1.3
+       },
+       {
+        "t": 1,
+        "framing": "medium",
+        "angle": "eye-level",
+        "subject": "otto",
+        "az": -6,
+        "distScale": 1
+       }
+      ]
+     }
+    }
+   },
+   "anchors": [
+    {
+     "name": "a0",
+     "line": "L01",
+     "word": "job"
+    }
+   ],
+   "overlays": [],
+   "sfx": [],
+   "transition_out": {
+    "type": "cut",
+    "sound": "none"
+   }
+  },
+  {
+   "id": "S02",
+   "line_ids": [
+    "L02"
+   ],
+   "visual_intent": "establish in the city street: Follow him down the sidewalk and arc to the door so we see the distance he has to cover and the target at the end of it.",
+   "shot_type": "3d-scene",
+   "component": "Stage3D",
+   "approach": "physical-3d",
+   "why_renderer": "The world and the camera tell the story; the sprite actor stands inside it.",
+   "props": {
+    "world": "city-street",
+    "worldOpts": {
+     "time": "golden",
+     "ink": 0.8,
+     "walkers": [
+      1,
+      2
+     ],
+     "hollow": true
+    },
+    "cast": [
+     {
+      "id": "otto",
+      "kind": "sprite",
+      "char": "otto",
+      "height": 2,
+      "at": [
+       -5.2,
+       2.6
+      ],
+      "pose": [
+       [
+        0,
+        "carry"
+       ]
+      ],
+      "mood": [
+       [
+        0,
+        "determined"
        ],
        [
-        3.07,
+        2.54,
+        "curious"
+       ]
+      ],
+      "speaks": false,
+      "gaze": [
+       0.4,
+       0
+      ],
+      "path": [
+       [
+        0,
+        -5.2,
+        2.6
+       ],
+       [
+        0.32,
+        -5.2,
+        2.6
+       ],
+       [
+        2.86,
         -6.3,
         0.4
        ]
@@ -115,22 +286,12 @@
       "face": 1,
       "swing": "out",
       "sign": "PULL"
-     },
-     {
-      "id": "parcel",
-      "kind": "parcelbox",
-      "follow": {
-       "id": "otto",
-       "dx": 0,
-       "dy": 0.95,
-       "dz": 0.42
-      }
      }
     ],
     "camera": {
-     "framing": "wide",
-     "angle": "high-angle",
-     "subject": "door",
+     "framing": "medium",
+     "angle": "eye-level",
+     "subject": "otto",
      "focus": {
       "target": "otto",
       "aperture": 0.0015
@@ -142,18 +303,19 @@
      "movement": {
       "type": "take",
       "duration": "shot",
-      "why": "Open wide on the door so the viewer knows the goal, then follow the courier in and push onto his face at the word six. (line L01, key word at 25% of the line)",
+      "why": "Follow him down the sidewalk and arc to the door so we see the distance he has to cover and the target at the end of it. (line L02, key word at 31% of the line)",
       "keys": [
        {
         "t": 0,
-        "framing": "wide",
-        "angle": "high-angle",
-        "subject": "door",
-        "az": -22
+        "framing": "medium",
+        "angle": "eye-level",
+        "subject": "otto",
+        "az": -30,
+        "distScale": 1
        },
        {
         "t": 0.55,
-        "framing": "medium",
+        "framing": "medium-wide",
         "angle": "eye-level",
         "subject": "otto",
         "az": 0,
@@ -161,11 +323,11 @@
        },
        {
         "t": 1,
-        "framing": "medium",
-        "angle": "low-angle",
-        "subject": "otto",
-        "az": 0,
-        "distScale": 1
+        "framing": "medium-wide",
+        "angle": "eye-level",
+        "subject": "door",
+        "az": 34,
+        "distScale": 0.59
        }
       ]
      }
@@ -174,8 +336,8 @@
    "anchors": [
     {
      "name": "a0",
-     "line": "L01",
-     "word": "get"
+     "line": "L02",
+     "word": "cake"
     }
    ],
    "overlays": [],
@@ -186,11 +348,11 @@
    }
   },
   {
-   "id": "S02",
+   "id": "S03",
    "line_ids": [
-    "L02"
+    "L03"
    ],
-   "visual_intent": "explain in the city street: Low, close push on the pushing hand and the sign so the viewer reads PULL and sees the door refuse him.",
+   "visual_intent": "explain in the city street: Push in on the sign so the viewer reads the word before the character does.",
    "shot_type": "3d-scene",
    "component": "Stage3D",
    "approach": "physical-3d",
@@ -203,7 +365,8 @@
      "walkers": [
       1,
       2
-     ]
+     ],
+     "hollow": true
     },
     "cast": [
      {
@@ -221,7 +384,165 @@
         "carry"
        ],
        [
-        1.45,
+        0,
+        "carry"
+       ]
+      ],
+      "mood": [
+       [
+        0,
+        "determined"
+       ],
+       [
+        1.31,
+        "worried"
+       ]
+      ],
+      "speaks": false,
+      "gaze": [
+       0.4,
+       0
+      ]
+     }
+    ],
+    "props3d": [
+     {
+      "id": "fill_bin_0",
+      "kind": "bin",
+      "at": [
+       -6.9,
+       4.2
+      ]
+     },
+     {
+      "id": "fill_hydrant_1",
+      "kind": "hydrant",
+      "at": [
+       -6.6,
+       -5.5
+      ]
+     },
+     {
+      "id": "fill_bench_2",
+      "kind": "bench",
+      "at": [
+       -7.5,
+       -9
+      ],
+      "rotY": 1.57
+     },
+     {
+      "id": "fill_car_3",
+      "kind": "car",
+      "at": [
+       3.4,
+       -18
+      ],
+      "carKind": "hatch",
+      "color": "#2E6FB5",
+      "rotY": 3.14159
+     },
+     {
+      "id": "door",
+      "kind": "shopdoor",
+      "at": [
+       -7.72,
+       0
+      ],
+      "face": 1,
+      "swing": "out",
+      "sign": "PULL"
+     }
+    ],
+    "camera": {
+     "framing": "medium-close-up",
+     "angle": "low-angle",
+     "subject": "door",
+     "focus": {
+      "target": "otto",
+      "aperture": 0.0015
+     },
+     "constraints": [
+      "subject stays in the safe frame",
+      "camera never inside a prop or the ground"
+     ],
+     "movement": {
+      "type": "take",
+      "duration": "shot",
+      "why": "Push in on the sign so the viewer reads the word before the character does. (line L03, key word at 80% of the line)",
+      "keys": [
+       {
+        "t": 0,
+        "framing": "medium-close-up",
+        "angle": "low-angle",
+        "subject": "door",
+        "az": 38,
+        "distScale": 1.17
+       },
+       {
+        "t": 1,
+        "framing": "close-up",
+        "angle": "eye-level",
+        "subject": "door",
+        "az": 35,
+        "distScale": 1.65
+       }
+      ]
+     }
+    }
+   },
+   "anchors": [
+    {
+     "name": "a0",
+     "line": "L03",
+     "word": "pull"
+    }
+   ],
+   "overlays": [],
+   "sfx": [],
+   "transition_out": {
+    "type": "cut",
+    "sound": "none"
+   }
+  },
+  {
+   "id": "S04",
+   "line_ids": [
+    "L04"
+   ],
+   "visual_intent": "explain in the city street: Medium on the push, then creep to his face for the second try: the repeat is the joke.",
+   "shot_type": "3d-scene",
+   "component": "Stage3D",
+   "approach": "physical-3d",
+   "why_renderer": "The world and the camera tell the story; the sprite actor stands inside it.",
+   "props": {
+    "world": "city-street",
+    "worldOpts": {
+     "time": "golden",
+     "ink": 0.8,
+     "walkers": [
+      1,
+      2
+     ],
+     "hollow": true
+    },
+    "cast": [
+     {
+      "id": "otto",
+      "kind": "sprite",
+      "char": "otto",
+      "height": 2,
+      "at": [
+       -6.3,
+       0.4
+      ],
+      "pose": [
+       [
+        0,
+        "carry"
+       ],
+       [
+        0.21,
         "push"
        ]
       ],
@@ -231,8 +552,12 @@
         "determined"
        ],
        [
-        1.99,
+        0.61,
         "annoyed"
+       ],
+       [
+        1.22,
+        "frustrated"
        ]
       ],
       "speaks": false,
@@ -290,15 +615,15 @@
       "swing": "out",
       "sign": "PULL",
       "rattle": [
-       2.68,
-       0.4344
+       1.04,
+       0.43535714285714283
       ]
      }
     ],
     "camera": {
-     "framing": "medium",
-     "angle": "low-angle",
-     "subject": "otto",
+     "framing": "wide",
+     "angle": "high-angle",
+     "subject": "door",
      "focus": {
       "target": "otto",
       "aperture": 0.0015
@@ -310,31 +635,30 @@
      "movement": {
       "type": "take",
       "duration": "shot",
-      "why": "Low, close push on the pushing hand and the sign so the viewer reads PULL and sees the door refuse him. (line L02, key word at 50% of the line)",
+      "why": "Medium on the push, then creep to his face for the second try: the repeat is the joke. (line L04, key word at 50% of the line)",
       "keys": [
        {
         "t": 0,
-        "framing": "medium",
-        "angle": "low-angle",
-        "subject": "otto",
-        "az": 24,
-        "distScale": 1
+        "framing": "wide",
+        "angle": "high-angle",
+        "subject": "door",
+        "az": 24
        },
        {
-        "t": 0.45,
-        "framing": "medium-close-up",
-        "angle": "eye-level",
-        "subject": "otto",
-        "az": 14,
-        "distScale": 1.3
-       },
-       {
-        "t": 1,
+        "t": 0.6,
         "framing": "medium-close-up",
         "angle": "eye-level",
         "subject": "otto",
         "az": -8,
         "distScale": 1.3
+       },
+       {
+        "t": 1,
+        "framing": "close-up",
+        "angle": "eye-level",
+        "subject": "otto",
+        "az": -4,
+        "distScale": 1.65
        }
       ]
      }
@@ -343,8 +667,8 @@
    "anchors": [
     {
      "name": "a0",
-     "line": "L02",
-     "word": "pull"
+     "line": "L04",
+     "word": "pushed"
     }
    ],
    "overlays": [],
@@ -352,14 +676,14 @@
     {
      "type": "thud",
      "at": "start",
-     "offset": 1.63,
+     "offset": 0.26,
      "gain": 0.5,
      "why": "the stuck door rattles under his push"
     },
     {
      "type": "thud",
      "at": "start",
-     "offset": 2.68,
+     "offset": 1.04,
      "gain": 0.5,
      "why": "the stuck door rattles under his push"
     }
@@ -370,11 +694,11 @@
    }
   },
   {
-   "id": "S03",
+   "id": "S05",
    "line_ids": [
-    "L03"
+    "L05"
    ],
-   "visual_intent": "explain in the city street: Start on the sign, drift to the courier, then follow the passer-by out of frame so his slow walk is the joke.",
+   "visual_intent": "explain in the city street: Wide enough to see him cross the whole frame, the courier stuck at the door in the background.",
    "shot_type": "3d-scene",
    "component": "Stage3D",
    "approach": "physical-3d",
@@ -387,7 +711,8 @@
      "walkers": [
       1,
       2
-     ]
+     ],
+     "hollow": true
     },
     "cast": [
      {
@@ -408,15 +733,7 @@
       "mood": [
        [
         0,
-        "annoyed"
-       ],
-       [
-        1.9,
         "frustrated"
-       ],
-       [
-        3.32,
-        "worried"
        ]
       ],
       "speaks": false,
@@ -437,31 +754,31 @@
       "mood": [
        [
         0,
-        "smug"
+        "neutral"
        ]
       ],
       "speaks": false,
       "char": "mabel",
       "id": "mabel",
       "at": [
-       -4.6,
-       4.2
+       -4.9,
+       6
       ],
       "path": [
        [
         0,
-        -4.6,
-        4.2
+        -4.9,
+        6
        ],
        [
-        0.19,
-        -4.6,
-        4.2
+        0.12,
+        -4.9,
+        6
        ],
        [
-        4.46,
-        -4.6,
-        -4
+        2.33,
+        -4.9,
+        -1.2
        ]
       ]
      }
@@ -516,9 +833,9 @@
      }
     ],
     "camera": {
-     "framing": "medium-close-up",
+     "framing": "wide",
      "angle": "eye-level",
-     "subject": "door",
+     "subject": "otto",
      "focus": {
       "target": "otto",
       "aperture": 0.0015
@@ -530,30 +847,30 @@
      "movement": {
       "type": "take",
       "duration": "shot",
-      "why": "Start on the sign, drift to the courier, then follow the passer-by out of frame so his slow walk is the joke. (line L03, key word at 45% of the line)",
+      "why": "Wide enough to see him cross the whole frame, the courier stuck at the door in the background. (line L05, key word at 80% of the line)",
       "keys": [
        {
         "t": 0,
-        "framing": "medium-close-up",
-        "angle": "eye-level",
-        "subject": "door",
-        "az": 32,
-        "distScale": 1.05
-       },
-       {
-        "t": 0.35,
-        "framing": "medium",
+        "framing": "wide",
         "angle": "eye-level",
         "subject": "otto",
-        "az": -6,
+        "az": 0,
         "distScale": 1
        },
        {
-        "t": 0.8,
+        "t": 0.5,
         "framing": "medium-wide",
         "angle": "eye-level",
         "subject": "mabel",
-        "az": -26,
+        "az": -18,
+        "distScale": 1
+       },
+       {
+        "t": 1,
+        "framing": "medium",
+        "angle": "eye-level",
+        "subject": "mabel",
+        "az": -18,
         "distScale": 1
        }
       ]
@@ -563,7 +880,7 @@
    "anchors": [
     {
      "name": "a0",
-     "line": "L03",
+     "line": "L05",
      "word": "slowly"
     }
    ],
@@ -575,11 +892,11 @@
    }
   },
   {
-   "id": "S04",
+   "id": "S06",
    "line_ids": [
-    "L04"
+    "L06"
    ],
-   "visual_intent": "payoff in the city street: Show the reach, pull back and arc to see the door swing out clear of him, then follow him to the threshold.",
+   "visual_intent": "explain in the city street: Stay on the passer-by as he glances back, then drift so the courier sits in the corner of the frame: the look is the line.",
    "shot_type": "3d-scene",
    "component": "Stage3D",
    "approach": "physical-3d",
@@ -592,7 +909,214 @@
      "walkers": [
       1,
       2
-     ]
+     ],
+     "hollow": true
+    },
+    "cast": [
+     {
+      "id": "otto",
+      "kind": "sprite",
+      "char": "otto",
+      "height": 2,
+      "at": [
+       -6.3,
+       0.4
+      ],
+      "pose": [
+       [
+        0,
+        "carry"
+       ]
+      ],
+      "mood": [
+       [
+        0,
+        "frustrated"
+       ],
+       [
+        1.05,
+        "worried"
+       ]
+      ],
+      "speaks": false,
+      "gaze": [
+       0.4,
+       0
+      ]
+     },
+     {
+      "kind": "sprite",
+      "height": 2,
+      "pose": [
+       [
+        0,
+        "idle"
+       ]
+      ],
+      "mood": [
+       [
+        0,
+        "smug"
+       ],
+       [
+        0.21,
+        "smug"
+       ]
+      ],
+      "speaks": false,
+      "char": "mabel",
+      "id": "mabel",
+      "at": [
+       -4.9,
+       -1.2
+      ],
+      "path": [
+       [
+        0,
+        -4.9,
+        -1.2
+       ],
+       [
+        0.21,
+        -4.9,
+        -1.2
+       ],
+       [
+        2,
+        -4.9,
+        -6.5
+       ]
+      ]
+     }
+    ],
+    "props3d": [
+     {
+      "id": "fill_bin_0",
+      "kind": "bin",
+      "at": [
+       -6.9,
+       4.2
+      ]
+     },
+     {
+      "id": "fill_hydrant_1",
+      "kind": "hydrant",
+      "at": [
+       -6.6,
+       -5.5
+      ]
+     },
+     {
+      "id": "fill_bench_2",
+      "kind": "bench",
+      "at": [
+       -7.5,
+       -9
+      ],
+      "rotY": 1.57
+     },
+     {
+      "id": "fill_car_3",
+      "kind": "car",
+      "at": [
+       3.4,
+       -18
+      ],
+      "carKind": "hatch",
+      "color": "#2E6FB5",
+      "rotY": 3.14159
+     },
+     {
+      "id": "door",
+      "kind": "shopdoor",
+      "at": [
+       -7.72,
+       0
+      ],
+      "face": 1,
+      "swing": "out",
+      "sign": "PULL"
+     }
+    ],
+    "camera": {
+     "framing": "medium-wide",
+     "angle": "eye-level",
+     "subject": "mabel",
+     "focus": {
+      "target": "otto",
+      "aperture": 0.0015
+     },
+     "constraints": [
+      "subject stays in the safe frame",
+      "camera never inside a prop or the ground"
+     ],
+     "movement": {
+      "type": "take",
+      "duration": "shot",
+      "why": "Stay on the passer-by as he glances back, then drift so the courier sits in the corner of the frame: the look is the line. (line L06, key word at 80% of the line)",
+      "keys": [
+       {
+        "t": 0,
+        "framing": "medium-wide",
+        "angle": "eye-level",
+        "subject": "mabel",
+        "az": -26,
+        "distScale": 1
+       },
+       {
+        "t": 0.6,
+        "framing": "medium",
+        "angle": "eye-level",
+        "subject": "mabel",
+        "az": -14,
+        "distScale": 1
+       },
+       {
+        "t": 1,
+        "framing": "medium-wide",
+        "angle": "eye-level",
+        "subject": "otto",
+        "az": -6,
+        "distScale": 1
+       }
+      ]
+     }
+    }
+   },
+   "anchors": [
+    {
+     "name": "a0",
+     "line": "L06",
+     "word": "before"
+    }
+   ],
+   "overlays": [],
+   "sfx": [],
+   "transition_out": {
+    "type": "cut",
+    "sound": "none"
+   }
+  },
+  {
+   "id": "S07",
+   "line_ids": [
+    "L07"
+   ],
+   "visual_intent": "explain in the city street: Pull back and arc so the door swings out clear of him: the camera shows the fix, not just says it.",
+   "shot_type": "3d-scene",
+   "component": "Stage3D",
+   "approach": "physical-3d",
+   "why_renderer": "The world and the camera tell the story; the sprite actor stands inside it.",
+   "props": {
+    "world": "city-street",
+    "worldOpts": {
+     "time": "golden",
+     "ink": 0.8,
+     "walkers": [
+      1,
+      2
+     ],
+     "hollow": true
     },
     "cast": [
      {
@@ -610,7 +1134,7 @@
         "carry"
        ],
        [
-        0.69,
+        0.54,
         "reach"
        ]
       ],
@@ -620,12 +1144,8 @@
         "worried"
        ],
        [
-        0.24,
+        0.08,
         "curious"
-       ],
-       [
-        2.94,
-        "proud"
        ]
       ],
       "speaks": false,
@@ -640,23 +1160,205 @@
         0.4
        ],
        [
-        1.18,
+        0.19,
         -6.3,
         0.4
        ],
        [
-        1.77,
-        -5.6,
+        0.49,
+        -5.7,
+        0.4
+       ]
+      ],
+      "flip": false
+     }
+    ],
+    "props3d": [
+     {
+      "id": "fill_bin_0",
+      "kind": "bin",
+      "at": [
+       -6.9,
+       4.2
+      ]
+     },
+     {
+      "id": "fill_hydrant_1",
+      "kind": "hydrant",
+      "at": [
+       -6.6,
+       -5.5
+      ]
+     },
+     {
+      "id": "fill_bench_2",
+      "kind": "bench",
+      "at": [
+       -7.5,
+       -9
+      ],
+      "rotY": 1.57
+     },
+     {
+      "id": "fill_car_3",
+      "kind": "car",
+      "at": [
+       3.4,
+       -18
+      ],
+      "carKind": "hatch",
+      "color": "#2E6FB5",
+      "rotY": 3.14159
+     },
+     {
+      "id": "door",
+      "kind": "shopdoor",
+      "at": [
+       -7.72,
+       0
+      ],
+      "face": 1,
+      "swing": "out",
+      "sign": "PULL",
+      "open": [
+       0.72,
+       0.6400000000000001
+      ]
+     }
+    ],
+    "camera": {
+     "framing": "close-up",
+     "angle": "eye-level",
+     "subject": "otto",
+     "focus": {
+      "target": "otto",
+      "aperture": 0.0015
+     },
+     "constraints": [
+      "subject stays in the safe frame",
+      "camera never inside a prop or the ground"
+     ],
+     "movement": {
+      "type": "take",
+      "duration": "shot",
+      "why": "Pull back and arc so the door swings out clear of him: the camera shows the fix, not just says it. (line L07, key word at 75% of the line)",
+      "keys": [
+       {
+        "t": 0,
+        "framing": "close-up",
+        "angle": "eye-level",
+        "subject": "otto",
+        "az": -20,
+        "distScale": 1.65
+       },
+       {
+        "t": 0.5,
+        "framing": "medium-wide",
+        "angle": "eye-level",
+        "subject": "door",
+        "az": 52,
+        "distScale": 0.8
+       },
+       {
+        "t": 1,
+        "framing": "medium-wide",
+        "angle": "low-angle",
+        "subject": "otto",
+        "az": 12,
+        "distScale": 1.2
+       }
+      ]
+     }
+    }
+   },
+   "anchors": [
+    {
+     "name": "a0",
+     "line": "L07",
+     "word": "pulled"
+    }
+   ],
+   "overlays": [],
+   "sfx": [
+    {
+     "type": "whoosh",
+     "at": "start",
+     "offset": 0.72,
+     "gain": 0.45,
+     "why": "the door swings open toward the street"
+    }
+   ],
+   "transition_out": {
+    "type": "cut",
+    "sound": "none"
+   }
+  },
+  {
+   "id": "S08",
+   "line_ids": [
+    "L08"
+   ],
+   "visual_intent": "explain in the city street: Follow him in: the camera holds on the open doorway so the viewer sees him cross the threshold and the shop swallow him.",
+   "shot_type": "3d-scene",
+   "component": "Stage3D",
+   "approach": "physical-3d",
+   "why_renderer": "The world and the camera tell the story; the sprite actor stands inside it.",
+   "props": {
+    "world": "city-street",
+    "worldOpts": {
+     "time": "golden",
+     "ink": 0.8,
+     "walkers": [
+      1,
+      2
+     ],
+     "hollow": true
+    },
+    "cast": [
+     {
+      "id": "otto",
+      "kind": "sprite",
+      "char": "otto",
+      "height": 2,
+      "at": [
+       -5.7,
+       0.4
+      ],
+      "pose": [
+       [
+        0,
+        "reach"
+       ]
+      ],
+      "mood": [
+       [
+        0,
+        "curious"
+       ],
+       [
+        0.28,
+        "proud"
+       ]
+      ],
+      "speaks": false,
+      "gaze": [
+       0.4,
+       0
+      ],
+      "path": [
+       [
+        0,
+        -5.7,
         0.4
        ],
        [
-        3.23,
-        -5.6,
+        0.85,
+        -5.7,
         0.4
        ],
        [
-        4.7,
-        -7.52,
+        2.26,
+        -8.62,
         0
        ]
       ],
@@ -711,15 +1413,15 @@
       "swing": "out",
       "sign": "PULL",
       "open": [
-       1.37,
-       1.4695714285714285
+       0,
+       0.05
       ]
      }
     ],
     "camera": {
-     "framing": "medium",
+     "framing": "medium-wide",
      "angle": "eye-level",
-     "subject": "otto",
+     "subject": "door",
      "focus": {
       "target": "otto",
       "aperture": 0.0015
@@ -731,31 +1433,31 @@
      "movement": {
       "type": "take",
       "duration": "shot",
-      "why": "Show the reach, pull back and arc to see the door swing out clear of him, then follow him to the threshold. (line L04, key word at 25% of the line)",
+      "why": "Follow him in: the camera holds on the open doorway so the viewer sees him cross the threshold and the shop swallow him. (line L08, key word at 80% of the line)",
       "keys": [
        {
         "t": 0,
-        "framing": "medium",
-        "angle": "eye-level",
-        "subject": "otto",
-        "az": -15.6,
-        "distScale": 1
-       },
-       {
-        "t": 0.38,
         "framing": "medium-wide",
         "angle": "eye-level",
         "subject": "door",
-        "az": 34,
+        "az": 35,
         "distScale": 0.59
        },
        {
-        "t": 0.8,
+        "t": 0.5,
         "framing": "medium",
+        "angle": "eye-level",
+        "subject": "door",
+        "az": 35,
+        "distScale": 0.81
+       },
+       {
+        "t": 1,
+        "framing": "medium-wide",
         "angle": "low-angle",
-        "subject": "otto",
-        "az": 14,
-        "distScale": 1
+        "subject": "door",
+        "az": 35,
+        "distScale": 0.59
        }
       ]
      }
@@ -764,31 +1466,23 @@
    "anchors": [
     {
      "name": "a0",
-     "line": "L04",
-     "word": "it"
+     "line": "L08",
+     "word": "been"
     }
    ],
    "overlays": [],
-   "sfx": [
-    {
-     "type": "whoosh",
-     "at": "start",
-     "offset": 1.37,
-     "gain": 0.45,
-     "why": "the door swings open toward the street"
-    }
-   ],
+   "sfx": [],
    "transition_out": {
     "type": "cut",
     "sound": "none"
    }
   },
   {
-   "id": "S05",
+   "id": "S09",
    "line_ids": [
-    "L05"
+    "L09"
    ],
-   "visual_intent": "cta in the city street: A calm push on the proud courier in the open doorway while the question is asked so the last frame is on him.",
+   "visual_intent": "payoff in the city street: Cut inside: the courier crosses the room toward a cashier who was ready the whole time, so the joke lands on the pen.",
    "shot_type": "3d-scene",
    "component": "Stage3D",
    "approach": "physical-3d",
@@ -801,7 +1495,8 @@
      "walkers": [
       1,
       2
-     ]
+     ],
+     "hollow": true
     },
     "cast": [
      {
@@ -810,8 +1505,219 @@
       "char": "otto",
       "height": 2,
       "at": [
-       -7.52,
+       -8.62,
+       0.4
+      ],
+      "pose": [
+       [
+        0,
+        "carry"
+       ]
+      ],
+      "mood": [
+       [
+        0,
+        "proud"
+       ]
+      ],
+      "speaks": false,
+      "gaze": [
+       0.4,
        0
+      ],
+      "path": [
+       [
+        0,
+        -8.62,
+        0.4
+       ],
+       [
+        0.15,
+        -8.62,
+        0.4
+       ],
+       [
+        2.21,
+        -9.7,
+        0.2
+       ]
+      ],
+      "flip": true
+     },
+     {
+      "kind": "sprite",
+      "height": 2,
+      "pose": [
+       [
+        0,
+        "idle"
+       ],
+       [
+        1.62,
+        "hold"
+       ]
+      ],
+      "mood": [
+       [
+        0,
+        "neutral"
+       ],
+       [
+        1.76,
+        "smug"
+       ]
+      ],
+      "speaks": false,
+      "char": "gus",
+      "id": "rex",
+      "at": [
+       -12.1,
+       0.1
+      ]
+     }
+    ],
+    "props3d": [
+     {
+      "id": "fill_bin_0",
+      "kind": "bin",
+      "at": [
+       -6.9,
+       4.2
+      ]
+     },
+     {
+      "id": "fill_hydrant_1",
+      "kind": "hydrant",
+      "at": [
+       -6.6,
+       -5.5
+      ]
+     },
+     {
+      "id": "fill_bench_2",
+      "kind": "bench",
+      "at": [
+       -7.5,
+       -9
+      ],
+      "rotY": 1.57
+     },
+     {
+      "id": "fill_car_3",
+      "kind": "car",
+      "at": [
+       3.4,
+       -18
+      ],
+      "carKind": "hatch",
+      "color": "#2E6FB5",
+      "rotY": 3.14159
+     },
+     {
+      "id": "door",
+      "kind": "shopdoor",
+      "at": [
+       -7.72,
+       0
+      ],
+      "face": 1,
+      "swing": "out",
+      "sign": "PULL",
+      "open": [
+       0,
+       0.05
+      ]
+     }
+    ],
+    "camera": {
+     "framing": "wide",
+     "angle": "eye-level",
+     "subject": "rex",
+     "focus": {
+      "target": "otto",
+      "aperture": 0.0015
+     },
+     "constraints": [
+      "subject stays in the safe frame",
+      "camera never inside a prop or the ground"
+     ],
+     "movement": {
+      "type": "take",
+      "duration": "shot",
+      "why": "Cut inside: the courier crosses the room toward a cashier who was ready the whole time, so the joke lands on the pen. (line L09, key word at 78% of the line)",
+      "keys": [
+       {
+        "t": 0,
+        "framing": "wide",
+        "angle": "eye-level",
+        "subject": "rex",
+        "az": 72,
+        "distScale": 0.45
+       },
+       {
+        "t": 0.6,
+        "framing": "medium",
+        "angle": "eye-level",
+        "subject": "rex",
+        "az": 66,
+        "distScale": 0.7
+       },
+       {
+        "t": 1,
+        "framing": "medium",
+        "angle": "eye-level",
+        "subject": "rex",
+        "az": 60,
+        "distScale": 0.62
+       }
+      ]
+     }
+    }
+   },
+   "anchors": [
+    {
+     "name": "a0",
+     "line": "L09",
+     "word": "pen"
+    }
+   ],
+   "overlays": [],
+   "sfx": [],
+   "transition_out": {
+    "type": "cut",
+    "sound": "none"
+   }
+  },
+  {
+   "id": "S10",
+   "line_ids": [
+    "L10"
+   ],
+   "visual_intent": "cta in the city street: A calm push on the courier at the counter while the question is asked, the last frame on him looking at us.",
+   "shot_type": "3d-scene",
+   "component": "Stage3D",
+   "approach": "physical-3d",
+   "why_renderer": "The world and the camera tell the story; the sprite actor stands inside it.",
+   "props": {
+    "world": "city-street",
+    "worldOpts": {
+     "time": "golden",
+     "ink": 0.8,
+     "walkers": [
+      1,
+      2
+     ],
+     "hollow": true
+    },
+    "cast": [
+     {
+      "id": "otto",
+      "kind": "sprite",
+      "char": "otto",
+      "height": 2,
+      "at": [
+       -9.7,
+       0.2
       ],
       "pose": [
        [
@@ -819,7 +1725,7 @@
         "carry"
        ],
        [
-        1.43,
+        1.27,
         "point"
        ]
       ],
@@ -829,7 +1735,7 @@
         "proud"
        ],
        [
-        1.58,
+        1.41,
         "excited"
        ]
       ],
@@ -837,6 +1743,29 @@
       "gaze": [
        0.4,
        0
+      ]
+     },
+     {
+      "kind": "sprite",
+      "height": 2,
+      "pose": [
+       [
+        0,
+        "hold"
+       ]
+      ],
+      "mood": [
+       [
+        0,
+        "happy"
+       ]
+      ],
+      "speaks": false,
+      "char": "gus",
+      "id": "rex",
+      "at": [
+       -12.1,
+       0.1
       ]
      }
     ],
@@ -908,23 +1837,23 @@
      "movement": {
       "type": "take",
       "duration": "shot",
-      "why": "A calm push on the proud courier in the open doorway while the question is asked so the last frame is on him. (line L05, key word at 25% of the line)",
+      "why": "A calm push on the courier at the counter while the question is asked, the last frame on him looking at us. (line L10, key word at 25% of the line)",
       "keys": [
        {
         "t": 0,
         "framing": "medium-close-up",
         "angle": "eye-level",
         "subject": "otto",
-        "az": 12,
-        "distScale": 1.3
+        "az": 75,
+        "distScale": 0.5
        },
        {
         "t": 1,
         "framing": "close-up",
         "angle": "eye-level",
         "subject": "otto",
-        "az": 12,
-        "distScale": 1.65
+        "az": 68,
+        "distScale": 0.6
        }
       ]
      }
@@ -933,7 +1862,7 @@
    "anchors": [
     {
      "name": "a0",
-     "line": "L05",
+     "line": "L10",
      "word": "thing"
     }
    ],

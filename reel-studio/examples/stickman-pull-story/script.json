@@ -5,22 +5,18 @@
  "lines": [
   {
    "id": "L01",
-   "text": "One job. Get the cake through that door before six.",
+   "text": "One job.",
    "beat": "hook",
    "emotion": "determined",
    "emphasis": [
-    "job",
-    "six"
+    "job"
    ],
-   "visual_hint": "courier walks up with a cake box",
-   "open_loop": "Will he get it through?",
-   "delivery": {
-    "pause_after": 0.35
-   },
+   "visual_hint": "",
    "stage": {
     "place": "city",
     "time": "golden",
     "worldOpts": {
+     "hollow": true,
      "walkers": [
       1,
       2
@@ -42,26 +38,27 @@
     "actions": [
      {
       "who": "otto",
-      "do": "carry",
-      "item": "parcel"
+      "do": "walk",
+      "to": [
+       -5.2,
+       2.6
+      ],
+      "at": 0.0,
+      "dur": 0.9
      },
      {
       "who": "otto",
-      "do": "walk",
-      "to": [
-       -6.3,
-       0.4
-      ],
-      "at": 0.12,
-      "dur": 0.6
+      "do": "mood",
+      "mood": "worried",
+      "at": 0.7
      }
     ],
     "cast": [
      {
       "id": "otto",
       "at": [
-       -4.9,
-       3.4
+       -5.2,
+       4.4
       ],
       "pose": [
        [
@@ -74,55 +71,149 @@
         0,
         "determined"
        ]
-      ]
+      ],
+      "height": 2.0
      }
     ],
     "camera": {
-     "why": "Open wide on the door so the viewer knows the goal, then follow the courier in and push onto his face at the word six.",
      "keys": [
       {
        "t": 0,
-       "framing": "wide",
-       "angle": "eye-level",
-       "subject": "door",
-       "az": -22
-      },
-      {
-       "t": 0.55,
-       "framing": "medium",
+       "framing": "medium-close-up",
        "angle": "eye-level",
        "subject": "otto",
-       "az": 14
+       "az": 18
       },
       {
        "t": 1,
        "framing": "medium",
-       "angle": "low-angle",
+       "angle": "eye-level",
        "subject": "otto",
-       "az": 8
+       "az": -6
       }
-     ]
+     ],
+     "why": "Open close on the courier and the box so the claim is a face and a cake, with the street already moving behind him."
     }
+   },
+   "delivery": {
+    "pause_after": 0.4
    }
   },
   {
    "id": "L02",
-   "text": "The door said pull. He pushed. Twice.",
+   "text": "Get the cake through that door before six.",
    "beat": "step",
-   "emotion": "neutral",
+   "emotion": "determined",
    "emphasis": [
-    "pull",
-    "pushed",
-    "Twice"
+    "cake",
+    "six"
    ],
-   "visual_hint": "he pushes, door rattles",
-   "delivery": {
-    "pause_before": 0.1
-   },
+   "visual_hint": "",
    "stage": {
     "place": "city",
     "time": "golden",
     "worldOpts": {
+     "hollow": true,
+     "walkers": [
+      1,
+      2
+     ]
+    },
+    "props3d": [
+     {
+      "id": "door",
+      "kind": "shopdoor",
+      "at": [
+       -7.72,
+       0
+      ],
+      "face": 1,
+      "swing": "out",
+      "sign": "PULL"
+     }
+    ],
+    "actions": [
+     {
+      "who": "otto",
+      "do": "walk",
+      "to": [
+       -6.3,
+       0.4
+      ],
+      "at": 0.1,
+      "dur": 0.8
+     },
+     {
+      "who": "otto",
+      "do": "mood",
+      "mood": "curious",
+      "at": 0.8
+     }
+    ],
+    "cast": [
+     {
+      "id": "otto",
+      "at": [
+       -5.2,
+       2.6
+      ],
+      "pose": [
+       [
+        0,
+        "carry"
+       ]
+      ],
+      "mood": [
+       [
+        0,
+        "determined"
+       ]
+      ],
+      "height": 2.0
+     }
+    ],
+    "camera": {
+     "keys": [
+      {
+       "t": 0,
+       "framing": "medium",
+       "angle": "eye-level",
+       "subject": "otto",
+       "az": -30
+      },
+      {
+       "t": 0.55,
+       "framing": "medium-wide",
+       "angle": "eye-level",
+       "subject": "otto",
+       "az": 20
+      },
+      {
+       "t": 1,
+       "framing": "medium-wide",
+       "angle": "eye-level",
+       "subject": "door",
+       "az": 34
+      }
+     ],
+     "why": "Follow him down the sidewalk and arc to the door so we see the distance he has to cover and the target at the end of it."
+    }
+   }
+  },
+  {
+   "id": "L03",
+   "text": "The door said pull.",
+   "beat": "step",
+   "emotion": "neutral",
+   "emphasis": [
+    "pull"
+   ],
+   "visual_hint": "",
+   "stage": {
+    "place": "city",
+    "time": "golden",
+    "worldOpts": {
+     "hollow": true,
      "walkers": [
       1,
       2
@@ -145,127 +236,8 @@
      {
       "who": "otto",
       "do": "pose",
-      "pose": "push",
-      "at": 0.4
-     },
-     {
-      "prop": "door",
-      "do": "rattle",
-      "at": 0.45,
-      "dur": 0.12
-     },
-     {
-      "who": "otto",
-      "do": "mood",
-      "mood": "annoyed",
-      "at": 0.55
-     },
-     {
-      "prop": "door",
-      "do": "rattle",
-      "at": 0.74,
-      "dur": 0.12
-     }
-    ],
-    "cast": [
-     {
-      "id": "otto",
-      "at": [
-       -6.3,
-       0.4
-      ],
-      "pose": [
-       [
-        0,
-        "carry"
-       ]
-      ],
-      "mood": [
-       [
-        0,
-        "determined"
-       ]
-      ]
-     }
-    ],
-    "camera": {
-     "why": "Low, close push on the pushing hand and the sign so the viewer reads PULL and sees the door refuse him.",
-     "keys": [
-      {
-       "t": 0,
-       "framing": "medium",
-       "angle": "low-angle",
-       "subject": "otto",
-       "az": 24
-      },
-      {
-       "t": 0.45,
-       "framing": "medium-close-up",
-       "angle": "eye-level",
-       "subject": "otto",
-       "az": 14
-      },
-      {
-       "t": 1,
-       "framing": "medium-close-up",
-       "angle": "eye-level",
-       "subject": "otto",
-       "az": -8
-      }
-     ]
-    }
-   }
-  },
-  {
-   "id": "L03",
-   "text": "A man walked past. Slowly. Like he'd seen this before.",
-   "beat": "step",
-   "emotion": "sarcastic",
-   "emphasis": [
-    "Slowly"
-   ],
-   "visual_hint": "passer-by glances at the sign",
-   "delivery": {
-    "pause_before": 0.15
-   },
-   "stage": {
-    "place": "city",
-    "time": "golden",
-    "worldOpts": {
-     "walkers": [
-      1,
-      2
-     ]
-    },
-    "props3d": [
-     {
-      "id": "door",
-      "kind": "shopdoor",
-      "at": [
-       -7.72,
-       0
-      ],
-      "face": 1,
-      "swing": "out",
-      "sign": "PULL"
-     }
-    ],
-    "actions": [
-     {
-      "who": "mabel",
-      "do": "walk",
-      "to": [
-       -4.6,
-       -4.0
-      ],
-      "at": 0.04,
-      "dur": 0.9
-     },
-     {
-      "who": "otto",
-      "do": "mood",
-      "mood": "frustrated",
-      "at": 0.4
+      "pose": "carry",
+      "at": 0
      },
      {
       "who": "otto",
@@ -290,17 +262,354 @@
       "mood": [
        [
         0,
-        "annoyed"
+        "determined"
        ]
-      ]
+      ],
+      "height": 2.0
+     }
+    ],
+    "camera": {
+     "keys": [
+      {
+       "t": 0,
+       "framing": "medium-close-up",
+       "angle": "low-angle",
+       "subject": "door",
+       "az": 38
+      },
+      {
+       "t": 1,
+       "framing": "close-up",
+       "angle": "eye-level",
+       "subject": "door",
+       "az": 26
+      }
+     ],
+     "why": "Push in on the sign so the viewer reads the word before the character does."
+    }
+   },
+   "delivery": {
+    "pause_before": 0.12
+   }
+  },
+  {
+   "id": "L04",
+   "text": "He pushed. Twice.",
+   "beat": "step",
+   "emotion": "sarcastic",
+   "emphasis": [
+    "pushed",
+    "Twice"
+   ],
+   "visual_hint": "",
+   "stage": {
+    "place": "city",
+    "time": "golden",
+    "worldOpts": {
+     "hollow": true,
+     "walkers": [
+      1,
+      2
+     ]
+    },
+    "props3d": [
+     {
+      "id": "door",
+      "kind": "shopdoor",
+      "at": [
+       -7.72,
+       0
+      ],
+      "face": 1,
+      "swing": "out",
+      "sign": "PULL"
+     }
+    ],
+    "actions": [
+     {
+      "who": "otto",
+      "do": "pose",
+      "pose": "push",
+      "at": 0.12
+     },
+     {
+      "prop": "door",
+      "do": "rattle",
+      "at": 0.15,
+      "dur": 0.2
+     },
+     {
+      "who": "otto",
+      "do": "mood",
+      "mood": "annoyed",
+      "at": 0.35
+     },
+     {
+      "prop": "door",
+      "do": "rattle",
+      "at": 0.6,
+      "dur": 0.25
+     },
+     {
+      "who": "otto",
+      "do": "mood",
+      "mood": "frustrated",
+      "at": 0.7
+     }
+    ],
+    "cast": [
+     {
+      "id": "otto",
+      "at": [
+       -6.3,
+       0.4
+      ],
+      "pose": [
+       [
+        0,
+        "carry"
+       ]
+      ],
+      "mood": [
+       [
+        0,
+        "determined"
+       ]
+      ],
+      "height": 2.0
+     }
+    ],
+    "camera": {
+     "why": "Medium on the push, then creep to his face for the second try: the repeat is the joke.",
+     "keys": [
+      {
+       "t": 0,
+       "framing": "wide",
+       "angle": "low-angle",
+       "subject": "door",
+       "az": 24
+      },
+      {
+       "t": 0.6,
+       "framing": "medium-close-up",
+       "angle": "eye-level",
+       "subject": "otto",
+       "az": -8,
+       "distScale": 1.3
+      },
+      {
+       "t": 1,
+       "framing": "close-up",
+       "angle": "eye-level",
+       "subject": "otto",
+       "az": -4
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "L05",
+   "text": "A man walked past. Slowly.",
+   "beat": "step",
+   "emotion": "sarcastic",
+   "emphasis": [
+    "Slowly"
+   ],
+   "visual_hint": "",
+   "stage": {
+    "place": "city",
+    "time": "golden",
+    "worldOpts": {
+     "hollow": true,
+     "walkers": [
+      1,
+      2
+     ]
+    },
+    "props3d": [
+     {
+      "id": "door",
+      "kind": "shopdoor",
+      "at": [
+       -7.72,
+       0
+      ],
+      "face": 1,
+      "swing": "out",
+      "sign": "PULL"
+     }
+    ],
+    "actions": [
+     {
+      "who": "mabel",
+      "do": "walk",
+      "to": [
+       -4.9,
+       -1.2
+      ],
+      "at": 0.05,
+      "dur": 0.9
+     }
+    ],
+    "cast": [
+     {
+      "id": "otto",
+      "at": [
+       -6.3,
+       0.4
+      ],
+      "pose": [
+       [
+        0,
+        "carry"
+       ]
+      ],
+      "mood": [
+       [
+        0,
+        "frustrated"
+       ]
+      ],
+      "height": 2.0
      },
      {
       "id": "mabel",
       "kind": "sprite",
       "char": "mabel",
+      "height": 2.0,
       "at": [
-       -4.6,
-       4.2
+       -4.9,
+       6.0
+      ],
+      "pose": [
+       [
+        0,
+        "idle"
+       ]
+      ],
+      "mood": [
+       [
+        0,
+        "neutral"
+       ]
+      ],
+      "speaks": false
+     }
+    ],
+    "camera": {
+     "keys": [
+      {
+       "t": 0,
+       "framing": "wide",
+       "angle": "eye-level",
+       "subject": "otto",
+       "az": -38
+      },
+      {
+       "t": 0.5,
+       "framing": "medium-wide",
+       "angle": "eye-level",
+       "subject": "mabel",
+       "az": -30
+      },
+      {
+       "t": 1,
+       "framing": "medium",
+       "angle": "eye-level",
+       "subject": "mabel",
+       "az": -18
+      }
+     ],
+     "why": "Wide enough to see him cross the whole frame, the courier stuck at the door in the background."
+    }
+   }
+  },
+  {
+   "id": "L06",
+   "text": "Like he'd seen this before.",
+   "beat": "twist",
+   "emotion": "sarcastic",
+   "emphasis": [
+    "before"
+   ],
+   "visual_hint": "",
+   "stage": {
+    "place": "city",
+    "time": "golden",
+    "worldOpts": {
+     "hollow": true,
+     "walkers": [
+      1,
+      2
+     ]
+    },
+    "props3d": [
+     {
+      "id": "door",
+      "kind": "shopdoor",
+      "at": [
+       -7.72,
+       0
+      ],
+      "face": 1,
+      "swing": "out",
+      "sign": "PULL"
+     }
+    ],
+    "actions": [
+     {
+      "who": "mabel",
+      "do": "walk",
+      "to": [
+       -4.9,
+       -6.5
+      ],
+      "at": 0.1,
+      "dur": 0.85
+     },
+     {
+      "who": "mabel",
+      "do": "mood",
+      "mood": "smug",
+      "at": 0.1
+     },
+     {
+      "who": "otto",
+      "do": "mood",
+      "mood": "worried",
+      "at": 0.5
+     }
+    ],
+    "cast": [
+     {
+      "id": "otto",
+      "at": [
+       -6.3,
+       0.4
+      ],
+      "pose": [
+       [
+        0,
+        "carry"
+       ]
+      ],
+      "mood": [
+       [
+        0,
+        "frustrated"
+       ]
+      ],
+      "height": 2.0
+     },
+     {
+      "id": "mabel",
+      "kind": "sprite",
+      "char": "mabel",
+      "height": 2.0,
+      "at": [
+       -4.9,
+       -1.2
       ],
       "pose": [
        [
@@ -318,49 +627,47 @@
      }
     ],
     "camera": {
-     "why": "Start on the sign, drift to the courier, then follow the passer-by out of frame so his slow walk is the joke.",
      "keys": [
       {
        "t": 0,
-       "framing": "medium-close-up",
-       "angle": "eye-level",
-       "subject": "door",
-       "az": 32
-      },
-      {
-       "t": 0.35,
-       "framing": "medium",
-       "angle": "eye-level",
-       "subject": "otto",
-       "az": -6
-      },
-      {
-       "t": 0.8,
        "framing": "medium-wide",
        "angle": "eye-level",
        "subject": "mabel",
        "az": -26
+      },
+      {
+       "t": 0.6,
+       "framing": "medium",
+       "angle": "eye-level",
+       "subject": "mabel",
+       "az": -14
+      },
+      {
+       "t": 1,
+       "framing": "medium-wide",
+       "angle": "eye-level",
+       "subject": "otto",
+       "az": -6
       }
-     ]
+     ],
+     "why": "Stay on the passer-by as he glances back, then drift so the courier sits in the corner of the frame: the look is the line."
     }
    }
   },
   {
-   "id": "L04",
-   "text": "He pulled. It opened like it had been waiting all day.",
+   "id": "L07",
+   "text": "He pulled.",
    "beat": "twist",
-   "emotion": "proud",
+   "emotion": "curious",
    "emphasis": [
     "pulled"
    ],
-   "visual_hint": "reach, step back, door swings out, he walks to the threshold",
-   "delivery": {
-    "pause_before": 0.3
-   },
+   "visual_hint": "",
    "stage": {
     "place": "city",
     "time": "golden",
     "worldOpts": {
+     "hollow": true,
      "walkers": [
       1,
       2
@@ -388,40 +695,26 @@
      },
      {
       "who": "otto",
-      "do": "pose",
-      "pose": "reach",
-      "at": 0.14
+      "do": "walk",
+      "to": [
+       -5.7,
+       0.4
+      ],
+      "at": 0.12,
+      "dur": 0.15
      },
      {
       "who": "otto",
-      "do": "walk",
-      "to": [
-       -5.6,
-       0.4
-      ],
-      "at": 0.24,
-      "dur": 0.12
+      "do": "pose",
+      "pose": "reach",
+      "at": 0.34
      },
      {
       "prop": "door",
       "do": "open",
-      "at": 0.28,
-      "dur": 0.3,
+      "at": 0.45,
+      "dur": 0.4,
       "swing": "out"
-     },
-     {
-      "who": "otto",
-      "do": "mood",
-      "mood": "proud",
-      "at": 0.6
-     },
-     {
-      "who": "otto",
-      "do": "enter",
-      "through": "door",
-      "at": 0.66,
-      "dur": 0.3,
-      "beyond": -0.2
      }
     ],
     "cast": [
@@ -442,52 +735,301 @@
         0,
         "worried"
        ]
-      ]
+      ],
+      "height": 2.0
      }
     ],
     "camera": {
-     "why": "Show the reach, pull back and arc to see the door swing out clear of him, then follow him to the threshold.",
      "keys": [
       {
        "t": 0,
-       "framing": "medium",
+       "framing": "close-up",
        "angle": "eye-level",
        "subject": "otto",
-       "az": -26
+       "az": -20,
+       "distScale": 1.65
       },
       {
-       "t": 0.38,
+       "t": 0.5,
        "framing": "medium-wide",
        "angle": "eye-level",
        "subject": "door",
-       "az": 34
+       "az": 52,
+       "distScale": 1.5
       },
       {
-       "t": 0.8,
-       "framing": "medium",
+       "t": 1,
+       "framing": "medium-wide",
        "angle": "low-angle",
        "subject": "otto",
-       "az": 14
+       "az": 20,
+       "distScale": 1.2
       }
+     ],
+     "why": "Pull back and arc so the door swings out clear of him: the camera shows the fix, not just says it."
+    }
+   },
+   "delivery": {
+    "pause_before": 0.3
+   }
+  },
+  {
+   "id": "L08",
+   "text": "It opened like it had been waiting.",
+   "beat": "twist",
+   "emotion": "proud",
+   "emphasis": [
+    "waiting"
+   ],
+   "visual_hint": "",
+   "stage": {
+    "place": "city",
+    "time": "golden",
+    "worldOpts": {
+     "hollow": true,
+     "walkers": [
+      1,
+      2
      ]
+    },
+    "props3d": [
+     {
+      "id": "door",
+      "kind": "shopdoor",
+      "at": [
+       -7.72,
+       0
+      ],
+      "face": 1,
+      "swing": "out",
+      "sign": "PULL",
+      "open": [
+       0,
+       0.05
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "who": "otto",
+      "do": "mood",
+      "mood": "proud",
+      "at": 0.1
+     },
+     {
+      "who": "otto",
+      "do": "enter",
+      "through": "door",
+      "at": 0.3,
+      "dur": 0.5,
+      "beyond": 0.9
+     }
+    ],
+    "cast": [
+     {
+      "id": "otto",
+      "at": [
+       -5.7,
+       0.4
+      ],
+      "pose": [
+       [
+        0,
+        "reach"
+       ]
+      ],
+      "mood": [
+       [
+        0,
+        "curious"
+       ]
+      ],
+      "height": 2.0
+     }
+    ],
+    "camera": {
+     "keys": [
+      {
+       "t": 0,
+       "framing": "medium-wide",
+       "angle": "eye-level",
+       "subject": "door",
+       "az": 30
+      },
+      {
+       "t": 0.5,
+       "framing": "medium",
+       "angle": "eye-level",
+       "subject": "door",
+       "az": 22
+      },
+      {
+       "t": 1,
+       "framing": "medium-wide",
+       "angle": "low-angle",
+       "subject": "door",
+       "az": 12
+      }
+     ],
+     "why": "Follow him in: the camera holds on the open doorway so the viewer sees him cross the threshold and the shop swallow him."
     }
    }
   },
   {
-   "id": "L05",
-   "text": "Dumbest thing you've ever pushed? Comment it.",
+   "id": "L09",
+   "text": "The cashier already had the pen out.",
+   "beat": "twist",
+   "emotion": "happy",
+   "emphasis": [
+    "pen"
+   ],
+   "visual_hint": "",
+   "stage": {
+    "place": "city",
+    "time": "golden",
+    "worldOpts": {
+     "hollow": true,
+     "walkers": [
+      1,
+      2
+     ]
+    },
+    "props3d": [
+     {
+      "id": "door",
+      "kind": "shopdoor",
+      "at": [
+       -7.72,
+       0
+      ],
+      "face": 1,
+      "swing": "out",
+      "sign": "PULL",
+      "open": [
+       0,
+       0.05
+      ]
+     }
+    ],
+    "actions": [
+     {
+      "who": "otto",
+      "do": "walk",
+      "to": [
+       -9.7,
+       0.2
+      ],
+      "at": 0.05,
+      "dur": 0.7
+     },
+     {
+      "who": "rex",
+      "do": "pose",
+      "pose": "hold",
+      "at": 0.55
+     },
+     {
+      "who": "rex",
+      "do": "mood",
+      "mood": "smug",
+      "at": 0.6
+     }
+    ],
+    "cast": [
+     {
+      "id": "otto",
+      "at": [
+       -8.62,
+       0.4
+      ],
+      "pose": [
+       [
+        0,
+        "carry"
+       ]
+      ],
+      "mood": [
+       [
+        0,
+        "proud"
+       ]
+      ],
+      "height": 2.0
+     },
+     {
+      "id": "rex",
+      "kind": "sprite",
+      "char": "gus",
+      "height": 2.0,
+      "at": [
+       -12.1,
+       0.1
+      ],
+      "pose": [
+       [
+        0,
+        "idle"
+       ]
+      ],
+      "mood": [
+       [
+        0,
+        "neutral"
+       ]
+      ],
+      "speaks": false
+     }
+    ],
+    "camera": {
+     "keys": [
+      {
+       "t": 0,
+       "framing": "wide",
+       "angle": "eye-level",
+       "subject": "rex",
+       "az": 72,
+       "distScale": 0.45
+      },
+      {
+       "t": 0.6,
+       "framing": "medium",
+       "angle": "eye-level",
+       "subject": "rex",
+       "az": 66,
+       "distScale": 0.7
+      },
+      {
+       "t": 1,
+       "framing": "medium",
+       "angle": "eye-level",
+       "subject": "rex",
+       "az": 60,
+       "distScale": 0.62
+      }
+     ],
+     "why": "Cut inside: the courier crosses the room toward a cashier who was ready the whole time, so the joke lands on the pen."
+    },
+    "interior": true
+   },
+   "delivery": {
+    "pause_before": 0.12
+   }
+  },
+  {
+   "id": "L10",
+   "text": "Dumbest thing you've pushed? Comment it.",
    "beat": "cta",
    "emotion": "happy",
    "emphasis": [
     "Dumbest",
     "pushed"
    ],
-   "visual_hint": "proud in the open doorway, looks at the viewer",
-   "open_loop": "What's the dumbest thing you've pushed?",
+   "visual_hint": "",
    "stage": {
     "place": "city",
     "time": "golden",
     "worldOpts": {
+     "hollow": true,
      "walkers": [
       1,
       2
@@ -528,8 +1070,8 @@
      {
       "id": "otto",
       "at": [
-       -7.52,
-       0.0
+       -9.7,
+       0.2
       ],
       "pose": [
        [
@@ -542,29 +1084,57 @@
         0,
         "proud"
        ]
-      ]
+      ],
+      "height": 2.0
+     },
+     {
+      "id": "rex",
+      "kind": "sprite",
+      "char": "gus",
+      "height": 2.0,
+      "at": [
+       -12.1,
+       0.1
+      ],
+      "pose": [
+       [
+        0,
+        "hold"
+       ]
+      ],
+      "mood": [
+       [
+        0,
+        "happy"
+       ]
+      ],
+      "speaks": false
      }
     ],
     "camera": {
-     "why": "A calm push on the proud courier in the open doorway while the question is asked so the last frame is on him.",
      "keys": [
       {
        "t": 0,
        "framing": "medium-close-up",
        "angle": "eye-level",
        "subject": "otto",
-       "az": -10
+       "az": 75,
+       "distScale": 0.5
       },
       {
        "t": 1,
        "framing": "close-up",
        "angle": "eye-level",
        "subject": "otto",
-       "az": -3
+       "az": 68,
+       "distScale": 0.6
       }
-     ]
-    }
-   }
+     ],
+     "why": "A calm push on the courier at the counter while the question is asked, the last frame on him looking at us."
+    },
+    "interior": true
+   },
+   "open_loop": "What's the dumbest thing you've pushed?"
   }
  ]
 }

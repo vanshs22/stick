@@ -57,3 +57,7 @@ Write `stage` for every line: where the characters stand, what they do, what the
 
 ## 9. Failure log
 Hooks over 14 words; stats instead of one exact detail; a moral in the last line; five equal-length sentences; a CTA that asks for nothing specific; explaining the joke; characters standing on the road; a door that opens by itself; a pedestrian lane running through the hero.
+
+## 10. One image per line (added after the stuck first Pull)
+Write 6+ lines per 15 s, each line a different picture (new place, character, object or angle). Give every line a `stage` with something that MOVES: a walk of 2 m or more, a pose change, a prop acting. A film where people stand and talk is a slideshow. A door someone enters needs an interior and an inside shot. Gate: `node tools/story_motion_check.mjs storyboard.json`.
+

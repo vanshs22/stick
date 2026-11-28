@@ -64,3 +64,20 @@ Cap-only frames (extreme close-up + low angle + wrong face height); camera under
 - Acting effects drawn with the character: sweat drops (worried/scared), a bang mark (shock), anger marks (angry/annoyed), dust puffs at the feet on steps. Moods map to open-eyed faces (calm, curious, worried, excited, proud) and the kit's lidded faces only for deadpan beats.
 - Every film is proven with `plan_scenes.mjs` (ledger + choreography) and `check_cinematography.mjs` BEFORE a still is rendered.
 
+## 10. What the references actually do (measured on r21, 36 set-ups in 60 s; kit rules) and why our first "Pull" failed
+Our first Pull draft was called "stuck, no logic" by the user, and it was: 5 set-ups in 21 s, one place, one character who walked 3 m and stood still, and an "enter" that ended OUTSIDE the shop because the building was a solid box with a door decal. The camera moved; the story did not.
+What the reference does instead:
+- **Density**: a new set-up about every 1.7 s (6 per 10 s). Minimum for us: 4.5 per 10 s, one picture per beat, so write one image per line (6+ lines per 15 s).
+- **Cast**: 3-6 characters in 60 s (farmer, tow driver, sheriff). Minimum: 2 per film, a witness or counterpart in every second shot.
+- **Travel**: people and vehicles go somewhere (walk, drive, crash, tow). Minimum: a path of 2 m or more in 40 percent of shots, 1.5 pose or mood changes per shot.
+- **Escalation chain with a hero object**: the same object (the tree sign) appears in 6+ shots, getting bigger consequences each time (crash, sign, tow truck, sheriff, tornado). Cause then effect, always on screen.
+- **Place changes**: road, garage, office, night road, POV from inside a car. A place change is a cut or dissolve, and the door or road that leads there is shown first.
+- **POV and inserts**: inside-the-car shots, object close-ups, reaction faces; never two neighbouring shots with the same subject, framing and angle.
+Hard rules (enforced by `tools/story_motion_check.mjs`, run it on every storyboard; add `--video` on the render):
+1. Set-ups per 10 s >= 4.5; distinct (world, subject, framing) >= 80 percent of shots; no neighbouring pair with the same subject+framing+angle.
+2. Characters travel in >= 40 percent of shots; >= 1.5 pose or mood changes per shot; >= 2 characters.
+3. A door or gate someone passes through needs a real interior in the world (`worldOpts.hollow`, hollow shop: door opening, floor, counter, shelves, lamps) and a LATER shot that shows him inside. A building with a decal door is a wall: the checker fails it.
+4. The rendered video must not have more than 20 percent of seconds with almost no motion in the centre of the frame.
+5. The camera never sits inside a character or a wall: key distances are fitted (`distScale`), interior shots use `stage.interior` and a camera inside the hollow shop (x -12.8..-7.95).
+Use the density table: a 15-20 s short = 8-12 shots, each 1.2-2.5 s.
+

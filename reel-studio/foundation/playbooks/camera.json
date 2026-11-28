@@ -647,6 +647,71 @@
     "sprite-in-3d": "tools/lib/scene_planner.mjs emits the keys; cinema.js cameraAt type take solves them"
    },
    "check": "camera"
+  },
+  {
+   "id": "cut-density-six-per-ten-seconds",
+   "when": "planning the number of shots of any story short",
+   "do": "About 6 set-ups per 10 s (r21: 36 in 60 s); never below 4.5. Every beat of the script is a new picture: new place, new subject, new framing or a new character. One line of script = one image; write 6+ lines per 15 s.",
+   "parameters": {
+    "setups_per_10s": 6,
+    "minimum": 4.5,
+    "shot_s": [
+     1.2,
+     2.5
+    ]
+   },
+   "evidence": [
+    {
+     "ref": "r21",
+     "note": "36 distinct set-ups in 59.5 s with 5+ characters, vehicles, POV and insert shots"
+    },
+    {
+     "ref": "drive-kits",
+     "note": "average shot 3.4-5 s inside one travelling take; a place change is a dissolve"
+    }
+   ],
+   "anti_patterns": [
+    "5 shots in 21 s",
+    "one location and one character for a whole film"
+   ],
+   "check": "story_motion_check"
+  },
+  {
+   "id": "door-enter-needs-an-interior",
+   "when": "a character goes through a door, gate or opening",
+   "do": "The world must contain a real interior behind the door (hollow shop) and a later shot must show the character inside. A door painted on a solid wall is a wall: he cannot go in. Show the approach, the reach, the opening, the crossing (he is visible in the doorway) and then the inside.",
+   "parameters": {
+    "door_clear_m": 0.62
+   },
+   "evidence": [
+    {
+     "ref": "user-review",
+     "note": "the first Pull ended with the character outside the shop: it said he went in but he did not"
+    }
+   ],
+   "anti_patterns": [
+    "enter action that ends at the wall",
+    "no inside shot after an enter"
+   ],
+   "how_by_engine": {
+    "sprite-in-3d": "worldOpts.hollow builds the shop; actions enter/open; critic enter and enter-cut"
+   },
+   "check": "story_motion_check"
+  },
+  {
+   "id": "pov-and-insert-coverage",
+   "when": "a scene has a vehicle, an object that causes the next event, or a witness",
+   "do": "Cover it with a POV from inside the vehicle, an insert on the object, and a reaction face of the witness; the hero object recurs across set-ups with a changed state each time.",
+   "evidence": [
+    {
+     "ref": "r21",
+     "note": "POV from the sheriff car, the tree sign recurring in 8 shots, tow truck, reaction faces"
+    }
+   ],
+   "anti_patterns": [
+    "only medium shots of the hero"
+   ],
+   "check": "camera"
   }
  ]
 }
