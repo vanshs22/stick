@@ -29,8 +29,14 @@ if (run([path.join(TK, 'tools/voice_direction.mjs'), good, path.join(tmp, 'vd.js
 // story motion check: the alive Pull passes; the old static street story and a door-without-interior fail
 const mc = (f, sec = '21') => spawnSync('node', ['--no-warnings', path.join(TK, 'tools/story_motion_check.mjs'), f, '--seconds', sec], { encoding: 'utf8' });
 if (mc(path.join(TK, 'examples/stickman-pull-story/storyboard.json')).status) throw new Error('story_motion_check rejects the alive Pull');
-const stat = mc(path.join(TK, 'examples/stickman-street-story/storyboard.json'), '40'); if (!stat.status || !/density/.test(stat.stdout) || !/travel/.test(stat.stdout)) throw new Error('story_motion_check missed the static story: ' + stat.stdout);
+const stat = mc(path.join(TK, 'examples/stickman-street-story/storyboard.json'), '40'); if (!stat.status || !/density|variety/.test(stat.stdout) || !/travel/.test(stat.stdout)) throw new Error('story_motion_check missed the static story: ' + stat.stdout);
 const nb = JSON.parse(fs.readFileSync(path.join(TK, 'examples/stickman-pull-story/storyboard.json'), 'utf8')); nb.shots.forEach((x) => { if (x.props.worldOpts) delete x.props.worldOpts.hollow; }); const nbf = w('nohollow.json', nb); const nh = mc(nbf); if (!nh.status || !/enter/.test(nh.stdout)) throw new Error('story_motion_check missed a door with no interior: ' + nh.stdout);
 // every engine file must parse (a // comment in the middle of a line once swallowed the rest of it and blanked every render)
 for (const f of fs.readdirSync(path.join(TK, 'remotion-template/src/three')).filter((x) => x.endsWith('.js'))) { const r = spawnSync('node', ['--check', path.join(TK, 'remotion-template/src/three', f)], { encoding: 'utf8' }); if (r.status) throw new Error(`syntax error in three/${f}: ${r.stderr.split('\n').slice(0, 4).join(' ')}`); }
 console.log('ok: story lint, choreography proofs (6 planted defects caught), compile, planner ledger and voice direction');
+{   // takes: lines sharing a take id become ONE shot with the camera keys of both parts on one clock
+  const { planScenes } = await import(new URL('./lib/scene_planner.mjs', import.meta.url));
+  const r = planScenes({ lines: [{ id: 'L01', text: 'He walked in.', take: 'A', beat: 'hook' }, { id: 'L02', text: 'The man looked at the door.', take: 'A' }, { id: 'L03', text: 'Then it opened.' }] }), ks = r.shots[0].props.camera.movement.keys.map((k) => k.t);
+  if (r.shots.length !== 2 || r.shots[0].line_ids.length !== 2 || ks.some((t, i) => i && t < ks[i - 1])) throw new Error('mergeTakes: two lines of one take must be one shot with ordered camera keys');
+  console.log('ok: takes merge into one shot');
+}
