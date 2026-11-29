@@ -65,3 +65,5 @@ For each scene: quote the exact words, write 3 genuinely different ideas (each w
 ## Style 2 scene planning (full procedure)
 For `stickman-world` films read `SCENE-PLANNING.md` (same folder) and run `tools/plan_scenes.mjs`: takes with keys on the spoken word, staging, set dressing layers, transitions, ledger, 9:16 framing rules and the stills checklist. The critic `tools/check_cinematography.mjs` checks takes key by key.
 
+## Style 2 (3D world with toon characters): use `skills/kit-director/SKILL.md`
+The kit engine path replaced our own stage for style 2 (measured: far closer to the references). Our director keeps story, voice and QA; the kit workflow, checks and lessons are in that skill and `docs/styles/kit/KIT-ENGINE.md`.

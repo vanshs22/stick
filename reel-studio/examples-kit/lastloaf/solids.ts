@@ -10,4 +10,6 @@ export const GROCERY: Box[] = [
   [-3.9, -3.5, 0, 1.0, 4.55, 4.95, 'sign post'], [3.3, 3.9, 0, 0.7, 3.25, 3.85, 'barrel'], [-3.8, -3.1, 0, 0.5, 3.1, 3.95, 'crates'],
 ];
 export const LOGIC_SOLIDS: Box[] = [...townSolids().filter((b) => b[2] < 1.0 && !b[6].startsWith('far car')), ...GROCERY];
-export const GATE_WAIVERS: {key: string; kind: string; why: string}[] = [];
+export const GATE_WAIVERS: {key: string; kind: string; why: string}[] = [
+  {key: 'run0', kind: 'OCCL', why: 'a lamp post wipes across the lens for 0.4 s during the lateral dolly (the references do the same foreground wipe with a locomotive); his face is clear before and after'},
+];

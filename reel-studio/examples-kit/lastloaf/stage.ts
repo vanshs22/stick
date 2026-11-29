@@ -29,19 +29,19 @@ export function stage(f: number): Stage {
       { const r = route([[2.0, 5.6], [-1.6, 5.6]], 1.6, lf); P.push({who: 'grandma', p: r.p, act: r.moving ? 'walk' : 'idle', pace: 1.6, expr: 'smug'}); }
       grocer('idle', 'neutral'); break;
     case 'door': { // he bursts in through the middle of the opening
-      const r = route([[-0.2, 6.5], [0, 5.2], [0, 3.4]], 2.3, lf);
-      P.push({who: 'youngman', p: r.p, act: r.moving ? 'walk' : 'tired', pace: 2.3, expr: 'shock'});
+      const r = route([[-0.2, 6.5], [0, 5.2], [0, 4.0]], 1.9, lf);
+      P.push({who: 'youngman', p: r.p, act: r.moving ? 'walk' : 'tired', pace: 1.9, expr: 'shock'});
       grocer('idle', 'neutral'); break; }
     case 'clock': { // he walks to the counter while the grocer points at the clock
-      const r = route([[0, 3.4], [0, 2.4], [-1.9, 2.7]], 1.4, lf);
-      P.push({who: 'youngman', p: r.p, act: r.moving ? 'walk' : 'idle', pace: 1.4, expr: r.moving ? 'worried' : 'surprised', gaze: [-3.9, 2.35, 0.8]});
+      const r = route([[0, 4.0], [0, 2.75], [-1.9, 2.6]], 2.4, lf);
+      P.push({who: 'youngman', p: r.p, act: r.moving ? 'walk' : 'idle', pace: 2.4, expr: r.moving ? 'worried' : 'surprised', gaze: [-3.9, 2.35, 0.8]});
       grocer(lf > 8 ? 'point' : 'idle', lf > 8 ? 'smug' : 'neutral', {gaze: [-3.9, 2.35, 0.8], pointUp: true}); break; }
     case 'watch': // he looks at his wrist
-      P.push({who: 'youngman', p: [-1.9, 0, 2.7], ...seq(lf, [[0, 'point', 'surprised'], [28, 'shrug', 'worried']]), gaze: 'cam'});
-      grocer('idle', 'smug', {gaze: [-1.9, 1.6, 2.7]}); break;
+      P.push({who: 'youngman', p: [-1.9, 0, 2.6], ...seq(lf, [[0, 'point', 'surprised'], [28, 'shrug', 'worried']]), gaze: 'cam'});
+      grocer('idle', 'smug', {gaze: [-1.9, 1.6, 2.6]}); break;
     case 'cta':
-      P.push({who: 'youngman', p: [-1.9, 0, 2.7], ...seq(lf, [[0, 'shrug', 'grin'], [30, 'cheer', 'proud']]), gaze: 'cam'});
-      grocer('idle', 'happy', {gaze: [-1.9, 1.6, 2.7]}); break;
+      P.push({who: 'youngman', p: [-1.9, 0, 2.6], ...seq(lf, [[0, 'shrug', 'grin'], [30, 'cheer', 'proud']]), gaze: 'cam'});
+      grocer('idle', 'happy', {gaze: [-1.9, 1.6, 2.6]}); break;
   }
   autoGaze(P, Mt);
   return {people: P, carts: [], extra: [], cars: K, meters: Mt, things: {}, clock: 5 + 50 / 60 + f / 30 / 600, nStoryCars: K.length};

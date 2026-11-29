@@ -1,0 +1,25 @@
+---
+name: kit-director
+description: Make a high-quality 3D-world animated story short (2D toon characters with shaded faces in a real lit 3D street/shop, Ricks style) with the animated-shorts-kit engine, checked by code and rendered at 1080x1920 30 fps on a Kaggle T4. Use for style 2 stories.
+---
+# kit-director: a story as a kit video, gated by code, rendered on the GPU
+Why this path: the kit engine rendered untouched is far closer to the references (shaded ball faces, thick limbs, lit clothes, rich sets, real shadows, golden light) than our own three.js stage. Our director writes story, voice and QA; the kit renders. Details and lessons: `docs/styles/kit/KIT-ENGINE.md`. The kit itself (the user's shared Drive zip) is NOT part of this repo; its licence is unstated, so never commit or publish its files.
+
+## Workflow (in order; no render before the checks pass)
+1. Story: one want, one obstacle, one twist, props-justified action, 20-30 s, 9-12 short lines (hook of 16 words or fewer). Group lines into 5-7 BEATS (kit shot names); each beat is one continuous camera take of 2-6 s.
+2. Voice: our Kokoro pipeline (`tools/render_draft.mjs` up to `data/narration.wav` and `data/words.json`), then `python3 src/engine/tools/timeline.py script.txt words.json voice.wav src/videos/<id>/timeline.ts` (script.txt has `[beat]` markers).
+3. Copy `src/videos/01_example` to `src/videos/<id>`; set `AUDIO.voice`, `look.ts` (golden hour for evening stories), `solids.ts`.
+4. `stage.ts`: people per frame. Use the constant-speed `route(points, pace, lf)` helper of `examples-kit/lastloaf/stage.ts` (speed = 0.62 x pace m/s, no easing). Acts keyed on word frames; something visibly changes every 0.5 s (pose, expression, gaze, camera). Enter shops through the opening centre.
+5. `takes.ts`: `K(time|T(beat,'word'), subjects, size, az, el, fov, {push, move, lead, dur})`. Walkers are shot from 55-125 degrees off their travel direction (side or three-quarter), never head-on. Frame ONE subject and arc to the next (two far-apart people put the lens inside a building). Hard cut at most once; every hold creeps in.
+6. SET COLLIDERS: every set piece a person or the camera can touch goes into `solids.ts` (door leaves, counter, boards, barrel, crates, shelves). The kit gates only know the street.
+7. CHECKS (all must pass; copy `examples-kit/_engine_checks/*.ts` into the kit's `src/engine/check/`): `gates.ts` (LOGIC FLOOR CAMIN CAMFACE CROP OCCL FGBLOCK), `check_slide.ts` (feet match ground speed, no walking in place, no gliding), `check_walkview.ts` (no head-on walking over 1 s, no view/mirror flicker). A waiver needs a written reason in `GATE_WAIVERS`.
+8. Stills per take (start, middle, end): `REMOTION_LOOK=full VIDEO=<id> npx remotion still src/index.ts Preview out/s.png --frame=N --gl=swangle --browser-executable=<chrome-headless-shell>`; look at them BEFORE the GPU run.
+9. GPU: `node tools/kaggle_run.mjs <kitDir> --user <u> --kit <kitDir> --video <id> --look full --concurrency 4` with `KAGGLE_API_TOKEN` in the environment (two racing submissions, auto-clean). About 5 minutes for 25 s.
+10. Eye review of the mp4: contact sheet at 1 fps plus 10 fps crops of every walk, door and cut; write the mistakes, fix the story files (not the engine), re-run from step 7.
+
+## Two small edits we made to the kit copy (describe, do not commit the kit)
+- `chars/rig.tsx`, front-view walk: sway `p.x` 0.018 to 0.009, `p.tilt` -0.035 to -0.018, head `p.hd` 0.045 to 0.02 (a head-on step read as a left-right glitch).
+- `look/draw.ts` `drawClock`: hands set to 5:50 (story specific).
+
+## Known limits
+Fixed character bank (20) and sets (grocery interior and front, downtown street of 28 shops); the shop door is propped open; a run is a fast walk; the kit has no foreground-overlap objects.
