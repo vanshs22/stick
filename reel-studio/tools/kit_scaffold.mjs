@@ -31,7 +31,7 @@ for (const n of names) {
       sw += `      P.push({who: '${id2}', p: [${c.at[0]}, 0, ${c.at[1]}], ...seq(lf, [${acts}]), gaze: ${gaze}});\n`;
     }
   }
-  for (const k of b.cars || []) sw += `      K.push(${JSON.stringify(k)});\n`;
+  for (const k of b.cars || []) sw += k.drive ? `      K.push({p: [${k.drive.from[0]} + (${k.drive.to[0]} - ${k.drive.from[0]}) * s.t, 0, ${k.drive.from[1]}], ry: ${k.ry ?? 1.5708}, col: '${k.col ?? '#a8443a'}'});\n` : `      K.push(${JSON.stringify(k)});\n`;   // drive: a car crossing the street in the background (parallax)
   for (const m of b.meters || []) sw += `      Mt.push(${JSON.stringify(m)});\n`;
   sw += `      break; }\n`;
 }
@@ -89,6 +89,29 @@ const lk = fs.readFileSync(path.join(V, 'look.ts'), 'utf8').replace(/export cons
 // 5. set.tsx: voice + cars + meters
 let st = fs.readFileSync(path.join(V, 'set.tsx'), 'utf8').replace(/voice: null/, `voice: '${id}/voice.wav'`);
 if (!/Meter/.test(st)) st = st.replace("import {Car} from '../../engine/kits/downtown/street';", "import {Car, Meter} from '../../engine/kits/downtown/street';").replace('{st.cars.map((c, i) => <Car key={i} c={c} />)}', '{st.cars.map((c, i) => <Car key={i} c={c} />)}\n  {st.meters.map((m, i) => <Meter key={i} c={m} />)}');
+// own 3D props (sketch pad with a drawn car, moving pen): sheet.pad = [{beat, p, ry, s, pen?}] shown only in those beats
+if (sheet.pad && !/PadProp/.test(st)) {
+  st = st.replace("import type {Stage} from './stage';", "import type {Stage} from './stage';\nimport {shotAt} from './stage';\nimport {oldF} from '../../engine/camera/camera';");
+  st += `
+const PADS = ${JSON.stringify(sheet.pad)};
+const padTex = (() => { let t: THREE.CanvasTexture | null = null; return () => { if (t) return t; const c = document.createElement('canvas'); c.width = 512; c.height = 640; const g = c.getContext('2d')!;
+  g.fillStyle = '#f4ecd6'; g.fillRect(0, 0, 512, 640); g.strokeStyle = '#241726'; g.lineWidth = 7; g.lineCap = 'round'; g.lineJoin = 'round';
+  g.beginPath(); g.moveTo(60, 380); g.lineTo(60, 330); g.quadraticCurveTo(110, 320, 150, 270); g.lineTo(300, 270); g.quadraticCurveTo(360, 290, 395, 330); g.lineTo(455, 340); g.lineTo(455, 380); g.closePath(); g.stroke();
+  g.beginPath(); g.moveTo(170, 280); g.lineTo(150, 330); g.lineTo(380, 330); g.lineTo(330, 282); g.closePath(); g.stroke();
+  for (const x of [145, 385]) { g.beginPath(); g.arc(x, 388, 38, 0, 7); g.stroke(); g.beginPath(); g.arc(x, 388, 12, 0, 7); g.stroke(); }
+  g.lineWidth = 3; for (let i = 0; i < 9; i++) { g.beginPath(); g.moveTo(80 + i * 40, 470); g.lineTo(100 + i * 40, 500); g.stroke(); }
+  g.font = '900 34px Impact, sans-serif'; g.fillStyle = '#241726'; g.textAlign = 'center'; g.fillText('ROSA CAR', 256, 90); g.fillRect(70, 105, 372, 5);
+  t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }; })();
+export const PadProp: React.FC<{f: number}> = ({f}) => {
+  const sh = shotAt(oldF(f / 30)), pd = PADS.find((q: any) => q.beat === sh.name); const tx = React.useMemo(() => padTex(), []);
+  if (!pd) return null; const sec = sh.lf / 30, sc = pd.s ?? 1;
+  return (<group position={pd.p} rotation={[0, pd.ry ?? 0, 0]}>
+    <mesh scale={[0.3 * sc, 0.375 * sc, 1]}><planeGeometry args={[1, 1]} /><meshBasicMaterial map={tx} side={THREE.DoubleSide} /></mesh>
+    <mesh position={[0.03 * sc + Math.sin(sec * 9) * 0.02 * sc, -0.07 * sc + Math.cos(sec * 7) * 0.015 * sc, -0.02]} rotation={[0, 0, 0.9]}><cylinderGeometry args={[0.005 * sc, 0.005 * sc, 0.1 * sc, 8]} /><meshBasicMaterial color="#b8352b" /></mesh>
+  </group>); };
+`;
+  st = st.replace('{st.meters.map((m, i) => <Meter key={i} c={m} />)}', '{st.meters.map((m, i) => <Meter key={i} c={m} />)}\n  <PadProp f={f} />');
+}
 fs.writeFileSync(path.join(V, 'set.tsx'), st);
 // 6. checks (the kit's gates + our slide and walk-view checks)
 fs.mkdirSync(path.join(kit, 'src/engine/check'), { recursive: true }); for (const f of ['check_slide.ts', 'check_walkview.ts']) fs.copyFileSync(path.join(TK, 'examples-kit/_engine_checks', f), path.join(kit, 'src/engine/check', f));

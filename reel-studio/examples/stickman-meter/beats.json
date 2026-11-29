@@ -5,42 +5,73 @@
  "props": {
   "meter": [
    [
-    8.9,
+    9.2,
     1.2,
-    8.0
+    8.2
    ],
    0.45
+  ],
+  "pad": [
+   [
+    7.4,
+    1.0,
+    7.5
+   ],
+   0.3
   ]
  },
+ "pad": [
+  {
+   "beat": "cop",
+   "p": [
+    7.5,
+    0.72,
+    7.6
+   ],
+   "ry": 3.1416,
+   "s": 0.7
+  },
+  {
+   "beat": "look",
+   "p": [
+    7.5,
+    0.72,
+    7.6
+   ],
+   "ry": 3.1416,
+   "s": 0.7
+  },
+  {
+   "beat": "sketch",
+   "p": [
+    7.4,
+    1.1,
+    7.5
+   ],
+   "ry": 3.1416,
+   "s": 1.7
+  }
+ ],
  "beats": {
   "meter": {
-   "why": "insert on the expired meter, pull to the cop's car",
+   "why": "insert on the expired meter with her car behind",
    "cars": [
     {
      "p": [
-      11,
+      7.6,
       0,
-      9.45
+      9.7
      ],
      "ry": 3.1416,
      "col": "#2f4f6a"
-    },
-    {
-     "p": [
-      -17,
-      0,
-      9.45
-     ],
-     "ry": 3.1416,
-     "col": "#a8443a"
     }
    ],
    "meters": [
     {
      "p": [
-      8.9,
+      9.2,
       0,
-      8.0
+      8.2
      ],
      "flag": 1
     }
@@ -50,9 +81,15 @@
      "who": "cop",
      "at": [
       7.6,
-      6.7
+      7.9
      ],
-     "expr": "neutral"
+     "acts": [
+      [
+       0,
+       "idle",
+       "neutral"
+      ]
+     ]
     }
    ],
    "camera": [
@@ -60,8 +97,8 @@
      "at": "start",
      "sub": "prop:meter",
      "size": "CU",
-     "az": -55,
-     "el": 8,
+     "az": 170,
+     "el": 5,
      "fov": 38,
      "opts": {
       "push": 1.06
@@ -70,33 +107,38 @@
    ]
   },
   "sprint": {
-   "why": "Rosa runs the sidewalk toward the car",
+   "why": "Rosa runs the curb; a car drives past behind for parallax",
    "cars": [
     {
      "p": [
-      11,
+      7.6,
       0,
-      9.45
+      9.7
      ],
      "ry": 3.1416,
      "col": "#2f4f6a"
     },
     {
-     "p": [
-      -17,
-      0,
-      9.45
-     ],
-     "ry": 3.1416,
+     "drive": {
+      "from": [
+       -14,
+       13.8
+      ],
+      "to": [
+       16,
+       13.8
+      ]
+     },
+     "ry": 1.5708,
      "col": "#a8443a"
     }
    ],
    "meters": [
     {
      "p": [
-      8.9,
+      9.2,
       0,
-      8.0
+      8.2
      ],
      "flag": 1
     }
@@ -107,11 +149,11 @@
      "route": [
       [
        -2.8,
-       6.6
+       7.9
       ],
       [
        2.2,
-       6.6
+       7.9
       ]
      ],
      "pace": 2.6,
@@ -124,7 +166,7 @@
      "who": "cop",
      "at": [
       7.6,
-      6.7
+      7.9
      ],
      "acts": [
       [
@@ -139,41 +181,32 @@
     {
      "at": "start",
      "sub": "woman",
-     "size": "WS",
-     "az": 8,
-     "el": 16,
-     "fov": 38
+     "size": "MS",
+     "az": 176,
+     "el": 4,
+     "fov": 44
     }
    ]
   },
   "cop": {
-   "why": "cut to the cop writing a ticket, she pants behind",
+   "why": "turn around: cop writes by her car, she pants behind",
    "cars": [
     {
      "p": [
-      11,
+      7.6,
       0,
-      9.45
+      9.7
      ],
      "ry": 3.1416,
      "col": "#2f4f6a"
-    },
-    {
-     "p": [
-      -17,
-      0,
-      9.45
-     ],
-     "ry": 3.1416,
-     "col": "#a8443a"
     }
    ],
    "meters": [
     {
      "p": [
-      8.9,
+      9.2,
       0,
-      8.0
+      8.2
      ],
      "flag": 1
     }
@@ -182,8 +215,8 @@
     {
      "who": "woman",
      "at": [
-      2.2,
-      6.6
+      5.6,
+      7.9
      ],
      "acts": [
       [
@@ -197,7 +230,7 @@
      "who": "cop",
      "at": [
       7.6,
-      6.7
+      7.9
      ],
      "acts": [
       [
@@ -218,8 +251,8 @@
      "at": "start",
      "sub": "cop",
      "size": "MS",
-     "az": -75,
-     "el": 6,
+     "az": 180,
+     "el": 4,
      "fov": 42,
      "opts": {
       "push": 1.06
@@ -229,8 +262,8 @@
      "at": "pen",
      "sub": "cop",
      "size": "MCU",
-     "az": -58,
-     "el": 5,
+     "az": 152,
+     "el": 4,
      "fov": 40,
      "opts": {
       "move": "arc"
@@ -243,29 +276,20 @@
    "cars": [
     {
      "p": [
-      11,
+      7.6,
       0,
-      9.45
+      9.7
      ],
      "ry": 3.1416,
      "col": "#2f4f6a"
-    },
-    {
-     "p": [
-      -17,
-      0,
-      9.45
-     ],
-     "ry": 3.1416,
-     "col": "#a8443a"
     }
    ],
    "meters": [
     {
      "p": [
-      8.9,
+      9.2,
       0,
-      8.0
+      8.2
      ],
      "flag": 1
     }
@@ -276,11 +300,11 @@
      "route": [
       [
        2.2,
-       6.6
+       7.9
       ],
       [
-       5.0,
-       6.6
+       5.6,
+       7.9
       ]
      ],
      "pace": 2.2,
@@ -293,9 +317,15 @@
      "who": "cop",
      "at": [
       7.6,
-      6.7
+      7.9
      ],
-     "expr": "neutral"
+     "acts": [
+      [
+       0,
+       "idle",
+       "neutral"
+      ]
+     ]
     }
    ],
    "camera": [
@@ -303,20 +333,20 @@
      "at": "start",
      "sub": "woman",
      "size": "MS",
-     "az": 15,
-     "el": 15,
-     "fov": 40
+     "az": 178,
+     "el": 4,
+     "fov": 42
     }
    ]
   },
   "plead": {
-   "why": "she begs, two shot then her face",
+   "why": "she begs; her car behind",
    "cars": [
     {
      "p": [
-      11,
+      7.6,
       0,
-      9.45
+      9.7
      ],
      "ry": 3.1416,
      "col": "#2f4f6a"
@@ -325,9 +355,9 @@
    "meters": [
     {
      "p": [
-      8.9,
+      9.2,
       0,
-      8.0
+      8.2
      ],
      "flag": 1
     }
@@ -336,8 +366,8 @@
     {
      "who": "woman",
      "at": [
-      5.0,
-      6.6
+      5.6,
+      7.9
      ],
      "acts": [
       [
@@ -349,14 +379,14 @@
      "gaze": [
       7.6,
       1.5,
-      6.7
+      7.9
      ]
     },
     {
      "who": "cop",
      "at": [
       7.6,
-      6.7
+      7.9
      ],
      "acts": [
       [
@@ -366,9 +396,9 @@
       ]
      ],
      "gaze": [
-      5.0,
+      5.6,
       1.5,
-      6.6
+      7.9
      ]
     }
    ],
@@ -377,8 +407,8 @@
      "at": "start",
      "sub": "woman",
      "size": "MCU",
-     "az": -25,
-     "el": 13,
+     "az": 172,
+     "el": 4,
      "fov": 40,
      "opts": {
       "push": 1.06
@@ -391,9 +421,9 @@
    "cars": [
     {
      "p": [
-      11,
+      7.6,
       0,
-      9.45
+      9.7
      ],
      "ry": 3.1416,
      "col": "#2f4f6a"
@@ -402,9 +432,9 @@
    "meters": [
     {
      "p": [
-      8.9,
+      9.2,
       0,
-      8.0
+      8.2
      ],
      "flag": 1
     }
@@ -413,8 +443,8 @@
     {
      "who": "woman",
      "at": [
-      5.0,
-      6.6
+      5.6,
+      7.9
      ],
      "expr": "worried"
     },
@@ -422,7 +452,7 @@
      "who": "cop",
      "at": [
       7.6,
-      6.7
+      7.9
      ],
      "acts": [
       [
@@ -439,8 +469,8 @@
      "at": "start",
      "sub": "cop",
      "size": "CU",
-     "az": -20,
-     "el": 13,
+     "az": 160,
+     "el": 4,
      "fov": 38,
      "opts": {
       "push": 1.08
@@ -449,13 +479,13 @@
    ]
   },
   "sketch": {
-   "why": "reveal: he was drawing her car; pull back wide on the pair",
+   "why": "reveal: the page is a drawing of her car; pull back to the street",
    "cars": [
     {
      "p": [
-      11,
+      7.6,
       0,
-      9.45
+      9.7
      ],
      "ry": 3.1416,
      "col": "#2f4f6a"
@@ -464,9 +494,9 @@
    "meters": [
     {
      "p": [
-      8.9,
+      9.2,
       0,
-      8.0
+      8.2
      ],
      "flag": 1
     }
@@ -475,8 +505,8 @@
     {
      "who": "woman",
      "at": [
-      5.0,
-      6.6
+      5.6,
+      7.9
      ],
      "acts": [
       [
@@ -490,7 +520,7 @@
      "who": "cop",
      "at": [
       7.6,
-      6.7
+      7.9
      ],
      "acts": [
       [
@@ -509,21 +539,35 @@
    "camera": [
     {
      "at": "start",
+     "sub": "prop:pad",
+     "size": "CU",
+     "az": 180,
+     "el": 2,
+     "fov": 38,
+     "opts": {
+      "push": 1.05
+     }
+    },
+    {
+     "at": "sketches",
      "sub": "cop",
      "size": "MS",
-     "az": -35,
-     "el": 13,
-     "fov": 40
+     "az": 168,
+     "el": 4,
+     "fov": 40,
+     "opts": {
+      "move": "pullpush"
+     }
     },
     {
      "at": "lunch",
      "sub": "cop",
-     "size": "WS",
-     "az": -72,
-     "el": 7,
-     "fov": 40,
+     "size": "MS",
+     "az": 176,
+     "el": 6,
+     "fov": 46,
      "opts": {
-      "move": "pullpush"
+      "push": 1.04
      }
     }
    ]
@@ -533,9 +577,9 @@
    "cars": [
     {
      "p": [
-      11,
+      7.6,
       0,
-      9.45
+      9.7
      ],
      "ry": 3.1416,
      "col": "#2f4f6a"
@@ -544,9 +588,9 @@
    "meters": [
     {
      "p": [
-      8.9,
+      9.2,
       0,
-      8.0
+      8.2
      ],
      "flag": 1
     }
@@ -555,8 +599,8 @@
     {
      "who": "woman",
      "at": [
-      5.0,
-      6.6
+      5.6,
+      7.9
      ],
      "acts": [
       [
@@ -571,7 +615,7 @@
      "who": "cop",
      "at": [
       7.6,
-      6.7
+      7.9
      ],
      "expr": "smug"
     }
@@ -581,8 +625,8 @@
      "at": "start",
      "sub": "woman",
      "size": "MCU",
-     "az": -25,
-     "el": 12,
+     "az": 172,
+     "el": 4,
      "fov": 38,
      "opts": {
       "push": 1.08
