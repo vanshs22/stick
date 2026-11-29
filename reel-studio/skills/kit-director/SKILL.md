@@ -21,5 +21,12 @@ Why this path: the kit engine rendered untouched is far closer to the references
 - `chars/rig.tsx`, front-view walk: sway `p.x` 0.018 to 0.009, `p.tilt` -0.035 to -0.018, head `p.hd` 0.045 to 0.02 (a head-on step read as a left-right glitch).
 - `look/draw.ts` `drawClock`: hands set to 5:50 (story specific).
 
+- `camera/camera.ts` DOF table: `{ECU 20, CU 14, MCU 12, MS 8, FS 3, WS 0, EWS 0}` px (reference: depth of field on about a third of the screen time, wides sharp; the kit default 30/28/22/17/12/7/3 was far too blurry).
+- `look/look.ts` golden grade: saturation `[0.82, 0.98, 0.9]`, curve `[0, .15, .32, .55, .77, .89, .965]` (both golden entries). Measured against reference frames r21/r26 with `measure_look.py` (kit scripts): mean/darks/highs/sat from 109/35/203/53 to 116/44/204/42 against refs 102/48/188/40. Highlights are still about 15 high: next tweak is the top two knots of the curve.
+- Kicks: `KICKS = [{t: T('door','burst'), a: 1.0, z: 0.03}, ...]` on impacts (reference: 7 frames, decaying), small roll on the door take.
+
+## Look measuring (from the cartoon-shorts-kit scripts, kept outside the repo)
+`measure_look.py frame...` prints mean, darks (p10), highs (p95), saturation per frame; `detail_check.py` prints empty%, fine/mid/coarse detail and a heat map. Compare 10 of our frames with 10 reference frames, fix the biggest column first. On The Last Loaf the detail was already in the reference range (score 29-38 vs 23-41).
+
 ## Known limits
 Fixed character bank (20) and sets (grocery interior and front, downtown street of 28 shops); the shop door is propped open; a run is a fast walk; the kit has no foreground-overlap objects.
