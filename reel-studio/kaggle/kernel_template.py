@@ -14,7 +14,7 @@ def sh(cmd, **kw):
 
 # 1. unpack toolkit + project (node_modules is bundled when the dataset was built with --with-node-modules, so no internet is needed)
 if not RS.exists():
-    tars = list(Path('/kaggle/input').rglob('*.tar.gz'))   # Kaggle usually unpacks the archive itself: then the mounted dataset already holds the rs/ folder
+    tars = list(Path('/kaggle/input').rglob('*.payload')) or list(Path('/kaggle/input').rglob('*.tar.gz'))   # Kaggle usually unpacks the archive itself: then the mounted dataset already holds the rs/ folder
     if tars:
         with tarfile.open(tars[0]) as t: t.extractall(WORK)
     else:

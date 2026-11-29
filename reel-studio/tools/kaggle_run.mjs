@@ -14,7 +14,7 @@ const OUT = path.resolve(opt('result-dir', path.join(path.dirname(P), `${path.ba
 const sh = (cmd, args, o = {}) => spawnSync(cmd, args, { encoding: 'utf8', ...o }), say = (s) => console.log(s);
 if (!fs.existsSync(path.join(P, 'data/narration.wav'))) { console.error('render the voice first (node tools/render_draft.mjs or build_video.mjs): the kernel has no internet and no Kokoro'); process.exit(1); }
 const pk = sh('node', [path.join(TK, 'tools/kaggle_pack.mjs'), P, '--user', user, '--out', out, '--tier', tier, ...(a.includes('--accum') ? ['--accum', opt('accum', '1')] : []), ...(a.includes('--shots') ? ['--shots', opt('shots', '')] : []), ...(a.includes('--scale') ? ['--scale', opt('scale', '')] : []), ...(a.includes('--probe-only') ? ['--probe-only'] : [])], { stdio: 'inherit' }); if (pk.status) process.exit(pk.status);
-const slug = JSON.parse(fs.readFileSync(path.join(out, 'dataset/dataset-metadata.json'), 'utf8')).id.split('/')[1], kid = JSON.parse(fs.readFileSync(path.join(out, 'kernel/kernel-metadata.json'), 'utf8')).id;
+let kid; const slug = JSON.parse(fs.readFileSync(path.join(out, 'dataset/dataset-metadata.json'), 'utf8')).id.split('/')[1]; kid = JSON.parse(fs.readFileSync(path.join(out, 'kernel/kernel-metadata.json'), 'utf8')).id;
 const haveCli = !sh('kaggle', ['--version']).error, haveKey = !!(process.env.KAGGLE_KEY || process.env.KAGGLE_API_TOKEN || fs.existsSync(path.join(process.env.HOME || '', '.kaggle/kaggle.json')));
 if (a.includes('--dry') || !haveCli || !haveKey) {
   say(`\nPack ready in ${out}. ${!haveCli ? 'The kaggle CLI is not installed. ' : ''}${!haveKey ? 'No Kaggle credentials found. ' : ''}Next steps (MCP or CLI, same calls):\n  1. create dataset: kaggle datasets create -p ${out}/dataset --dir-mode tar      (MCP: dataset create from ${out}/dataset, id ${user}/${slug})\n  2. push kernel (GPU on, internet on for the first probe run only): kaggle kernels push -p ${out}/kernel      (kernel ${kid})\n  3. poll: kaggle kernels status ${kid}      until complete\n  4. download: kaggle kernels output ${kid} -p ${OUT}      (the mp4 is in out/)\nThen look at gpu-probe.json in the output before trusting any speed.`); process.exit(0);
@@ -26,7 +26,17 @@ const exists = sh('kaggle', ['datasets', 'status', `${user}/${slug}`]).status ==
 if (exists) run(['datasets', 'version', '-p', path.join(out, 'dataset'), '-m', 'project', '--dir-mode', 'tar'], 'dataset version'); else run(['datasets', 'create', '-p', path.join(out, 'dataset'), '--dir-mode', 'tar'], 'dataset create');
 for (let i = 0; i < 60; i++) { const s = (sh('kaggle', ['datasets', 'status', `${user}/${slug}`]).stdout || '').trim(); if (/ready/i.test(s)) break; await new Promise((r) => setTimeout(r, 5000)); }   // a kernel pushed before the dataset is ready runs without it
 const cap = opt('timeout', a.includes('--probe-only') ? '600' : '2700');   // hard limit in seconds: a hung run frees its GPU session instead of sitting there for hours
-run(['kernels', 'push', '-p', path.join(out, 'kernel'), '--accelerator', opt('accelerator', 'NvidiaTeslaT4'), '-t', cap], 'kernel push');
+// QUEUE: the free GPU pool can be busy for minutes to an hour. Two sessions are allowed, so two submissions race on different accelerator pools (T4 and the P100 slot); the first to start wins and the other is deleted. Nobody re-submits while queued (that only loses the place in line).
+const metaF = path.join(out, 'kernel/kernel-metadata.json'), meta0 = JSON.parse(fs.readFileSync(metaF, 'utf8')), maxQ = Number(opt('max-queue', 1500));
+const racers = [{ id: meta0.id, acc: opt('accelerator', 'NvidiaTeslaT4') }, ...(a.includes('--no-race') ? [] : [{ id: `${meta0.id}-b`, acc: 'NvidiaTeslaP100' }])];
+for (const r of racers) { fs.writeFileSync(metaF, JSON.stringify({ ...meta0, id: r.id, title: r.id === meta0.id ? meta0.title : `${meta0.title} b` }, null, 1)); run(['kernels', 'push', '-p', path.join(out, 'kernel'), '--accelerator', r.acc, '-t', cap], 'kernel push', r !== racers[0]); }
+let started = false;
+for (let t = 0; t < maxQ && !started; t += 5) {
+  for (const r of racers) { const s = (sh('kaggle', ['kernels', 'status', r.id]).stdout || ''); if (/running|complete/i.test(s)) { started = true; kid = r.id; say(`${new Date().toISOString().slice(11, 19)} started on ${r.acc} (${r.id})`); break; } }
+  if (!started) await new Promise((r) => setTimeout(r, 5000));
+}
+if (started) for (const r of racers) if (r.id !== kid) run(['kernels', 'delete', r.id, '-y'], 'delete the losing racer', true);
+if (!started) { console.error('the GPU queue never released a job: try again later or lower --queue-wait'); cleanup(); process.exit(1); }
 let last = '', done = false; for (let i = 0; i < 720; i++) { const s = (sh('kaggle', ['kernels', 'status', kid]).stdout || '').trim(); if (s !== last) { say(`${new Date().toISOString().slice(11, 19)} ${s}`); last = s; } if (/complete/i.test(s)) { done = true; break; } if (/error|cancel/i.test(s)) break; await new Promise((r) => setTimeout(r, 20000)); }
 const dl = sh('kaggle', ['kernels', 'output', kid, '-p', OUT], { stdio: 'inherit' }), logs = sh('kaggle', ['kernels', 'logs', kid], { encoding: 'utf8' }).stdout || '';
 fs.mkdirSync(OUT, { recursive: true }); fs.writeFileSync(path.join(OUT, 'kernel.log.json'), logs);
