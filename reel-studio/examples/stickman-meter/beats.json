@@ -629,9 +629,9 @@
     {
      "at": "lunch",
      "sub": "cop",
-     "size": "MS",
-     "az": 176,
-     "el": 6,
+     "size": "FS",
+     "az": 165,
+     "el": 8,
      "fov": 46,
      "opts": {
       "push": 1.04

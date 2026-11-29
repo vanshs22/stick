@@ -20,6 +20,11 @@ Beat-sheet features: `cars[].drive` (a car crossing the street for parallax), `p
 - Camera: wide establishing, then push to MS/CU; low and high angles; POV/over-shoulder and car-interior views for set pieces; a prop reveal is a close-up of the prop.
 - Reveals: show the object (drawing, sign, ticket) big and readable for 1-2 s; draw it live if the line says "drawing".
 
+## Reference grammar (measured, `docs/styles/kit/REFERENCE-GRAMMAR.md`)
+- One visual idea per line; the picture shows the line's key noun, readable (a sign with words). Scale ladder per idea: wide > mid > face > macro on the object. Cause-effect chain that escalates, ironic twist, calm last image.
+- Camera: moving 52-70 % of the time, median setup 2.7 s, 2.7 cuts per 10 s for cut-heavy shorts; follows the story object; angle and size change every shot; a hold creeps in at least 0.15 % per frame (the scaffold derives every key's push from its duration).
+- The scaffold lint enforces: macro on the object, no equal neighbours, camera key per 3 s, poses every 1.6 s, low/high angle, atmos, kick.
+
 ## Staging rules learned from the random script
 - A held prop (pad, sign) must sit at waist height, never touching the chin: the kit's ink/depth pass draws a dark halo on the face where a near object meets it (found by bisecting stills: shading off, atmos off, still there).
 - SET FIT: the story may only use places and props the kit has (downtown street with cars, meters, hydrants, clock; grocery front/interior; 20 characters). Re-stage the story, not the kit.

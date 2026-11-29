@@ -71,3 +71,6 @@ Write 6+ lines per 15 s, each line a different picture (new place, character, ob
 
 ## 11. Set fit (style 2, kit engine)
 Before writing, check the world exists: kit places are a downtown street (cars, Park-O-Meters, hydrants, street clock, 28 shops) and a grocery (front, interior, counter, clock). Cast is the 20-person bank. Props the story needs must be in that list; a parked car is never visible from the sidewalk, so make the meter, door or clock the visual. If a place or prop is missing, change the story, not the engine. Group lines into 6-8 beats; never key a second subject while a walker is still moving.
+
+## 12. Reference story grammar (3 shorts re-measured)
+One visual idea per line (the key noun must be drawable and readable: a sign, a bell, a drawing). Chain cause and effect and escalate each beat; the twist reframes the first image; end on a calm, ironic image. Plan the scale ladder (wide, mid, face, macro on the object) and where the camera follows the object. Details: `docs/styles/kit/REFERENCE-GRAMMAR.md`.

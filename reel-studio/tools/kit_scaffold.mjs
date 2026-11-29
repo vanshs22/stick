@@ -11,6 +11,7 @@ const a = process.argv.slice(2), TK = path.resolve(path.dirname(fileURLToPath(im
 const kit = path.resolve(a[0] || ''), sheet = a[1] && fs.existsSync(a[1]) ? JSON.parse(fs.readFileSync(a[1], 'utf8')) : null;
 if (!sheet || !fs.existsSync(path.join(kit, 'src/engine'))) { console.error('usage: kit_scaffold.mjs <kitDir> <beats.json> --script s.txt --words w.json --voice v.wav'); process.exit(2); }
 const id = sheet.id, V = path.join(kit, 'src/videos', id), names = Object.keys(sheet.beats);
+const BEATSECS = (() => { const sc = fs.existsSync(opt('script', '')) ? fs.readFileSync(opt('script', ''), 'utf8') : '', per = {}; for (const m of sc.matchAll(/\[(\w+)\]([^\[]*)/g)) per[m[1]] = m[2].trim().split(/\s+/).length / 2.7; return per; })();   // about 2.7 words per second
 // 0. BEAT-SHEET LINT (cinematography rules from the references; fail = fix the sheet before anything is generated)
 { const bad = [], warn = [], keys = names.flatMap((n) => (sheet.beats[n].camera || []).map((c) => ({ n, ...c }))), sizes = keys.map((k) => k.size), rank = { ECU: 0, CU: 1, MCU: 2, MS: 3, FS: 4, WS: 5, EWS: 6 };
   for (const n of names) if (!(sheet.beats[n].camera || []).length) bad.push(`beat ${n}: no camera key`);
@@ -24,6 +25,8 @@ const id = sheet.id, V = path.join(kit, 'src/videos', id), names = Object.keys(s
     for (const n of names) { const secs = (per[n] || 0) / 2.7, b = sheet.beats[n], acts = (b.cast || []).reduce((a, c) => a + (c.acts ? c.acts.length : c.route ? 2 : 1), 0), ks = (b.camera || []).length;
       if (secs > 3.2 && ks < 2) warn.push(`beat ${n} (~${secs.toFixed(1)} s) has ${ks} camera key: add a push or an angle change every 3 s`);
       if (secs > 2.5 && (b.cast || []).filter((c) => !c.route).length && acts < Math.ceil(secs / 1.6)) warn.push(`beat ${n} (~${secs.toFixed(1)} s): only ${acts} acts for standing cast; the references change pose/expression every 0.5-1.5 s`); } }
+  if (!keys.some((k) => String(k.sub).startsWith('prop:'))) warn.push('no macro on the story object (prop: key): the references cut to the key noun (bell, sign, drawing) in a close-up');
+  for (const n of names) { const ks = sheet.beats[n].camera || []; for (let i = 1; i < ks.length; i++) if (ks[i].size === ks[i - 1].size && Math.abs((ks[i].az ?? 15) - (ks[i - 1].az ?? 15)) < 25) warn.push(`beat ${n}: keys ${i} and ${i + 1} share size and angle: climb the scale ladder (WS>MS>CU>macro) or change the angle`); }
   if (!sheet.atmos) warn.push('no atmos (dust/light shafts): references carry depth cues in every shot');
   if (!sheet.kicks || !sheet.kicks.length) warn.push('no camera kick on an impact word');
   for (const w of warn) console.log('LINT warn', w); if (bad.length) { for (const w of bad) console.log('LINT FAIL', w); process.exit(1); } }
@@ -81,7 +84,8 @@ let tk = '';
 for (const n of names) {
   const b = sheet.beats[n], keys = (b.camera || []).map((c, i) => {
     const sub = Array.isArray(c.sub) ? (c.sub.length === 1 ? `'${c.sub[0]}'` : JSON.stringify(c.sub)) : `'${c.sub}'`, at = c.at === 'start' || c.at == null ? `R.${n}` : `T('${n}', '${c.at}')`;
-    const o = { push: 1.05, ...(c.opts || {}) }; const cutKey = o.cut; delete o.cut; if (i && !o.move && !cutKey) { o.move = 'dolly'; o.dur = o.dur ?? 0.8; o.lead = o.lead ?? 0.3; }
+    const kd = Math.max(1.2, (BEATSECS[n] || 3) / Math.max(1, (b.camera || []).length)), auto = +Math.min(1.22, Math.max(1.05, 1 + 0.045 * kd)).toFixed(3);   // reference creep: 0.15 %/frame at least, so a 2 s hold needs about 1.09
+    const o = { ...(c.opts || {}) }; o.push = Math.max(o.push ?? 0, auto); const cutKey = o.cut; delete o.cut; if (i && !o.move && !cutKey) { o.move = 'dolly'; o.dur = o.dur ?? 0.8; o.lead = o.lead ?? 0.3; }
     return `    K(${at}, ${sub}, '${c.size}', ${c.az ?? 15}, ${c.el ?? 6}, ${c.fov ?? 40}, ${JSON.stringify(o).replace(/"([a-z0-9]+)":/gi, '$1:').replace(/"/g, "'")})`;
   });
   tk += `  {name: '${n}', why: ${JSON.stringify(b.why || n)}, keys: [\n${keys.join(',\n')}]},\n`;
