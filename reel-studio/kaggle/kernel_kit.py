@@ -27,7 +27,7 @@ exe = (glob.glob('/root/.cache/ms-playwright/chromium_headless_shell-*/chrome-he
 print('GL:', gl, '| gpu:', smi.strip().replace('\n', ' ; '), '| chrome:', exe, flush=True)
 out = WORK / 'out'; out.mkdir(exist_ok=True)
 env.update({'VIDEO': CFG['video'], 'REMOTION_LOOK': CFG['look']})
-cmd = ['npx', 'remotion', 'render', 'src/index.ts', 'Video', str(out / 'video.mp4'), f'--gl={gl}', f'--browser-executable={exe}', f"--concurrency={CFG['concurrency']}", '--codec=h264', '--crf=16', f"--scale={CFG['scale']}", '--timeout=240000']
+cmd = ['npx', 'remotion', 'render', 'src/index.ts', CFG.get('comp', 'Video'), str(out / 'video.mp4'), f'--gl={gl}', f'--browser-executable={exe}', f"--concurrency={CFG['concurrency']}", '--codec=h264', '--crf=16', f"--scale={CFG['scale']}", '--timeout=240000']
 if CFG.get('frames'): cmd.append(f"--frames={CFG['frames']}")
 t1 = time.time(); r = subprocess.run(cmd, env=env, text=True, stdout=open(WORK / 'render.log', 'w'), stderr=subprocess.STDOUT)
 print('render exit', r.returncode, '| render seconds', round(time.time() - t1), flush=True)

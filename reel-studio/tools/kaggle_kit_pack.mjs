@@ -13,7 +13,7 @@ const slug = `reel-kit-${video.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`.slice
 fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(path.join(out, 'dataset'), { recursive: true }); fs.mkdirSync(path.join(out, 'kernel'), { recursive: true });
 const tar = spawnSync('tar', ['-czf', path.join(out, 'dataset', `${slug}.payload`), '--exclude=node_modules', '--exclude=./out', '--exclude=.git', '-C', kit, '.'], { encoding: 'utf8' }); if (tar.status) { console.error(tar.stderr); process.exit(1); }
 fs.writeFileSync(path.join(out, 'dataset/dataset-metadata.json'), JSON.stringify({ title: slug, id: `${user}/${slug}`, licenses: [{ name: 'CC0-1.0' }] }, null, 1));
-const cfg = { video, look: opt('look', 'full'), frames: opt('frames', ''), concurrency: +opt('concurrency', '4'), scale: opt('scale', '1') };
+const cfg = { comp: opt('comp', 'Video'), video, look: opt('look', 'full'), frames: opt('frames', ''), concurrency: +opt('concurrency', '4'), scale: opt('scale', '1') };
 fs.writeFileSync(path.join(out, 'kernel/kernel.py'), fs.readFileSync(path.join(TK, 'kaggle/kernel_kit.py'), 'utf8').replace('__CFG__', JSON.stringify(cfg)));
 fs.writeFileSync(path.join(out, 'kernel/kernel-metadata.json'), JSON.stringify({ id: `${user}/${slug}-render`, title: `${slug} render`, code_file: 'kernel.py', language: 'python', kernel_type: 'script', is_private: true, enable_gpu: true, enable_internet: true, dataset_sources: [`${user}/${slug}`], competition_sources: [], kernel_sources: [] }, null, 1));
 console.log(`packed ${out}: dataset ${slug}.payload (${(fs.statSync(path.join(out, 'dataset', slug + '.payload')).size / 1048576).toFixed(1)} MB), kernel ${user}/${slug}-render, video ${video}, look ${cfg.look}`);
