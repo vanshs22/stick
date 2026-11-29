@@ -11,9 +11,9 @@ export const TAKES: Take[] = [
   {name: 'pass', why: 'he pants; a woman strolls past; push to her humming face', keys: [
     K(R.pass, 'youngman', 'MS', 40, 4, 42, {push: 1.04}),
     K(T('pass', 'humming'), 'grandma', 'MCU', -30, 3, 40, {move: 'arc', dur: 0.8, lead: 0.3, push: 1.05})]},
-  {name: 'door', why: 'cut: he bursts through the open door', keys: [K(R.door, 'youngman', 'MS', 35, 4, 42, {push: 1.08})]},
+  {name: 'door', why: 'cut: he bursts through the open door', keys: [K(R.door, 'youngman', 'MS', 8, 4, 42, {push: 1.08})]},
   {name: 'clock', why: 'inside: the grocer points, the camera swings to the clock', keys: [
-    K(R.clock, 'goldman', 'MS', 55, 6, 42, {push: 1.04}),
+    K(R.clock, 'goldman', 'MS', 150, 6, 42, {push: 1.04}),
     K(T('clock', 'clock'), 'prop:clock', 'CU', 80, 2, 38, {move: 'dolly', dur: 0.7, lead: 0.2, push: 1.05})]},
   {name: 'watch', why: 'his wrist, then the shrug', keys: [K(R.watch, 'arms:youngman', 'MCU', 115, 3, 40, {push: 1.06})]},
   {name: 'cta', why: 'last frame on his face', keys: [K(R.cta, 'youngman', 'CU', 115, 3, 38, {push: 1.08})]},
