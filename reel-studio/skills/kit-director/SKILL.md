@@ -25,6 +25,13 @@ Beat-sheet features: `cars[].drive` (a car crossing the street for parallax), `p
 - Camera: moving 52-70 % of the time, median setup 2.7 s, 2.7 cuts per 10 s for cut-heavy shorts; follows the story object; angle and size change every shot; a hold creeps in at least 0.15 % per frame (the scaffold derives every key's push from its duration).
 - The scaffold lint enforces: macro on the object, no equal neighbours, camera key per 3 s, poses every 1.6 s, low/high angle, atmos, kick.
 
+## Continuity and logic rules (user review of v6: "the car changes colour and shape, nothing is calculated")
+- Hero objects are defined ONCE and are identical in every beat (the scaffold lint fails otherwise). Give the hero car a saturated colour (red survives fog and depth of field; grey-blue read as a different car every shot), show it WHOLE in an establishing key (`car:0`, size MS, fov 80+, az 180, car at z 11.6 so the lens stays out of the shop front) before any close-up, and put the camera on it again whenever the line says "car".
+- The camera lands on every named object: sheet `nouns` maps word -> camera subject (`car:0`, `meter:0`, `prop:pad`); the lint fails when a line names it and no key frames it.
+- Carried props follow their owner every frame (`carry`) and sit at hand height (hanging hand about y 0.55), never at face height.
+- A background car that drives past must keep at least 3 m from every parked car (LOGIC gate).
+- Rosa "sprints": the rig has no run cycle; a pace-2.6 walk is the fastest honest motion. Say "hurried" in the story or accept the limit.
+
 ## Staging rules learned from the random script
 - A held prop (pad, sign) must sit at waist height, never touching the chin: the kit's ink/depth pass draws a dark halo on the face where a near object meets it (found by bisecting stills: shading off, atmos off, still there).
 - SET FIT: the story may only use places and props the kit has (downtown street with cars, meters, hydrants, clock; grocery front/interior; 20 characters). Re-stage the story, not the kit.
