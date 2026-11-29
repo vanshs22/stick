@@ -104,3 +104,13 @@ Measured in the references (animated-shorts-kit 03_CAMERA_GRAMMAR, mromidev repo
 
 ## 13. Look numbers to match (reference, 1080x1920; full list docs/styles/learn/mromidev-measured.md and drive-kits.md)
 World ink #0b0a0c, 3.1 px (2.2 px at 90 m), strength 1.0, silhouettes + depth jumps + creases only, no line on wall/floor joins; no film grain; neutral tone map (whites reach 0.97); bloom only above 1.0; vignette day 0.14, golden 0.25, night 0.54; character ink #241726 with the heavy side bottom-right; heads luma 0.93; walk bob 3-7 %, lean 1-7 degrees, step 9-12 frames; blinks every 0.5-2.3 s lasting 4 frames; fog = horizon colour; golden = backlit low sun with violet-blue shadows. Gate every look pass by numbers (mean, p10, p95, saturation of 20 reference frames vs 20 of ours, fix the biggest column) and by an eye review of a contact sheet before any critic script.
+
+
+## 14. Eye review of the first GPU render of "Closing Time" (round 1, before any critic ran)
+Findings and the rule each one became:
+1. The opening 5.6 s had him standing beside a bin in a tiny wide shot: a take must have the hero MOVE through it (the walk now spans the whole first take). Rule: no take longer than 2 s with every actor standing still.
+2. "A man strolled past" showed a 1.6 m shuffle: a line whose verb is a motion (strolled, walked, ran, crossed, passed) needs visible travel of at least 3 m (about 2.3 s at 1.3 m/s); across a take the walk can run through several lines.
+3. "He pulled the door" was framed along the street with the door out of shot (my own rule "one side of the street per take" moved the camera to the sidewalk). New critic gate `check_cinematography`: the door must be inside the safe frame while it opens (`the door is out of frame while it opens`). For door actions frame the door itself (subject `door`, medium-wide).
+4. During the travel from the hero to the passer the hero left the frame on his own beat ("twice"): the key word of a part must be on its own subject; start the move after the word, not before.
+5. Good and kept: long receding sidewalk with props, warm world ink, takes that glide subject to subject, dissolve into the shop.
+Speed of the GPU path (measured): 826 frames at 1080x1920, 16 passes, 588 s of rendering on a T4; kernel setup 24 s with the single-file payload.

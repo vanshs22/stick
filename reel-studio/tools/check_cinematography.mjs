@@ -89,6 +89,11 @@ for (const s of stage) {
   } else prevMove = null;
   // composition: the focus subject must be in the safe frame at start / middle / end
   const fsId = typeof spec.focus?.target === 'string' ? spec.focus.target : typeof spec.subject === 'string' ? spec.subject : null;
+  // ACTION TARGET IN FRAME (learned from Closing Time: "he pulled the door" with the door out of shot): a door that swings during the shot must be visible while it swings
+  for (const q of s.props?.props3d || []) {
+    if (q.kind !== 'shopdoor' || !Array.isArray(q.open) || q.open[0] < 0.25 || q.open[0] > d - 0.05) continue;
+    const tt = Math.min(d, q.open[0] + (q.open[1] || 0.4) * 0.5); try { const cc = cameraAt(spec, subjectsAt(s, tt), tt, d), pp = project([q.at?.[0] ?? 0, 1.1, q.at?.[1] ?? 0], cc); if (pp.x < 0.04 || pp.x > 0.96 || pp.y < 0.04 || pp.y > 0.96) add('major', s.id, 'the door is out of frame while it opens', `at ${tt.toFixed(1)} s the door is at x ${pp.x.toFixed(2)} y ${pp.y.toFixed(2)}`, 'the object of the action stays in the safe frame when it happens', 'Frame the door (subject door, or a framing that holds both him and the door), or move the opening to a shot that shows it', { timestamp_sec: +tt.toFixed(2) }); } catch (e) { /* camera errors are reported elsewhere */ }
+  }
   const keyAt = (lab) => { if (type !== 'take' || !(mv.keys || []).length) return { subject: fsId, framing: spec.framing }; const u = lab === 'start' ? 0 : lab === 'middle' ? 0.5 : 1, k = mv.keys.reduce((bst, x) => (Math.abs((x.t ?? 0) - u) < Math.abs((bst.t ?? 0) - u) ? x : bst)); return { subject: k.subject || spec.subject, framing: k.framing || spec.framing }; };   // a take checks the subject and framing of the key that is active at that moment
   const multiTake = type === 'take' && new Set((mv.keys || []).map((q) => q.subject).filter(Boolean)).size > 1;   // mid-travel between two subjects: the subject check runs at the keys, not in transit
   if (fsId || type === 'take') for (const [lab, c] of [['start', c0], ['middle', cm], ['end', c1]]) {

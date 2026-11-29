@@ -26,9 +26,9 @@ const exists = sh('kaggle', ['datasets', 'status', `${user}/${slug}`]).status ==
 if (exists) run(['datasets', 'version', '-p', path.join(out, 'dataset'), '-m', 'project', '--dir-mode', 'tar'], 'dataset version'); else run(['datasets', 'create', '-p', path.join(out, 'dataset'), '--dir-mode', 'tar'], 'dataset create');
 for (let i = 0; i < 60; i++) { const s = (sh('kaggle', ['datasets', 'status', `${user}/${slug}`]).stdout || '').trim(); if (/ready/i.test(s)) break; await new Promise((r) => setTimeout(r, 5000)); }   // a kernel pushed before the dataset is ready runs without it
 const cap = opt('timeout', a.includes('--probe-only') ? '600' : '2700');   // hard limit in seconds: a hung run frees its GPU session instead of sitting there for hours
-// QUEUE: the free GPU pool can be busy for minutes to an hour. Two sessions are allowed, so two submissions race on different accelerator pools (T4 and the P100 slot); the first to start wins and the other is deleted. Nobody re-submits while queued (that only loses the place in line).
+// QUEUE: the free GPU pool can be busy for minutes to an hour. Two sessions are allowed, so two submissions race (the P100 slot is only a retired alias of the T4); the first to start wins and the other is deleted. Nobody re-submits while queued (that only loses the place in line).
 const metaF = path.join(out, 'kernel/kernel-metadata.json'), meta0 = JSON.parse(fs.readFileSync(metaF, 'utf8')), maxQ = Number(opt('max-queue', 1500));
-const racers = [{ id: meta0.id, acc: opt('accelerator', 'NvidiaTeslaT4') }, ...(a.includes('--no-race') ? [] : [{ id: `${meta0.id}-b`, acc: 'NvidiaTeslaP100' }])];
+const racers = [{ id: meta0.id, acc: opt('accelerator', 'NvidiaTeslaT4') }, ...(a.includes('--no-race') ? [] : [{ id: `${meta0.id}-b`, acc: 'NvidiaTeslaT4' }])];
 for (const r of racers) { fs.writeFileSync(metaF, JSON.stringify({ ...meta0, id: r.id, title: r.id === meta0.id ? meta0.title : `${meta0.title} b` }, null, 1)); run(['kernels', 'push', '-p', path.join(out, 'kernel'), '--accelerator', r.acc, '-t', cap], 'kernel push', r !== racers[0]); }
 let started = false;
 for (let t = 0; t < maxQ && !started; t += 5) {
