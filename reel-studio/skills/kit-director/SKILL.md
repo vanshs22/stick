@@ -5,10 +5,20 @@ description: Make a high-quality 3D-world animated story short (2D toon characte
 # kit-director: a story as a kit video, gated by code, rendered on the GPU
 Why this path: the kit engine rendered untouched is far closer to the references (shaded ball faces, thick limbs, lit clothes, rich sets, real shadows, golden light) than our own three.js stage. Our director writes story, voice and QA; the kit renders. Details and lessons: `docs/styles/kit/KIT-ENGINE.md`. The kit itself (the user's shared Drive zip) is NOT part of this repo; its licence is unstated, so never commit or publish its files.
 
+## Step 0 (once per kit copy): `node tools/kit_patch_look.mjs <kitDir>`
+Adds OUR form-shading pass to every character card: key light upper left, cool shadow on the right, neck and belly shadow, soft cloth folds, rim light, sphere shading on heads (references: clothes carry fold shadows, heads read as spheres). Idempotent; inserts only our lines (kit files are never committed).
+
 ## Fast path: beat sheet -> scaffold (use this first)
 Write `beats.json` (format in the header of `tools/kit_scaffold.mjs`: per beat cast with routes/acts, camera keys, cars, meters) and `script.txt` with `[beat]` markers, then:
 `node tools/kit_scaffold.mjs <kitDir> beats.json --script script.txt --words words.json --voice voice.wav`
-It writes timeline/stage/takes/solids/look/set and runs gates + slide + walkview. Fix the beat sheet until all three print PASS; never hand-edit generated files. Proven on a random script (`examples/stickman-meter`, parking-meter story): 0 gate failures needed engine edits; 6 beat-sheet edits, all now rules below.
+It first LINTS the sheet (no camera, three equal shot sizes in a row = FAIL; no close-up, no wide, under 3 azimuth sectors, no low/high angle, parked cars behind the lens, no `atmos`, no kick = warnings: fix every warning), then writes timeline/stage/takes/solids/look/set and runs gates + slide + walkview.
+Beat-sheet features: `cars[].drive` (a car crossing the street for parallax), `pad` (sketch pad whose drawing is drawn by a moving pen, progress `from`..`to` per beat), `atmos` (floating dust + light shafts = the depth cues every reference frame carries), key option `cut:true` (hard cut: never arc a camera across a walker's travel axis, it flips the walk view). Fix the beat sheet until all three print PASS; never hand-edit generated files. Proven on a random script (`examples/stickman-meter`, parking-meter story): 0 gate failures needed engine edits; 6 beat-sheet edits, all now rules below.
+
+## What the references do that the sheet must copy (measured by eye on 5 refs: grave bell, coasters, crash instinct, railroads, silent town)
+- Characters: ball head with soft sphere shading, thick ink outline, clothes with fold shadows and rim light, props held in hand (shovel, lantern, notebook), clear emotion face every beat.
+- World: every frame has 3 depth layers (foreground blur/prop, subject, backdrop with real buildings or hills) plus particles/light shafts; colour mood changes per scene (warm interior, blue night); signs and props carry the story words.
+- Camera: wide establishing, then push to MS/CU; low and high angles; POV/over-shoulder and car-interior views for set pieces; a prop reveal is a close-up of the prop.
+- Reveals: show the object (drawing, sign, ticket) big and readable for 1-2 s; draw it live if the line says "drawing".
 
 ## Staging rules learned from the random script
 - SET FIT: the story may only use places and props the kit has (downtown street with cars, meters, hydrants, clock; grocery front/interior; 20 characters). Re-stage the story, not the kit.
