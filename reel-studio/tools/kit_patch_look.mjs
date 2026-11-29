@@ -21,7 +21,7 @@ function shadeCard(c: HTMLCanvasElement, key: string) {
     gr = g.createLinearGradient(w * 0.12, 0, w * 0.96, 0); gr.addColorStop(0, 'rgba(60,40,90,0)'); gr.addColorStop(0.5, 'rgba(60,40,90,0.10)'); gr.addColorStop(1, 'rgba(40,24,70,' + (kind === 'hat' ? 0.30 : 0.42) + ')'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
   }
   if (kind === 'body') {
-    gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(25,15,45,0.34)'); gr.addColorStop(0.3, 'rgba(25,15,45,0)'); gr.addColorStop(0.72, 'rgba(25,15,45,0)'); gr.addColorStop(1, 'rgba(25,15,45,0.30)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(25,15,45,0.12)'); gr.addColorStop(0.2, 'rgba(25,15,45,0)'); gr.addColorStop(0.72, 'rgba(25,15,45,0)'); gr.addColorStop(1, 'rgba(25,15,45,0.30)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
     let sd = 7; for (let i = 0; i < key.length; i++) sd = (sd * 31 + key.charCodeAt(i)) % 9973; const r = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
     g.strokeStyle = 'rgba(25,14,45,0.20)'; g.lineCap = 'round';   // soft folds: curved strokes across the cloth
     for (let i = 0; i < (side ? 3 : 5); i++) { const x = w * (0.22 + 0.56 * r()), y = h * (0.34 + 0.4 * r()), d = w * (0.12 + 0.1 * r()); g.lineWidth = w * (0.012 + 0.012 * r()); g.beginPath(); g.moveTo(x - d, y - d * 0.5); g.quadraticCurveTo(x, y + d * 0.35, x + d, y - d * 0.15); g.stroke(); }

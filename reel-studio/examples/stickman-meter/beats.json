@@ -232,6 +232,16 @@
        0,
        "tired",
        "worried"
+      ],
+      [
+       70,
+       "lookSide",
+       "worried"
+      ],
+      [
+       130,
+       "tired",
+       "shock"
       ]
      ]
     },
@@ -248,7 +258,22 @@
        "neutral"
       ],
       [
-       100,
+       40,
+       "lookSide",
+       "smug"
+      ],
+      [
+       80,
+       "talk",
+       "smug"
+      ],
+      [
+       120,
+       "idle",
+       "smug"
+      ],
+      [
+       150,
        "point",
        "smug"
       ]
@@ -276,6 +301,17 @@
      "fov": 40,
      "opts": {
       "move": "arc"
+     }
+    },
+    {
+     "at": "moving",
+     "sub": "cop",
+     "size": "CU",
+     "az": 172,
+     "el": 2,
+     "fov": 36,
+     "opts": {
+      "push": 1.08
      }
     }
    ]
@@ -524,6 +560,16 @@
        0,
        "idle",
        "shock"
+      ],
+      [
+       60,
+       "lookSide",
+       "worried"
+      ],
+      [
+       120,
+       "idle",
+       "surprised"
       ]
      ]
     },
@@ -540,7 +586,17 @@
        "smug"
       ],
       [
+       50,
+       "shrug",
+       "smug"
+      ],
+      [
        100,
+       "talk",
+       "smug"
+      ],
+      [
+       140,
        "shrug",
        "smug"
       ]

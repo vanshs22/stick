@@ -20,6 +20,10 @@ const id = sheet.id, V = path.join(kit, 'src/videos', id), names = Object.keys(s
   if (new Set(keys.map((k) => Math.round((k.az ?? 15) / 45))).size < 3) warn.push('fewer than 3 distinct camera azimuth sectors: add angle variety');
   if (!keys.some((k) => (k.el ?? 6) <= 0 || (k.el ?? 6) >= 14)) warn.push('no low (el<=0) or high (el>=14) angle in the film');
   for (const n of names) { const b = sheet.beats[n]; if ((b.cars || []).some((c) => !c.drive) && (b.camera || []).every((k) => Math.abs(k.az ?? 15) < 120 && (k.el ?? 6) < 14 && !String(k.sub).startsWith('prop:') === false ? false : Math.abs(k.az ?? 15) < 120 && (k.el ?? 6) < 14)) warn.push(`beat ${n}: parked cars sit behind the street-side lens; use az 150-180 (turn-around) so the car shows, or el >= 14`); }
+  { const sc = fs.existsSync(opt('script', '')) ? fs.readFileSync(opt('script', ''), 'utf8') : '', per = {}; for (const m of sc.matchAll(/\[(\w+)\]([^\[]*)/g)) per[m[1]] = m[2].trim().split(/\s+/).length;   // words per beat (about 2.7 words/s)
+    for (const n of names) { const secs = (per[n] || 0) / 2.7, b = sheet.beats[n], acts = (b.cast || []).reduce((a, c) => a + (c.acts ? c.acts.length : c.route ? 2 : 1), 0), ks = (b.camera || []).length;
+      if (secs > 3.2 && ks < 2) warn.push(`beat ${n} (~${secs.toFixed(1)} s) has ${ks} camera key: add a push or an angle change every 3 s`);
+      if (secs > 2.5 && (b.cast || []).filter((c) => !c.route).length && acts < Math.ceil(secs / 1.6)) warn.push(`beat ${n} (~${secs.toFixed(1)} s): only ${acts} acts for standing cast; the references change pose/expression every 0.5-1.5 s`); } }
   if (!sheet.atmos) warn.push('no atmos (dust/light shafts): references carry depth cues in every shot');
   if (!sheet.kicks || !sheet.kicks.length) warn.push('no camera kick on an impact word');
   for (const w of warn) console.log('LINT warn', w); if (bad.length) { for (const w of bad) console.log('LINT FAIL', w); process.exit(1); } }
