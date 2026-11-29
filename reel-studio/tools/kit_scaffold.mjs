@@ -27,6 +27,10 @@ const BEATSECS = (() => { const sc = fs.existsSync(opt('script', '')) ? fs.readF
       if (secs > 2.5 && (b.cast || []).filter((c) => !c.route).length && acts < Math.ceil(secs / 1.6)) warn.push(`beat ${n} (~${secs.toFixed(1)} s): only ${acts} acts for standing cast; the references change pose/expression every 0.5-1.5 s`); } }
   if (!keys.some((k) => String(k.sub).startsWith('prop:'))) warn.push('no macro on the story object (prop: key): the references cut to the key noun (bell, sign, drawing) in a close-up');
   for (const n of names) { const ks = sheet.beats[n].camera || []; for (let i = 1; i < ks.length; i++) if (ks[i].size === ks[i - 1].size && Math.abs((ks[i].az ?? 15) - (ks[i - 1].az ?? 15)) < 25) warn.push(`beat ${n}: keys ${i} and ${i + 1} share size and angle: climb the scale ladder (WS>MS>CU>macro) or change the angle`); }
+  { const ser = (a) => JSON.stringify((a || []).filter((q) => !q.drive)); const ref = ser(sheet.beats[names[0]].cars), refm = ser(sheet.beats[names[0]].meters);
+    for (const n of names) { if (ser(sheet.beats[n].cars) !== ref) bad.push(`beat ${n}: parked cars differ from beat ${names[0]} (colour/position/shape must be identical in every shot: continuity)`); if (ser(sheet.beats[n].meters) !== refm) bad.push(`beat ${n}: meters differ from beat ${names[0]}`); } }
+  { const lex = sheet.nouns || {}, sc = fs.existsSync(opt('script', '')) ? fs.readFileSync(opt('script', ''), 'utf8') : '';   // every named object must get a camera key on it in its beat (the camera lands on the noun)
+    for (const m of sc.matchAll(/\[(\w+)\]([^\[]*)/g)) for (const [w, sub] of Object.entries(lex)) if (new RegExp('\\b' + w + 's?\\b', 'i').test(m[2]) && sheet.beats[m[1]] && !(sheet.beats[m[1]].camera || []).some((k) => String(k.sub) === sub || (Array.isArray(k.sub) && k.sub.includes(sub)))) bad.push(`beat ${m[1]}: the line says "${w}" but no camera key frames ${sub}`); }
   if (!sheet.atmos) warn.push('no atmos (dust/light shafts): references carry depth cues in every shot');
   if (!sheet.kicks || !sheet.kicks.length) warn.push('no camera kick on an impact word');
   for (const w of warn) console.log('LINT warn', w); if (bad.length) { for (const w of bad) console.log('LINT FAIL', w); process.exit(1); } }
@@ -43,11 +47,12 @@ for (const n of names) {
   for (const c of b.cast || []) {
     const id2 = c.who, pace = c.pace ?? 1.4, exprMove = c.exprMove ?? 'worried', after = c.after ?? ['idle', c.expr ?? 'neutral'];
     const gaze = c.gaze === 'cam' ? `'cam'` : c.gaze ? JSON.stringify(c.gaze) : 'undefined';
+    const cy = c.carry?.coins ? (pv) => `T.coins = [{p: [${pv}[0] + ${c.carry.coins[0]}, ${c.carry.coins[1]}, ${pv}[2] + ${c.carry.coins[2]}], n: 5, t: lf / 30}]; ` : () => '';   // carried prop follows its owner every frame
     if (c.route) {
-      sw += `      { const r = route(${JSON.stringify(c.route)}, ${pace}, lf, ${c.start ?? 0}); P.push({who: '${id2}', p: r.p, act: r.moving ? 'walk' : '${after[0]}', pace: ${pace}, expr: r.moving ? '${exprMove}' : '${after[1]}', gaze: ${gaze}}); }\n`;
+      sw += `      { const r = route(${JSON.stringify(c.route)}, ${pace}, lf, ${c.start ?? 0}); ${cy('r.p')}P.push({who: '${id2}', p: r.p, act: r.moving ? 'walk' : '${after[0]}', pace: ${pace}, expr: r.moving ? '${exprMove}' : '${after[1]}', gaze: ${gaze}}); }\n`;
     } else {
       const acts = (c.acts || [[0, 'idle', c.expr ?? 'neutral']]).map(([t, ac, ex]) => `[${when(n, t)}, '${ac}', '${ex}']`).join(', ');
-      sw += `      P.push({who: '${id2}', p: [${c.at[0]}, 0, ${c.at[1]}], ...seq(lf, [${acts}]), gaze: ${gaze}});\n`;
+      sw += `      ${cy(`[${c.at[0]}, 0, ${c.at[1]}]`)}P.push({who: '${id2}', p: [${c.at[0]}, 0, ${c.at[1]}], ...seq(lf, [${acts}]), gaze: ${gaze}});\n`;
     }
   }
   for (const k of b.cars || []) sw += k.drive ? `      K.push({p: [${k.drive.from[0]} + (${k.drive.to[0]} - ${k.drive.from[0]}) * s.t, 0, ${k.drive.from[1]}], ry: ${k.ry ?? 1.5708}, col: '${k.col ?? '#a8443a'}'});\n` : `      K.push(${JSON.stringify(k)});\n`;   // drive: a car crossing the street in the background (parallax)
@@ -71,11 +76,11 @@ function route(pts: Pt[], pace: number, lf: number, start = 0): {p: V3; moving: 
   const e = pts[pts.length - 1]; return {p: [e[0], 0, e[1]], moving: false};
 }
 export function stage(f: number): Stage {
-  const s = shotAt(f), lf = s.lf, P: PersonP[] = [], K: CarP[] = [], Mt: MeterP[] = [];
+  const s = shotAt(f), lf = s.lf, P: PersonP[] = [], K: CarP[] = [], Mt: MeterP[] = [], T: Things = {};
   switch (s.name) {
 ${sw}  }
   autoGaze(P, Mt);
-  return {people: P, carts: [], extra: [], cars: K, meters: Mt, things: {}, clock: ${sheet.clock ?? 5.8}, nStoryCars: K.length};
+  return {people: P, carts: [], extra: [], cars: K, meters: Mt, things: T, clock: ${sheet.clock ?? 5.8}, nStoryCars: K.length};
 }
 `;
 fs.writeFileSync(path.join(V, 'stage.ts'), stage);
@@ -134,6 +139,8 @@ export const PadProp: React.FC<{f: number}> = ({f}) => {
     <mesh scale={[0.3 * sc, 0.375 * sc, 1]}><planeGeometry args={[1, 1]} /><meshBasicMaterial map={tx} side={THREE.DoubleSide} /></mesh>
     {writing && <group position={[px, py, 0.012 * sc]} rotation={[0, 0, -0.75]}><mesh position={[0, 0.07 * sc, 0]}><cylinderGeometry args={[0.011 * sc, 0.011 * sc, 0.14 * sc, 10]} /><meshBasicMaterial color="#c23a2b" /></mesh><mesh position={[0, 0.005 * sc, 0]}><coneGeometry args={[0.011 * sc, 0.03 * sc, 10]} /><meshBasicMaterial color="#241726" /></mesh></group>}
   </group>); };
+export const CoinsProp: React.FC<{st: Stage}> = ({st}) => { const cs = (st.things as any).coins; if (!cs) return null;
+  return (<>{cs.map((c: any, i: number) => Array.from({length: c.n}, (_, j) => <mesh key={i + '_' + j} position={[c.p[0] + (j % 3 - 1) * 0.07, c.p[1] + Math.floor(j / 3) * 0.05, c.p[2] + Math.sin(c.t * 5 + j) * 0.008]} rotation={[1.2, 0, j]}><cylinderGeometry args={[0.055, 0.055, 0.012, 14]} /><meshToonMaterial color="#f2c23a" /></mesh>))}</>); };
 const AT: any = ${JSON.stringify(sheet.atmos || null)};
 const dustGeo = (() => { let g: THREE.BufferGeometry | null = null; return () => { if (g) return g; g = new THREE.BufferGeometry(); const n = 220, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const s = Math.sin(i * 12.9898) * 43758.5453; a[i * 3] = (s - Math.floor(s)) ; a[i * 3 + 1] = (Math.sin(i * 78.233) * 43758.5453) % 1; a[i * 3 + 2] = (Math.sin(i * 39.346) * 43758.5453) % 1; } g.setAttribute('position', new THREE.BufferAttribute(a, 3)); return g; }; })();
 const shaftTex = (() => { let t: THREE.CanvasTexture | null = null; return () => { if (t) return t; const c = document.createElement('canvas'); c.width = 64; c.height = 256; const g = c.getContext('2d')!; const gr = g.createLinearGradient(0, 0, 64, 0); gr.addColorStop(0, 'rgba(255,235,190,0)'); gr.addColorStop(0.5, 'rgba(255,235,190,1)'); gr.addColorStop(1, 'rgba(255,235,190,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 256); const v = g.createLinearGradient(0, 0, 0, 256); v.addColorStop(0, 'rgba(0,0,0,1)'); v.addColorStop(1, 'rgba(0,0,0,0)'); g.globalCompositeOperation = 'destination-in'; g.fillStyle = v; g.fillRect(0, 0, 64, 256); t = new THREE.CanvasTexture(c); return t; }; })();
@@ -147,7 +154,7 @@ export const Atmos: React.FC<{f: number}> = ({f}) => {
     {(AT.shafts ?? []).map((q: any, i: number) => <mesh key={i} position={q.p} rotation={[0, 0, q.rz ?? -0.5]} scale={[q.w ?? 1.4, q.h ?? 9, 1]}><planeGeometry args={[1, 1]} /><meshBasicMaterial map={tx} transparent opacity={(q.o ?? 0.16) * (0.85 + 0.15 * Math.sin(f * 0.02 + i))} depthWrite={false} blending={THREE.AdditiveBlending} side={THREE.DoubleSide} /></mesh>)}
   </>); };
 `;
-  st = st.replace('{st.meters.map((m, i) => <Meter key={i} c={m} />)}', '{st.meters.map((m, i) => <Meter key={i} c={m} />)}\n  <PadProp f={f} />\n  <Atmos f={f} />');
+  st = st.replace('{st.meters.map((m, i) => <Meter key={i} c={m} />)}', '{st.meters.map((m, i) => <Meter key={i} c={m} />)}\n  <PadProp f={f} />\n  <CoinsProp st={st} />\n  <Atmos f={f} />');
 }
 fs.writeFileSync(path.join(V, 'set.tsx'), st);
 // 6. checks (the kit's gates + our slide and walk-view checks)
