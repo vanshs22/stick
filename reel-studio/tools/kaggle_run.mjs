@@ -9,9 +9,10 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 const a = process.argv.slice(2), TK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), opt = (k, d) => (a.includes('--' + k) ? a[a.indexOf('--' + k) + 1] : d), P = path.resolve(a[0] || ''), user = opt('user', process.env.KAGGLE_USERNAME || ''), tier = opt('tier', 'final'), out = path.resolve(opt('out', 'kaggle-pack'));
-if (!a[0] || !user) { console.error('usage: kaggle_run.mjs <project> --user <name> [--tier proof|final] [--probe-only] [--dry]'); process.exit(2); }
+if (!a.includes('--sweep') && (!a[0] || !user)) { console.error('usage: kaggle_run.mjs <project> --user <name> [--tier proof|final] [--probe-only] [--dry]'); process.exit(2); }
+const sh = (cmd, args, o = {}) => spawnSync(cmd, args, { encoding: 'utf8', ...o }), say = (s) => console.log(s), run = (args, label, soft) => { say(`$ kaggle ${args.join(' ')}`); const r = sh('kaggle', args, { stdio: 'inherit' }); if (r.status && !soft) { console.error(`${label} failed`); process.exit(1); } return r.status; };
+if (a.includes('--sweep')) { const l = sh('kaggle', ['kernels', 'list', '--mine', '-v'], {}).stdout || ''; for (const m of l.matchAll(/(vnshhh|[\w-]+)\/(reel-[\w-]+)/g)) if (m[1] === user) { run(['kernels', 'delete', `${m[1]}/${m[2]}`, '-y'], 'sweep kernel', true); } for (const m of (sh('kaggle', ['datasets', 'list', '--mine', '-v'], {}).stdout || '').matchAll(/([\w-]+)\/(reel-[\w-]+)/g)) if (m[1] === user) run(['datasets', 'delete', `${m[1]}/${m[2]}`, '-y'], 'sweep dataset', true); say('swept every reel-* kernel and dataset of this user'); process.exit(0); }
 const OUT = path.resolve(opt('result-dir', path.join(path.dirname(P), `${path.basename(P)}-kaggle-out`)));   // outside the project folder: re-running the draft recreates the project and would wipe it
-const sh = (cmd, args, o = {}) => spawnSync(cmd, args, { encoding: 'utf8', ...o }), say = (s) => console.log(s);
 if (!a.includes('--kit') && !fs.existsSync(path.join(P, 'data/narration.wav'))) { console.error('render the voice first (node tools/render_draft.mjs or build_video.mjs): the kernel has no internet and no Kokoro'); process.exit(1); }
 const kitDir = opt('kit', ''), pk = kitDir ? sh('node', [path.join(TK, 'tools/kaggle_kit_pack.mjs'), kitDir, '--user', user, '--video', opt('video', ''), '--out', out, '--look', opt('look', 'full'), '--frames', opt('frames', ''), '--concurrency', opt('concurrency', '4'), '--scale', opt('scale', '1'), '--comp', opt('comp', 'Video')], { stdio: 'inherit' }) : sh('node', [path.join(TK, 'tools/kaggle_pack.mjs'), P, '--user', user, '--out', out, '--tier', tier, ...(a.includes('--accum') ? ['--accum', opt('accum', '1')] : []), ...(a.includes('--shots') ? ['--shots', opt('shots', '')] : []), ...(a.includes('--scale') ? ['--scale', opt('scale', '')] : []), ...(a.includes('--probe-only') ? ['--probe-only'] : [])], { stdio: 'inherit' }); if (pk.status) process.exit(pk.status);
 let kid; const slug = JSON.parse(fs.readFileSync(path.join(out, 'dataset/dataset-metadata.json'), 'utf8')).id.split('/')[1]; kid = JSON.parse(fs.readFileSync(path.join(out, 'kernel/kernel-metadata.json'), 'utf8')).id;
@@ -19,8 +20,11 @@ const haveCli = !sh('kaggle', ['--version']).error, haveKey = !!(process.env.KAG
 if (a.includes('--dry') || !haveCli || !haveKey) {
   say(`\nPack ready in ${out}. ${!haveCli ? 'The kaggle CLI is not installed. ' : ''}${!haveKey ? 'No Kaggle credentials found. ' : ''}Next steps (MCP or CLI, same calls):\n  1. create dataset: kaggle datasets create -p ${out}/dataset --dir-mode tar      (MCP: dataset create from ${out}/dataset, id ${user}/${slug})\n  2. push kernel (GPU on, internet on for the first probe run only): kaggle kernels push -p ${out}/kernel      (kernel ${kid})\n  3. poll: kaggle kernels status ${kid}      until complete\n  4. download: kaggle kernels output ${kid} -p ${OUT}      (the mp4 is in out/)\nThen look at gpu-probe.json in the output before trusting any speed.`); process.exit(0);
 }
-const run = (args, label, soft) => { say(`$ kaggle ${args.join(' ')}`); const r = sh('kaggle', args, { stdio: 'inherit' }); if (r.status && !soft) { console.error(`${label} failed`); process.exit(1); } return r.status; };
 const cleanup = () => { if (a.includes('--keep')) return say('kept the kernel and dataset on Kaggle (--keep)'); run(['kernels', 'delete', kid, '-y'], 'delete kernel', true); run(['datasets', 'delete', `${user}/${slug}`, '-y'], 'delete dataset', true); say('deleted the kernel and the dataset from Kaggle: nothing is left cached there (the session already ended with the script)'); };
+// Kaggle's free GPU quota counts every running or queued session: nothing may be left behind. Cleanup runs once on any exit path (done, failed, Ctrl-C, kill, crash).
+let cleaned = false; const cleanOnce = () => { if (cleaned) return; cleaned = true; cleanup(); };
+for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(sig, () => { say(`${sig}: stopping the Kaggle session`); cleanOnce(); process.exit(130); });
+process.on('uncaughtException', (e) => { console.error(e); cleanOnce(); process.exit(1); });
 if (a.includes('--cleanup')) { cleanup(); process.exit(0); }
 const exists = sh('kaggle', ['datasets', 'status', `${user}/${slug}`]).status === 0;   // new version when the dataset is still there, else create
 if (exists) run(['datasets', 'version', '-p', path.join(out, 'dataset'), '-m', 'project', '--dir-mode', 'tar'], 'dataset version'); else run(['datasets', 'create', '-p', path.join(out, 'dataset'), '--dir-mode', 'tar'], 'dataset create');
@@ -36,10 +40,10 @@ for (let t = 0; t < maxQ && !started; t += 5) {
   if (!started) await new Promise((r) => setTimeout(r, 5000));
 }
 if (started) for (const r of racers) if (r.id !== kid) run(['kernels', 'delete', r.id, '-y'], 'delete the losing racer', true);
-if (!started) { console.error('the GPU queue never released a job: try again later or lower --queue-wait'); cleanup(); process.exit(1); }
+if (!started) { console.error('the GPU queue never released a job: try again later or lower --queue-wait'); cleanOnce(); process.exit(1); }
 let last = '', done = false; for (let i = 0; i < 720; i++) { const s = (sh('kaggle', ['kernels', 'status', kid]).stdout || '').trim(); if (s !== last) { say(`${new Date().toISOString().slice(11, 19)} ${s}`); last = s; } if (/complete/i.test(s)) { done = true; break; } if (/error|cancel/i.test(s)) break; await new Promise((r) => setTimeout(r, 20000)); }
 const dl = sh('kaggle', ['kernels', 'output', kid, '-p', OUT], { stdio: 'inherit' }), logs = sh('kaggle', ['kernels', 'logs', kid], { encoding: 'utf8' }).stdout || '';
 fs.mkdirSync(OUT, { recursive: true }); fs.writeFileSync(path.join(OUT, 'kernel.log.json'), logs);
-cleanup();
+cleanOnce();
 if (!done) { console.error('kernel did not complete: read kernel.log.json'); process.exit(1); }
 say(`downloaded to ${OUT} (open gpu-probe.json first, then out/*.mp4)`);
