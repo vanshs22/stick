@@ -20,3 +20,11 @@
 
 ## Our numbers on the same metrics (The Meter v3 render)
 cuts 3.3 per 10 s (ref 2.7), moving 0.49 (ref 0.52-0.70), speed 12.7 (ref 12-27); but the opening 2 s insert and the last 10 s were nearly static (moving 0.0 and 0.29): fixed by deriving the push of every key from its duration (creep of at least 0.15 % per frame).
+
+## Round log (same camera_logic metrics on our GPU renders of The Meter)
+| render | moving | speed %w/s | note |
+|---|---|---|---|
+| refs (3 shorts) | 0.52-0.70 | 12-27 | |
+| v3 | 0.49 | 12.7 | zoom-only pushes, 2 s static insert |
+| v5 | 0.41 | 8.9 | creep push derived from duration (zoom still not read as motion) |
+| v6 | 0.55 | 11.1 | orbit drift on every key: in the reference range; last 10 s still slow (6 %w/s), cta is a single key |
