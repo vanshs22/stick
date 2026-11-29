@@ -21,6 +21,7 @@ Beat-sheet features: `cars[].drive` (a car crossing the street for parallax), `p
 - Reveals: show the object (drawing, sign, ticket) big and readable for 1-2 s; draw it live if the line says "drawing".
 
 ## Staging rules learned from the random script
+- A held prop (pad, sign) must sit at waist height, never touching the chin: the kit's ink/depth pass draws a dark halo on the face where a near object meets it (found by bisecting stills: shading off, atmos off, still there).
 - SET FIT: the story may only use places and props the kit has (downtown street with cars, meters, hydrants, clock; grocery front/interior; 20 characters). Re-stage the story, not the kit.
 - Parked cars sit at z 9.45 on the LENS side of the sidewalk: any camera at az near 0 with el under about 14 looks through them (CAMIN/OCCL). Use el 13-16 for street-side shots or keep the car beyond the action (x 11, cop at 7.6). A car can never be framed from the sidewalk looking along the street (it is behind the lens): tell car stories through the meter/placard insert instead, or accept the car out of frame.
 - A second subject keyed while a walker is still moving in frame turns that walker head-on (WALKVIEW). Cut to the second subject only after the walker has stopped: split into two beats (sprint | cop).
