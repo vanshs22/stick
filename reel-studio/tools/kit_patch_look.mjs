@@ -15,7 +15,7 @@ function shadeCard(c: HTMLCanvasElement, key: string) {
   const g = c.getContext('2d')!, w = c.width, h = c.height; g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = 'source-atop';
   const side = key.endsWith(':side'); let gr: CanvasGradient;
   if (kind === 'head') {
-    gr = g.createRadialGradient(w * 0.38, h * 0.34, 0, w * 0.5, h * 0.5, w * 0.58); gr.addColorStop(0, 'rgba(255,255,255,0.16)'); gr.addColorStop(0.55, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(80,45,120,0.34)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    gr = g.createRadialGradient(w * 0.38, h * 0.34, 0, w * 0.5, h * 0.5, w * 0.58); gr.addColorStop(0, 'rgba(255,255,255,0.16)'); gr.addColorStop(0.55, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(80,45,120,0.13)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
     gr = g.createLinearGradient(0, h * 0.62, 0, h * 0.98); gr.addColorStop(0, 'rgba(120,70,100,0)'); gr.addColorStop(1, 'rgba(120,70,100,0.10)'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
   } else {
     gr = g.createLinearGradient(w * 0.12, 0, w * 0.96, 0); gr.addColorStop(0, 'rgba(60,40,90,0)'); gr.addColorStop(0.5, 'rgba(60,40,90,0.10)'); gr.addColorStop(1, 'rgba(40,24,70,' + (kind === 'hat' ? 0.30 : 0.42) + ')'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
