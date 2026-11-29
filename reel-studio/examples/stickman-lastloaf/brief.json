@@ -1,0 +1,26 @@
+{
+  "title": "The Last Loaf",
+  "topic": "a man runs to the grocery before closing but his watch is ten minutes fast",
+  "platform": "instagram-reels",
+  "aspect": "9:16",
+  "duration_sec": 22,
+  "language": "en",
+  "audience": "beginners who want to make things with free tools",
+  "goal": "one small human joke in 22 seconds that makes people comment",
+  "style_pack": "stickman-world",
+  "voice": {
+    "engine": "kokoro",
+    "voice": "am_michael",
+    "speed": 1.1
+  },
+  "music": {
+    "direction": "light"
+  },
+  "captions": {
+    "preset": "soft-lower"
+  },
+  "cta": {
+    "keyword": "RAN",
+    "text": "Comment RAN"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "title": "The Last Loaf",
+  "language": "en",
+  "voice": "am_michael",
+  "lines": [
+    {
+      "id": "L01",
+      "text": "Closing time. Six sharp.",
+      "beat": "hook",
+      "emotion": "determined",
+      "emphasis": [],
+      "visual_hint": "",
+      "stage": {},
+      "delivery": {
+        "pause_after": 0.4
+      }
+    },
+    {
+      "id": "L02",
+      "text": "One loaf. That's all he wanted.",
+      "beat": "step",
+      "emotion": "determined",
+      "emphasis": [],
+      "visual_hint": "",
+      "stage": {}
+    },
+    {
+      "id": "L03",
+      "text": "He ran the whole way.",
+      "beat": "step",
+      "emotion": "determined",
+      "emphasis": [],
+      "visual_hint": "",
+      "stage": {}
+    },
+    {
+      "id": "L04",
+      "text": "A woman strolled past. Humming.",
+      "beat": "step",
+      "emotion": "neutral",
+      "emphasis": [],
+      "visual_hint": "",
+      "stage": {},
+      "delivery": {
+        "pause_before": 0.12
+      }
+    },
+    {
+      "id": "L05",
+      "text": "Like she knew something.",
+      "beat": "step",
+      "emotion": "sarcastic",
+      "emphasis": [],
+      "visual_hint": "",
+      "stage": {}
+    },
+    {
+      "id": "L06",
+      "text": "He burst through the door.",
+      "beat": "step",
+      "emotion": "sarcastic",
+      "emphasis": [],
+      "visual_hint": "",
+      "stage": {}
+    },
+    {
+      "id": "L07",
+      "text": "The grocer pointed at the clock.",
+      "beat": "twist",
+      "emotion": "sarcastic",
+      "emphasis": [],
+      "visual_hint": "",
+      "stage": {}
+    },
+    {
+      "id": "L08",
+      "text": "Five fifty.",
+      "beat": "twist",
+      "emotion": "curious",
+      "emphasis": [],
+      "visual_hint": "",
+      "stage": {},
+      "delivery": {
+        "pause_before": 0.3
+      }
+    },
+    {
+      "id": "L09",
+      "text": "His watch was ten minutes fast.",
+      "beat": "twist",
+      "emotion": "proud",
+      "emphasis": [],
+      "visual_hint": "",
+      "stage": {}
+    },
+    {
+      "id": "L10",
+      "text": "Biggest thing you ever ran for? Comment it.",
+      "beat": "twist",
+      "emotion": "happy",
+      "emphasis": [],
+      "visual_hint": "",
+      "stage": {},
+      "delivery": {
+        "pause_before": 0.12
+      }
+    }
+  ]
+}
