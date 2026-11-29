@@ -1,0 +1,602 @@
+{
+ "id": "meter",
+ "tod": "golden",
+ "clock": 5.8,
+ "props": {
+  "meter": [
+   [
+    8.9,
+    1.2,
+    8.0
+   ],
+   0.45
+  ]
+ },
+ "beats": {
+  "meter": {
+   "why": "insert on the expired meter, pull to the cop's car",
+   "cars": [
+    {
+     "p": [
+      11,
+      0,
+      9.45
+     ],
+     "ry": 3.1416,
+     "col": "#2f4f6a"
+    },
+    {
+     "p": [
+      -17,
+      0,
+      9.45
+     ],
+     "ry": 3.1416,
+     "col": "#a8443a"
+    }
+   ],
+   "meters": [
+    {
+     "p": [
+      8.9,
+      0,
+      8.0
+     ],
+     "flag": 1
+    }
+   ],
+   "cast": [
+    {
+     "who": "cop",
+     "at": [
+      7.6,
+      6.7
+     ],
+     "expr": "neutral"
+    }
+   ],
+   "camera": [
+    {
+     "at": "start",
+     "sub": "prop:meter",
+     "size": "CU",
+     "az": -55,
+     "el": 8,
+     "fov": 38,
+     "opts": {
+      "push": 1.06
+     }
+    }
+   ]
+  },
+  "sprint": {
+   "why": "Rosa runs the sidewalk toward the car",
+   "cars": [
+    {
+     "p": [
+      11,
+      0,
+      9.45
+     ],
+     "ry": 3.1416,
+     "col": "#2f4f6a"
+    },
+    {
+     "p": [
+      -17,
+      0,
+      9.45
+     ],
+     "ry": 3.1416,
+     "col": "#a8443a"
+    }
+   ],
+   "meters": [
+    {
+     "p": [
+      8.9,
+      0,
+      8.0
+     ],
+     "flag": 1
+    }
+   ],
+   "cast": [
+    {
+     "who": "woman",
+     "route": [
+      [
+       -2.8,
+       6.6
+      ],
+      [
+       2.2,
+       6.6
+      ]
+     ],
+     "pace": 2.6,
+     "after": [
+      "tired",
+      "worried"
+     ]
+    },
+    {
+     "who": "cop",
+     "at": [
+      7.6,
+      6.7
+     ],
+     "acts": [
+      [
+       0,
+       "idle",
+       "neutral"
+      ]
+     ]
+    }
+   ],
+   "camera": [
+    {
+     "at": "start",
+     "sub": "woman",
+     "size": "WS",
+     "az": 8,
+     "el": 16,
+     "fov": 38
+    }
+   ]
+  },
+  "cop": {
+   "why": "cut to the cop writing a ticket, she pants behind",
+   "cars": [
+    {
+     "p": [
+      11,
+      0,
+      9.45
+     ],
+     "ry": 3.1416,
+     "col": "#2f4f6a"
+    },
+    {
+     "p": [
+      -17,
+      0,
+      9.45
+     ],
+     "ry": 3.1416,
+     "col": "#a8443a"
+    }
+   ],
+   "meters": [
+    {
+     "p": [
+      8.9,
+      0,
+      8.0
+     ],
+     "flag": 1
+    }
+   ],
+   "cast": [
+    {
+     "who": "woman",
+     "at": [
+      2.2,
+      6.6
+     ],
+     "acts": [
+      [
+       0,
+       "tired",
+       "worried"
+      ]
+     ]
+    },
+    {
+     "who": "cop",
+     "at": [
+      7.6,
+      6.7
+     ],
+     "acts": [
+      [
+       0,
+       "idle",
+       "neutral"
+      ],
+      [
+       100,
+       "point",
+       "smug"
+      ]
+     ]
+    }
+   ],
+   "camera": [
+    {
+     "at": "start",
+     "sub": "cop",
+     "size": "MS",
+     "az": -75,
+     "el": 6,
+     "fov": 42,
+     "opts": {
+      "push": 1.06
+     }
+    },
+    {
+     "at": "pen",
+     "sub": "cop",
+     "size": "MCU",
+     "az": -58,
+     "el": 5,
+     "fov": 40,
+     "opts": {
+      "move": "arc"
+     }
+    }
+   ]
+  },
+  "skid": {
+   "why": "she brakes beside the cop",
+   "cars": [
+    {
+     "p": [
+      11,
+      0,
+      9.45
+     ],
+     "ry": 3.1416,
+     "col": "#2f4f6a"
+    },
+    {
+     "p": [
+      -17,
+      0,
+      9.45
+     ],
+     "ry": 3.1416,
+     "col": "#a8443a"
+    }
+   ],
+   "meters": [
+    {
+     "p": [
+      8.9,
+      0,
+      8.0
+     ],
+     "flag": 1
+    }
+   ],
+   "cast": [
+    {
+     "who": "woman",
+     "route": [
+      [
+       2.2,
+       6.6
+      ],
+      [
+       5.0,
+       6.6
+      ]
+     ],
+     "pace": 2.2,
+     "after": [
+      "tired",
+      "shock"
+     ]
+    },
+    {
+     "who": "cop",
+     "at": [
+      7.6,
+      6.7
+     ],
+     "expr": "neutral"
+    }
+   ],
+   "camera": [
+    {
+     "at": "start",
+     "sub": "woman",
+     "size": "MS",
+     "az": 15,
+     "el": 15,
+     "fov": 40
+    }
+   ]
+  },
+  "plead": {
+   "why": "she begs, two shot then her face",
+   "cars": [
+    {
+     "p": [
+      11,
+      0,
+      9.45
+     ],
+     "ry": 3.1416,
+     "col": "#2f4f6a"
+    }
+   ],
+   "meters": [
+    {
+     "p": [
+      8.9,
+      0,
+      8.0
+     ],
+     "flag": 1
+    }
+   ],
+   "cast": [
+    {
+     "who": "woman",
+     "at": [
+      5.0,
+      6.6
+     ],
+     "acts": [
+      [
+       0,
+       "talk",
+       "worried"
+      ]
+     ],
+     "gaze": [
+      7.6,
+      1.5,
+      6.7
+     ]
+    },
+    {
+     "who": "cop",
+     "at": [
+      7.6,
+      6.7
+     ],
+     "acts": [
+      [
+       0,
+       "idle",
+       "neutral"
+      ]
+     ],
+     "gaze": [
+      5.0,
+      1.5,
+      6.6
+     ]
+    }
+   ],
+   "camera": [
+    {
+     "at": "start",
+     "sub": "woman",
+     "size": "MCU",
+     "az": -25,
+     "el": 13,
+     "fov": 40,
+     "opts": {
+      "push": 1.06
+     }
+    }
+   ]
+  },
+  "look": {
+   "why": "cop looks up confused",
+   "cars": [
+    {
+     "p": [
+      11,
+      0,
+      9.45
+     ],
+     "ry": 3.1416,
+     "col": "#2f4f6a"
+    }
+   ],
+   "meters": [
+    {
+     "p": [
+      8.9,
+      0,
+      8.0
+     ],
+     "flag": 1
+    }
+   ],
+   "cast": [
+    {
+     "who": "woman",
+     "at": [
+      5.0,
+      6.6
+     ],
+     "expr": "worried"
+    },
+    {
+     "who": "cop",
+     "at": [
+      7.6,
+      6.7
+     ],
+     "acts": [
+      [
+       0,
+       "lookSide",
+       "surprised"
+      ]
+     ],
+     "gaze": "cam"
+    }
+   ],
+   "camera": [
+    {
+     "at": "start",
+     "sub": "cop",
+     "size": "CU",
+     "az": -20,
+     "el": 13,
+     "fov": 38,
+     "opts": {
+      "push": 1.08
+     }
+    }
+   ]
+  },
+  "sketch": {
+   "why": "reveal: he was drawing her car; pull back wide on the pair",
+   "cars": [
+    {
+     "p": [
+      11,
+      0,
+      9.45
+     ],
+     "ry": 3.1416,
+     "col": "#2f4f6a"
+    }
+   ],
+   "meters": [
+    {
+     "p": [
+      8.9,
+      0,
+      8.0
+     ],
+     "flag": 1
+    }
+   ],
+   "cast": [
+    {
+     "who": "woman",
+     "at": [
+      5.0,
+      6.6
+     ],
+     "acts": [
+      [
+       0,
+       "idle",
+       "shock"
+      ]
+     ]
+    },
+    {
+     "who": "cop",
+     "at": [
+      7.6,
+      6.7
+     ],
+     "acts": [
+      [
+       0,
+       "point",
+       "smug"
+      ],
+      [
+       100,
+       "shrug",
+       "smug"
+      ]
+     ]
+    }
+   ],
+   "camera": [
+    {
+     "at": "start",
+     "sub": "cop",
+     "size": "MS",
+     "az": -35,
+     "el": 13,
+     "fov": 40
+    },
+    {
+     "at": "lunch",
+     "sub": "cop",
+     "size": "WS",
+     "az": -72,
+     "el": 7,
+     "fov": 40,
+     "opts": {
+      "move": "pullpush"
+     }
+    }
+   ]
+  },
+  "cta": {
+   "why": "her face to camera",
+   "cars": [
+    {
+     "p": [
+      11,
+      0,
+      9.45
+     ],
+     "ry": 3.1416,
+     "col": "#2f4f6a"
+    }
+   ],
+   "meters": [
+    {
+     "p": [
+      8.9,
+      0,
+      8.0
+     ],
+     "flag": 1
+    }
+   ],
+   "cast": [
+    {
+     "who": "woman",
+     "at": [
+      5.0,
+      6.6
+     ],
+     "acts": [
+      [
+       0,
+       "shrug",
+       "surprised"
+      ]
+     ],
+     "gaze": "cam"
+    },
+    {
+     "who": "cop",
+     "at": [
+      7.6,
+      6.7
+     ],
+     "expr": "smug"
+    }
+   ],
+   "camera": [
+    {
+     "at": "start",
+     "sub": "woman",
+     "size": "MCU",
+     "az": -25,
+     "el": 12,
+     "fov": 38,
+     "opts": {
+      "push": 1.08
+     }
+    }
+   ]
+  }
+ },
+ "kicks": [
+  {
+   "beat": "skid",
+   "word": "stop",
+   "a": 0.9,
+   "z": 0.03
+  }
+ ]
+}

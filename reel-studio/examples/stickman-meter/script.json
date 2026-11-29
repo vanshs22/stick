@@ -1,0 +1,109 @@
+{
+  "title": "The Meter",
+  "language": "en",
+  "voice": "am_michael",
+  "lines": [
+    {
+      "id": "L01",
+      "text": "The meter said two minutes.",
+      "beat": "hook",
+      "emotion": "neutral",
+      "emphasis": [],
+      "visual_hint": "",
+      "stage": {},
+      "delivery": {
+        "pause_after": 0.4
+      }
+    },
+    {
+      "id": "L02",
+      "text": "Rosa sprinted back with a handful of coins.",
+      "beat": "step",
+      "emotion": "determined",
+      "emphasis": [],
+      "visual_hint": "",
+      "stage": {}
+    },
+    {
+      "id": "L03",
+      "text": "A cop stood right beside her car.",
+      "beat": "step",
+      "emotion": "curious",
+      "emphasis": [],
+      "visual_hint": "",
+      "stage": {}
+    },
+    {
+      "id": "L04",
+      "text": "Notebook out. Pen moving.",
+      "beat": "step",
+      "emotion": "sarcastic",
+      "emphasis": [],
+      "visual_hint": "",
+      "stage": {},
+      "delivery": {
+        "pause_before": 0.12
+      }
+    },
+    {
+      "id": "L05",
+      "text": "She skidded to a stop.",
+      "beat": "step",
+      "emotion": "shock",
+      "emphasis": [],
+      "visual_hint": "",
+      "stage": {}
+    },
+    {
+      "id": "L06",
+      "text": "Officer, please, it's only two minutes!",
+      "beat": "step",
+      "emotion": "fear",
+      "emphasis": [],
+      "visual_hint": "",
+      "stage": {}
+    },
+    {
+      "id": "L07",
+      "text": "He looked up, confused.",
+      "beat": "twist",
+      "emotion": "curious",
+      "emphasis": [],
+      "visual_hint": "",
+      "stage": {}
+    },
+    {
+      "id": "L08",
+      "text": "He had just been drawing her car.",
+      "beat": "twist",
+      "emotion": "calm",
+      "emphasis": [],
+      "visual_hint": "",
+      "stage": {},
+      "delivery": {
+        "pause_before": 0.3
+      }
+    },
+    {
+      "id": "L09",
+      "text": "He sketches parked cars on his lunch break.",
+      "beat": "twist",
+      "emotion": "happy",
+      "emphasis": [],
+      "visual_hint": "",
+      "stage": {}
+    },
+    {
+      "id": "L10",
+      "text": "Worst parking panic you ever had? Comment it.",
+      "beat": "twist",
+      "emotion": "proud",
+      "emphasis": [],
+      "visual_hint": "",
+      "stage": {},
+      "delivery": {
+        "pause_before": 0.12
+      }
+    }
+  ]
+}

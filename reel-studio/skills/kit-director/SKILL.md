@@ -5,6 +5,19 @@ description: Make a high-quality 3D-world animated story short (2D toon characte
 # kit-director: a story as a kit video, gated by code, rendered on the GPU
 Why this path: the kit engine rendered untouched is far closer to the references (shaded ball faces, thick limbs, lit clothes, rich sets, real shadows, golden light) than our own three.js stage. Our director writes story, voice and QA; the kit renders. Details and lessons: `docs/styles/kit/KIT-ENGINE.md`. The kit itself (the user's shared Drive zip) is NOT part of this repo; its licence is unstated, so never commit or publish its files.
 
+## Fast path: beat sheet -> scaffold (use this first)
+Write `beats.json` (format in the header of `tools/kit_scaffold.mjs`: per beat cast with routes/acts, camera keys, cars, meters) and `script.txt` with `[beat]` markers, then:
+`node tools/kit_scaffold.mjs <kitDir> beats.json --script script.txt --words words.json --voice voice.wav`
+It writes timeline/stage/takes/solids/look/set and runs gates + slide + walkview. Fix the beat sheet until all three print PASS; never hand-edit generated files. Proven on a random script (`examples/stickman-meter`, parking-meter story): 0 gate failures needed engine edits; 6 beat-sheet edits, all now rules below.
+
+## Staging rules learned from the random script
+- SET FIT: the story may only use places and props the kit has (downtown street with cars, meters, hydrants, clock; grocery front/interior; 20 characters). Re-stage the story, not the kit.
+- Parked cars sit at z 9.45 on the LENS side of the sidewalk: any camera at az near 0 with el under about 14 looks through them (CAMIN/OCCL). Use el 13-16 for street-side shots or keep the car beyond the action (x 11, cop at 7.6). A car can never be framed from the sidewalk looking along the street (it is behind the lens): tell car stories through the meter/placard insert instead, or accept the car out of frame.
+- A second subject keyed while a walker is still moving in frame turns that walker head-on (WALKVIEW). Cut to the second subject only after the walker has stopped: split into two beats (sprint | cop).
+- Sprint length: pace 2.6 is the top (1.6 m/s): 3 s of line = 5 m of route. Start the walker close, not 12 m away.
+- Meter posts and lamps between lens and face fail OCCL: place them off the lens line (x offset of 2 m or more from the face).
+- Run `remotion still` with at most 3 in parallel (8 in parallel was killed for memory).
+
 ## Workflow (in order; no render before the checks pass)
 1. Story: one want, one obstacle, one twist, props-justified action, 20-30 s, 9-12 short lines (hook of 16 words or fewer). Group lines into 5-7 BEATS (kit shot names); each beat is one continuous camera take of 2-6 s.
 2. Voice: our Kokoro pipeline (`tools/render_draft.mjs` up to `data/narration.wav` and `data/words.json`), then `python3 src/engine/tools/timeline.py script.txt words.json voice.wav src/videos/<id>/timeline.ts` (script.txt has `[beat]` markers).

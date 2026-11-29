@@ -68,3 +68,6 @@ Write 6+ lines per 15 s, each line a different picture (new place, character, ob
 - Hook: one sentence of 16 words or fewer built on a contradiction or a strange action ("He pushed a door that said pull."), no intro. Arc: someone does something that looks stupid, it gets worse, the turn, a deadpan last line; end 0.1-0.5 s after the last word, no goodbye. Small exact numbers, things in threes.
 - Pick a NEW structure, opening, signature shot and ending for every story (at least 4 of the 6 must differ from the previous film).
 - Props that justify the action must be on screen (a loaf for a bakery run, a box for a delivery): nothing is mimed.
+
+## 11. Set fit (style 2, kit engine)
+Before writing, check the world exists: kit places are a downtown street (cars, Park-O-Meters, hydrants, street clock, 28 shops) and a grocery (front, interior, counter, clock). Cast is the 20-person bank. Props the story needs must be in that list; a parked car is never visible from the sidewalk, so make the meter, door or clock the visual. If a place or prop is missing, change the story, not the engine. Group lines into 6-8 beats; never key a second subject while a walker is still moving.
