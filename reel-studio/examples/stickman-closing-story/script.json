@@ -1,0 +1,1171 @@
+{
+  "title": "Closing Time",
+  "language": "en",
+  "voice": "am_michael",
+  "lines": [
+    {
+      "id": "L01",
+      "text": "Closing time. Six sharp.",
+      "beat": "hook",
+      "emotion": "determined",
+      "emphasis": [
+        "Closing",
+        "six"
+      ],
+      "visual_hint": "",
+      "stage": {
+        "place": "city",
+        "time": "golden",
+        "worldOpts": {
+          "hollow": true,
+          "walkers": [
+            1,
+            2
+          ]
+        },
+        "props3d": [
+          {
+            "id": "door",
+            "kind": "shopdoor",
+            "at": [
+              -7.72,
+              0
+            ],
+            "face": 1,
+            "swing": "out",
+            "sign": "CLOSED"
+          }
+        ],
+        "actions": [
+          {
+            "who": "otto",
+            "do": "walk",
+            "to": [
+              -5.4,
+              3.9
+            ],
+            "at": 0.0
+          }
+        ],
+        "cast": [
+          {
+            "id": "otto",
+            "at": [
+              -5.4,
+              5.1
+            ],
+            "pose": [
+              [
+                0,
+                "idle"
+              ]
+            ],
+            "mood": [
+              [
+                0,
+                "determined"
+              ]
+            ],
+            "height": 2.0
+          }
+        ],
+        "camera": {
+          "why": "Start close on the customer as he walks into frame arriving in a rush: the claim is a face and a loaf.",
+          "intent": "hold",
+          "subject": "otto",
+          "framing": "medium-wide"
+        }
+      },
+      "delivery": {
+        "pause_after": 0.4
+      },
+      "take": "T1"
+    },
+    {
+      "id": "L02",
+      "text": "One loaf. That's all he wanted.",
+      "beat": "step",
+      "emotion": "determined",
+      "emphasis": [
+        "loaf"
+      ],
+      "visual_hint": "",
+      "stage": {
+        "place": "city",
+        "time": "golden",
+        "worldOpts": {
+          "hollow": true,
+          "walkers": [
+            1,
+            2
+          ]
+        },
+        "props3d": [
+          {
+            "id": "door",
+            "kind": "shopdoor",
+            "at": [
+              -7.72,
+              0
+            ],
+            "face": 1,
+            "swing": "out",
+            "sign": "CLOSED"
+          }
+        ],
+        "actions": [
+          {
+            "who": "otto",
+            "do": "walk",
+            "to": [
+              -5.9,
+              1.5
+            ],
+            "at": 0.0
+          },
+          {
+            "who": "otto",
+            "do": "look",
+            "target": "door",
+            "at": 0.0
+          },
+          {
+            "who": "otto",
+            "do": "mood",
+            "mood": "curious",
+            "at": 0.8
+          }
+        ],
+        "cast": [
+          {
+            "id": "otto",
+            "at": [
+              -5.4,
+              3.9
+            ],
+            "pose": [
+              [
+                0,
+                "idle"
+              ]
+            ],
+            "mood": [
+              [
+                0,
+                "determined"
+              ]
+            ],
+            "height": 2.0
+          }
+        ],
+        "camera": {
+          "why": "From across the street so the viewer sees him walk to the door he has to get through.",
+          "intent": "hold",
+          "subject": "otto",
+          "framing": "wide"
+        }
+      },
+      "take": "T1"
+    },
+    {
+      "id": "L03",
+      "text": "Ten minutes late.",
+      "beat": "step",
+      "emotion": "determined",
+      "emphasis": [
+        "late"
+      ],
+      "visual_hint": "",
+      "stage": {
+        "place": "city",
+        "time": "golden",
+        "worldOpts": {
+          "hollow": true,
+          "walkers": [
+            1,
+            2
+          ]
+        },
+        "props3d": [
+          {
+            "id": "door",
+            "kind": "shopdoor",
+            "at": [
+              -7.72,
+              0
+            ],
+            "face": 1,
+            "swing": "out",
+            "sign": "CLOSED"
+          }
+        ],
+        "actions": [
+          {
+            "who": "otto",
+            "do": "look",
+            "target": "door",
+            "at": 0.0
+          },
+          {
+            "who": "otto",
+            "do": "mood",
+            "mood": "worried",
+            "at": 0.5
+          }
+        ],
+        "cast": [
+          {
+            "id": "otto",
+            "at": [
+              -5.9,
+              1.5
+            ],
+            "pose": [
+              [
+                0,
+                "idle"
+              ]
+            ],
+            "mood": [
+              [
+                0,
+                "determined"
+              ]
+            ],
+            "height": 2.0
+          }
+        ],
+        "camera": {
+          "why": "Close on his face: the deadline lands on him.",
+          "intent": "push",
+          "subject": "otto",
+          "framing": "close-up"
+        }
+      },
+      "take": "T2"
+    },
+    {
+      "id": "L04",
+      "text": "The sign said closed.",
+      "beat": "step",
+      "emotion": "neutral",
+      "emphasis": [
+        "closed"
+      ],
+      "visual_hint": "",
+      "stage": {
+        "place": "city",
+        "time": "golden",
+        "worldOpts": {
+          "hollow": true,
+          "walkers": [
+            1,
+            2
+          ]
+        },
+        "props3d": [
+          {
+            "id": "door",
+            "kind": "shopdoor",
+            "at": [
+              -7.72,
+              0
+            ],
+            "face": 1,
+            "swing": "out",
+            "sign": "CLOSED"
+          }
+        ],
+        "actions": [
+          {
+            "who": "otto",
+            "do": "walk",
+            "to": [
+              -7.0,
+              0.35
+            ],
+            "at": 0.0
+          },
+          {
+            "who": "otto",
+            "do": "look",
+            "target": "door",
+            "at": 0.0
+          },
+          {
+            "who": "otto",
+            "do": "mood",
+            "mood": "worried",
+            "at": 0.7
+          }
+        ],
+        "cast": [
+          {
+            "id": "otto",
+            "at": [
+              -6.0,
+              1.0
+            ],
+            "pose": [
+              [
+                0,
+                "idle"
+              ]
+            ],
+            "mood": [
+              [
+                0,
+                "curious"
+              ]
+            ],
+            "height": 2.0,
+            "lookAt": [
+              [
+                0,
+                "door"
+              ]
+            ]
+          }
+        ],
+        "camera": {
+          "why": "Push in on the door and its sign so the viewer reads the word CLOSED before he does.",
+          "intent": "push",
+          "subject": "door",
+          "from_": "medium-wide",
+          "to": "medium-close-up",
+          "at": 0.5,
+          "az": 38
+        }
+      },
+      "delivery": {
+        "pause_before": 0.12
+      },
+      "take": "T2"
+    },
+    {
+      "id": "L05",
+      "text": "He knocked. Twice.",
+      "beat": "step",
+      "emotion": "sarcastic",
+      "emphasis": [
+        "knocked",
+        "Twice"
+      ],
+      "visual_hint": "",
+      "stage": {
+        "place": "city",
+        "time": "golden",
+        "worldOpts": {
+          "hollow": true,
+          "walkers": [
+            1,
+            2
+          ]
+        },
+        "props3d": [
+          {
+            "id": "door",
+            "kind": "shopdoor",
+            "at": [
+              -7.72,
+              0
+            ],
+            "face": 1,
+            "swing": "out",
+            "sign": "CLOSED"
+          }
+        ],
+        "actions": [
+          {
+            "who": "otto",
+            "do": "pose",
+            "pose": "push",
+            "at": 0.1
+          },
+          {
+            "prop": "door",
+            "do": "rattle",
+            "at": 0.12,
+            "dur": 0.2
+          },
+          {
+            "who": "otto",
+            "do": "mood",
+            "mood": "annoyed",
+            "at": 0.35
+          },
+          {
+            "prop": "door",
+            "do": "rattle",
+            "at": 0.6,
+            "dur": 0.25
+          },
+          {
+            "who": "otto",
+            "do": "mood",
+            "mood": "frustrated",
+            "at": 0.7
+          }
+        ],
+        "cast": [
+          {
+            "id": "otto",
+            "at": [
+              -7.0,
+              0.35
+            ],
+            "pose": [
+              [
+                0,
+                "idle"
+              ]
+            ],
+            "mood": [
+              [
+                0,
+                "worried"
+              ]
+            ],
+            "height": 2.0,
+            "lookAt": [
+              [
+                0,
+                "door"
+              ]
+            ]
+          }
+        ],
+        "camera": {
+          "why": "Stay on him while the door refuses him twice: the repeat is the joke.",
+          "intent": "hold",
+          "subject": "otto",
+          "framing": "medium-close-up"
+        }
+      },
+      "take": "T3"
+    },
+    {
+      "id": "L06",
+      "text": "A man strolled past. Humming.",
+      "beat": "step",
+      "emotion": "sarcastic",
+      "emphasis": [
+        "strolled",
+        "Humming"
+      ],
+      "visual_hint": "",
+      "stage": {
+        "place": "city",
+        "time": "golden",
+        "worldOpts": {
+          "hollow": true,
+          "walkers": [
+            1,
+            2
+          ]
+        },
+        "props3d": [
+          {
+            "id": "door",
+            "kind": "shopdoor",
+            "at": [
+              -7.72,
+              0
+            ],
+            "face": 1,
+            "swing": "out",
+            "sign": "CLOSED"
+          }
+        ],
+        "actions": [
+          {
+            "who": "mabel",
+            "do": "walk",
+            "to": [
+              -4.9,
+              0.8
+            ],
+            "at": 0.0
+          },
+          {
+            "who": "otto",
+            "do": "look",
+            "target": "mabel",
+            "at": 0.45
+          },
+          {
+            "who": "mabel",
+            "do": "mood",
+            "mood": "smug",
+            "at": 0.6
+          },
+          {
+            "who": "otto",
+            "do": "mood",
+            "mood": "annoyed",
+            "at": 0.8
+          }
+        ],
+        "cast": [
+          {
+            "id": "otto",
+            "at": [
+              -7.0,
+              0.35
+            ],
+            "pose": [
+              [
+                0,
+                "idle"
+              ]
+            ],
+            "mood": [
+              [
+                0,
+                "frustrated"
+              ]
+            ],
+            "height": 2.0,
+            "lookAt": [
+              [
+                0,
+                "door"
+              ]
+            ]
+          },
+          {
+            "id": "mabel",
+            "kind": "sprite",
+            "char": "mabel",
+            "height": 2.0,
+            "at": [
+              -4.9,
+              2.4
+            ],
+            "pose": [
+              [
+                0,
+                "idle"
+              ]
+            ],
+            "mood": [
+              [
+                0,
+                "neutral"
+              ]
+            ],
+            "speaks": false
+          }
+        ],
+        "camera": {
+          "why": "Across the street so a man crosses the frame from one side to the other past the stuck customer.",
+          "intent": "hold",
+          "subject": "mabel",
+          "framing": "medium-wide"
+        }
+      },
+      "take": "T3"
+    },
+    {
+      "id": "L07",
+      "text": "Like he knew something.",
+      "beat": "twist",
+      "emotion": "sarcastic",
+      "emphasis": [
+        "knew"
+      ],
+      "visual_hint": "",
+      "stage": {
+        "place": "city",
+        "time": "golden",
+        "worldOpts": {
+          "hollow": true,
+          "walkers": [
+            1,
+            2
+          ]
+        },
+        "props3d": [
+          {
+            "id": "door",
+            "kind": "shopdoor",
+            "at": [
+              -7.72,
+              0
+            ],
+            "face": 1,
+            "swing": "out",
+            "sign": "CLOSED"
+          }
+        ],
+        "actions": [
+          {
+            "who": "mabel",
+            "do": "walk",
+            "to": [
+              -4.9,
+              -0.75
+            ],
+            "at": 0.0,
+            "speed": 1.0
+          },
+          {
+            "who": "mabel",
+            "do": "mood",
+            "mood": "smug",
+            "at": 0.1
+          },
+          {
+            "who": "mabel",
+            "do": "look",
+            "target": "otto",
+            "at": 0.0
+          },
+          {
+            "who": "otto",
+            "do": "mood",
+            "mood": "worried",
+            "at": 0.5
+          }
+        ],
+        "cast": [
+          {
+            "id": "otto",
+            "at": [
+              -7.0,
+              0.35
+            ],
+            "pose": [
+              [
+                0,
+                "idle"
+              ]
+            ],
+            "mood": [
+              [
+                0,
+                "frustrated"
+              ]
+            ],
+            "height": 2.0,
+            "lookAt": [
+              [
+                0,
+                "mabel"
+              ]
+            ]
+          },
+          {
+            "id": "mabel",
+            "kind": "sprite",
+            "char": "mabel",
+            "height": 2.0,
+            "at": [
+              -4.9,
+              0.8
+            ],
+            "pose": [
+              [
+                0,
+                "idle"
+              ]
+            ],
+            "mood": [
+              [
+                0,
+                "smug"
+              ]
+            ],
+            "speaks": false,
+            "lookAt": [
+              [
+                0,
+                "otto"
+              ]
+            ]
+          }
+        ],
+        "camera": {
+          "why": "Stay on the passer-by as he keeps walking and glances back: the look is the line.",
+          "intent": "push",
+          "subject": "mabel",
+          "from_": "medium-close-up",
+          "to": "close-up",
+          "at": 0.5
+        }
+      },
+      "take": "T4"
+    },
+    {
+      "id": "L08",
+      "text": "He pulled the door.",
+      "beat": "twist",
+      "emotion": "curious",
+      "emphasis": [
+        "pulled"
+      ],
+      "visual_hint": "",
+      "stage": {
+        "place": "city",
+        "time": "golden",
+        "worldOpts": {
+          "hollow": true,
+          "walkers": [
+            1,
+            2
+          ]
+        },
+        "props3d": [
+          {
+            "id": "door",
+            "kind": "shopdoor",
+            "at": [
+              -7.72,
+              0
+            ],
+            "face": 1,
+            "swing": "out",
+            "sign": "CLOSED"
+          }
+        ],
+        "actions": [
+          {
+            "who": "otto",
+            "do": "mood",
+            "mood": "curious",
+            "at": 0.02
+          },
+          {
+            "who": "otto",
+            "do": "pose",
+            "pose": "reach",
+            "at": 0.1
+          },
+          {
+            "prop": "door",
+            "do": "open",
+            "at": 0.3,
+            "dur": 0.45,
+            "swing": "out"
+          },
+          {
+            "who": "otto",
+            "do": "walk",
+            "to": [
+              -6.1,
+              0.4
+            ],
+            "at": 0.32
+          },
+          {
+            "who": "otto",
+            "do": "mood",
+            "mood": "proud",
+            "at": 0.85
+          }
+        ],
+        "cast": [
+          {
+            "id": "otto",
+            "at": [
+              -7.0,
+              0.35
+            ],
+            "pose": [
+              [
+                0,
+                "idle"
+              ]
+            ],
+            "mood": [
+              [
+                0,
+                "worried"
+              ]
+            ],
+            "height": 2.0,
+            "lookAt": [
+              [
+                0,
+                "door"
+              ]
+            ]
+          }
+        ],
+        "camera": {
+          "why": "From across the street so the door swings out toward us while he steps back: the fix is visible, door and man together.",
+          "intent": "hold",
+          "subject": "otto",
+          "framing": "medium",
+          "az": 80
+        }
+      },
+      "delivery": {
+        "pause_before": 0.3
+      },
+      "take": "T4"
+    },
+    {
+      "id": "L09",
+      "text": "It opened. Never locked.",
+      "beat": "twist",
+      "emotion": "proud",
+      "emphasis": [
+        "Never",
+        "locked"
+      ],
+      "visual_hint": "",
+      "stage": {
+        "place": "city",
+        "time": "golden",
+        "worldOpts": {
+          "hollow": true,
+          "walkers": [
+            1,
+            2
+          ]
+        },
+        "props3d": [
+          {
+            "id": "door",
+            "kind": "shopdoor",
+            "at": [
+              -7.72,
+              0
+            ],
+            "face": 1,
+            "swing": "out",
+            "sign": "CLOSED",
+            "open": [
+              0,
+              0.05
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "who": "otto",
+            "do": "mood",
+            "mood": "proud",
+            "at": 0.05
+          },
+          {
+            "who": "otto",
+            "do": "enter",
+            "through": "door",
+            "at": 0.0,
+            "beyond": 2.2,
+            "speed": 1.6
+          }
+        ],
+        "cast": [
+          {
+            "id": "otto",
+            "at": [
+              -6.1,
+              0.4
+            ],
+            "pose": [
+              [
+                0,
+                "idle"
+              ]
+            ],
+            "mood": [
+              [
+                0,
+                "curious"
+              ]
+            ],
+            "height": 2.0,
+            "lookAt": [
+              [
+                0,
+                "door"
+              ]
+            ]
+          }
+        ],
+        "camera": {
+          "why": "Follow him across the street frame into the doorway: he crosses the threshold and the shop takes him.",
+          "intent": "follow",
+          "subject": "door",
+          "framing": "wide"
+        }
+      }
+    },
+    {
+      "id": "L10",
+      "text": "The cashier was already bagging it.",
+      "beat": "twist",
+      "emotion": "happy",
+      "emphasis": [
+        "bagging"
+      ],
+      "visual_hint": "",
+      "stage": {
+        "place": "city",
+        "time": "golden",
+        "worldOpts": {
+          "hollow": true,
+          "walkers": [
+            1,
+            2
+          ]
+        },
+        "props3d": [
+          {
+            "id": "door",
+            "kind": "shopdoor",
+            "at": [
+              -7.72,
+              0
+            ],
+            "face": 1,
+            "swing": "out",
+            "sign": "CLOSED",
+            "open": [
+              0,
+              0.05
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "who": "otto",
+            "do": "walk",
+            "to": [
+              -10.6,
+              0.2
+            ],
+            "at": 0.0
+          },
+          {
+            "who": "otto",
+            "do": "look",
+            "target": "rex",
+            "at": 0.0
+          },
+          {
+            "who": "rex",
+            "do": "look",
+            "target": "otto",
+            "at": 0.0
+          },
+          {
+            "who": "rex",
+            "do": "pose",
+            "pose": "hold",
+            "at": 0.5
+          },
+          {
+            "who": "rex",
+            "do": "mood",
+            "mood": "smug",
+            "at": 0.55
+          }
+        ],
+        "cast": [
+          {
+            "id": "otto",
+            "at": [
+              -8.5,
+              0.3
+            ],
+            "pose": [
+              [
+                0,
+                "idle"
+              ]
+            ],
+            "mood": [
+              [
+                0,
+                "proud"
+              ]
+            ],
+            "height": 2.0,
+            "lookAt": [
+              [
+                0,
+                "rex"
+              ]
+            ]
+          },
+          {
+            "id": "rex",
+            "kind": "sprite",
+            "char": "gus",
+            "height": 2.0,
+            "at": [
+              -12.1,
+              0.1
+            ],
+            "pose": [
+              [
+                0,
+                "idle"
+              ]
+            ],
+            "mood": [
+              [
+                0,
+                "neutral"
+              ]
+            ],
+            "speaks": false,
+            "lookAt": [
+              [
+                0,
+                "otto"
+              ]
+            ]
+          }
+        ],
+        "camera": {
+          "why": "Cut inside, looking back out toward the door: the customer crosses the room to a cashier who was ready the whole time.",
+          "intent": "hold",
+          "subject": "rex",
+          "framing": "medium-close-up",
+          "az": 0,
+          "ds": 1.0,
+          "inside": true
+        },
+        "interior": true
+      },
+      "delivery": {
+        "pause_before": 0.12
+      },
+      "take": "T6"
+    },
+    {
+      "id": "L11",
+      "text": "Biggest closed sign you ever believed? Comment it.",
+      "beat": "cta",
+      "emotion": "happy",
+      "emphasis": [
+        "closed",
+        "believed"
+      ],
+      "visual_hint": "",
+      "stage": {
+        "place": "city",
+        "time": "golden",
+        "worldOpts": {
+          "hollow": true,
+          "walkers": [
+            1,
+            2
+          ]
+        },
+        "props3d": [
+          {
+            "id": "door",
+            "kind": "shopdoor",
+            "at": [
+              -7.72,
+              0
+            ],
+            "face": 1,
+            "swing": "out",
+            "sign": "CLOSED",
+            "open": [
+              0,
+              0.05
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "who": "otto",
+            "do": "look",
+            "target": "camera",
+            "at": 0.0
+          },
+          {
+            "who": "otto",
+            "do": "pose",
+            "pose": "point",
+            "at": 0.45
+          },
+          {
+            "who": "otto",
+            "do": "mood",
+            "mood": "excited",
+            "at": 0.5
+          }
+        ],
+        "cast": [
+          {
+            "id": "otto",
+            "at": [
+              -10.6,
+              0.2
+            ],
+            "pose": [
+              [
+                0,
+                "idle"
+              ]
+            ],
+            "mood": [
+              [
+                0,
+                "proud"
+              ]
+            ],
+            "height": 2.0,
+            "lookAt": [
+              [
+                0,
+                "camera"
+              ]
+            ]
+          },
+          {
+            "id": "rex",
+            "kind": "sprite",
+            "char": "gus",
+            "height": 2.0,
+            "at": [
+              -12.1,
+              0.1
+            ],
+            "pose": [
+              [
+                0,
+                "hold"
+              ]
+            ],
+            "mood": [
+              [
+                0,
+                "happy"
+              ]
+            ],
+            "speaks": false,
+            "lookAt": [
+              [
+                0,
+                "otto"
+              ]
+            ]
+          }
+        ],
+        "camera": {
+          "why": "A calm push on the customer at the counter while the question is asked, the last frame on him looking at us.",
+          "intent": "push",
+          "subject": "otto",
+          "from_": "medium",
+          "to": "medium-close-up",
+          "inside": true,
+          "az": 75,
+          "ds": 0.58
+        },
+        "interior": true
+      },
+      "open_loop": "What's the dumbest thing you've pushed?",
+      "take": "T6"
+    }
+  ]
+}

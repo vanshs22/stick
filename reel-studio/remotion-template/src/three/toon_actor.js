@@ -19,7 +19,7 @@ export function drawToon(ctx, CW, CH, s) {
   ctx.clearRect(0, 0, CW, CH); ctx.save(); ctx.scale(CW / TOON_W, CH / TOON_H);
   const arms = (s.poseName && ARMS[s.poseName]) || nearest(pose), c = (t + seed * 0.7) % 4.1, blink = c < 0.13 ? Math.sin((c / 0.13) * Math.PI) : 0;
   const ex = talk > 0.25 ? 'talk' : faceOf(expr, s.moodName), p = new Pen(ctx);
-  romanFront(p, key, { expr: ex, blink, look: gaze[0] || 0, facing: Math.max(-1, Math.min(1, turn * 0.6)) * (look.flipTurn ? -1 : 1), seed: 3 + (seed % 5), L: arms[0], R: arms[1], tilt: (pose.tilt || 0) * 0.6 + (walk ? 2.5 : 0), headTilt: (expr.tilt2 || 0) * 4, bob: Math.sin(t * 2.2 + seed) * 0.004 + 0.002 + (walk ? 0.022 * Math.cos(Math.PI * 2 * walk) ** 2 : 0), step: walk ? walk % 1 : 0, light: look.light });
+  romanFront(p, key, { expr: ex, blink, look: gaze[0] || 0, facing: Math.max(-1, Math.min(1, turn * 0.6)) * (look.flipTurn ? -1 : 1), seed: 3 + (seed % 5), L: arms[0], R: arms[1], tilt: (pose.tilt || 0) * 0.6 + (walk ? 2.5 : 0), headTilt: (expr.tilt2 || 0) * 4, bob: Math.sin(t * 2.2 + seed) * 0.004 + 0.002 + (walk ? 0.04 * Math.cos(Math.PI * 2 * walk) ** 2 : 0), step: walk ? walk % 1 : 0, light: look.light });
   fx(ctx, s, ex, 3 + (seed % 5));
   ctx.restore();
 }

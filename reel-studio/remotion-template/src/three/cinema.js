@@ -80,10 +80,10 @@ export function project(pt, cam, aspect = 9 / 16) {
 const noise = (t, s) => Math.sin(t * 1.7 + s) * 0.5 + Math.sin(t * 2.9 + s * 2.3) * 0.3 + Math.sin(t * 5.1 + s * 0.7) * 0.2;
 
 /** Camera at shot-local time `t` (seconds). spec = { framing, angle, subject, ..., movement?: {type, from?, to?, start, duration, profile, curve, target, focus} } */
-export function cameraAt(spec, subjects, t, shotDur, aspect = 9 / 16) {
+export function cameraAt(spec, subjects, t, shotDur, aspect = 9 / 16, opts = {}) {   // opts.ref: the measured reference grammar (style 2 worlds only): creeping holds, depth of field by framing
   const base = { ...spec }; delete base.movement;
   const mv = spec.movement; let cam, focusSubject = spec.focus?.target || spec.subject;
-  if (!mv || mv.type === 'static') cam = solvePose(base, subjects, aspect);
+  if (!mv || mv.type === 'static') { cam = solvePose(base, subjects, aspect); if (opts.ref) { const dir0 = sub(cam.pos, cam.look); cam.pos = add(cam.look, mul(dir0, 1 / (1 + Math.min(0.2, 0.05 * t)))); } }   // every hold creeps in about 4 percent a second (a static hold reads as a freeze)
   else if (mv.type === 'take') {   // one continuous take through several keyed poses (measured grammar: push on the word, pull-back reveal, arc, creep; velocity peaks at 40 percent of each leg)
     const ks = (mv.keys || []).map((k) => ({ t: k.t ?? 0, pose: solvePose({ ...base, ...k }, subjects, aspect), focus: k.focus })), u = Math.max(0, Math.min(1, t / Math.max(0.001, shotDur)));
     if (ks.length < 2) cam = solvePose(base, subjects, aspect);
@@ -92,7 +92,7 @@ export function cameraAt(spec, subjects, t, shotDur, aspect = 9 / 16) {
       const a = ks[i], b = ks[i + 1], x = Math.max(0, Math.min(1, (u - a.t) / Math.max(0.001, b.t - a.t))), p = 0.4;
       const tri = x < p ? (x * x) / (2 * p) : p / 2 + ((x - p) - ((x - p) * (x - p)) / (2 * (1 - p))), peak = tri / 0.5, k = 0.6 * peak + 0.4 * (x * x * x * (x * (6 * x - 15) + 10));
       cam = { pos: v3(a.pose.pos, b.pose.pos, k), look: v3(a.pose.look, b.pose.look, k), fov: lerp(a.pose.fov, b.pose.fov, k), roll: lerp(a.pose.roll || 0, b.pose.roll || 0, k) };
-      const creep = 1 + 0.012 * u, dir = sub(cam.pos, cam.look); cam.pos = add(cam.look, mul(dir, 1 / creep));   // never fully still: a slow creep-in
+      const creep = 1 + (opts.ref ? 0.05 : 0.012) * u, dir = sub(cam.pos, cam.look); cam.pos = add(cam.look, mul(dir, 1 / creep));   // never fully still: a slow creep-in
       if (b.focus || a.focus) focusSubject = (x < 0.5 ? a.focus : b.focus) || focusSubject;
     }
   } else {
@@ -116,5 +116,8 @@ export function cameraAt(spec, subjects, t, shotDur, aspect = 9 / 16) {
     }
   }
   const fs = subjectOf(focusSubject, subjects), c = add(fs.pos, [0, fs.height * 0.7, 0]);
-  return { ...cam, focusDist: len(sub(c, cam.pos)), aperture: spec.focus?.aperture ?? 0.003 };
+  const AP = { 'extreme-wide': 0, establishing: 0, wide: 0, 'medium-wide': 0.001, medium: 0, 'medium-close-up': 0.0035, 'close-up': 0.0045, 'extreme-close-up': 0.005, insert: 0.0035, 'over-the-shoulder': 0.003, pov: 0.002 };
+  if (!opts.ref) return { ...cam, focusDist: len(sub(c, cam.pos)), aperture: spec.focus?.aperture ?? 0.003 };
+  const MB = { 'medium-close-up': 0.011, 'close-up': 0.0125, 'extreme-close-up': 0.0125, insert: 0.011 }, fr = (mv?.type === 'take' && mv.keys?.length ? mv.keys[Math.min(mv.keys.length - 1, Math.floor(t / Math.max(0.001, shotDur) * mv.keys.length))].framing : null) || spec.framing;
+  return { ...cam, focusDist: len(sub(c, cam.pos)), aperture: spec.focus?.aperture ?? AP[fr] ?? 0, maxblur: MB[fr] ?? 0.006 };   // reference: depth of field on about a third of the screen time, wides and mediums sharp, close-ups 12-14 px
 }

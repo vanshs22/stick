@@ -67,7 +67,7 @@ export function makeEngine(canvas, { w = W, h = H, samples = 4, shadowSize = 204
       bokeh.enabled = (look.aperture ?? 0.0015) > 0;
       bokeh.uniforms.focus.value = look.focus ?? 3; bokeh.uniforms.aperture.value = look.aperture ?? 0.0015; bokeh.uniforms.maxblur.value = look.maxblur ?? 0.006;
       bloom.strength = look.bloom ?? 0.3; bloom.threshold = look.bloomThreshold ?? 0.85; bloom.radius = 0.6;
-      renderer.toneMappingExposure = look.exposure ?? 1.0;
+      renderer.toneMappingExposure = look.exposure ?? 1.0; renderer.toneMapping = look.neutral ? THREE.NeutralToneMapping : THREE.ACESFilmicToneMapping;   // style 2 (city): the reference's neutral curve, whites reach 0.97
       grade.uniforms.uVig.value = look.vignette ?? 0.35; grade.uniforms.uGrain.value = look.grain ?? 0.02; grade.uniforms.uWarm.value = look.warm ?? 0.03; grade.uniforms.uTime.value = look.t ?? 0; grade.uniforms.uSplit.value = look.split ?? 1.0; grade.uniforms.uCurve.value = look.curve ?? 0.4; grade.uniforms.uSat.value = look.saturation ?? 1.0; grade.uniforms.uCon.value = look.contrast ?? 1.0;
       inkPass.uniforms.uStrength.value = look.ink ?? 0; inkPass.enabled = (look.ink ?? 0) > 0;
       if (inkPass.enabled) {   // normal + depth pass: transparent, alpha-tested, instanced and billboard things are hidden here (cards draw their own ink)

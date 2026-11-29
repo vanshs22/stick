@@ -55,8 +55,8 @@ n = 1   # one process (Remotion runs several tabs); two shards on two T4s is a l
 import time; shutil.rmtree(RS / 'project/renders', ignore_errors=True)   # nothing stale: every frame in the output is rendered here
 BUDGET = int(CFG.get('budget', 1200)); LOG = WORK / 'build.log'; T_R = time.time(); procs = []
 for i in range(n):
-    e = dict(env, REMOTION_GL=gl, REMOTION_CONCURRENCY=str(CFG.get('concurrency', 3)))
-    procs.append(subprocess.Popen(['node', 'tools/build_video.mjs', 'project', '--tier', CFG['tier'], '--skip-readiness', '--shard', f'{i+1}/{n}', '--no-assemble'], env=e, stdout=open(LOG, 'w'), stderr=subprocess.STDOUT))
+    e = dict(env, REMOTION_GL=gl, REMOTION_CONCURRENCY=str(CFG.get('concurrency', 3)), REEL_ACCUM=str(CFG.get('accum', 1)))
+    procs.append(subprocess.Popen(['node', 'tools/build_video.mjs', 'project', '--tier', CFG['tier'], '--skip-readiness', *(['--shots', CFG['shots']] if CFG.get('shots') else []), *(['--scale', CFG['scale']] if CFG.get('scale') else []), '--shard', f'{i+1}/{n}', '--no-assemble'], env=e, stdout=open(LOG, 'w'), stderr=subprocess.STDOUT))
 codes = []
 for p_ in procs:
     try: codes.append(p_.wait(timeout=max(30, BUDGET - (time.time() - T_R))))
@@ -68,6 +68,7 @@ if not any(codes): sh(['node', 'tools/assemble.mjs', 'project', CFG['name']])
 # 5. results into /kaggle/working (kept as kernel output)
 out = WORK / 'out'; out.mkdir(exist_ok=True)
 for f in (RS / 'project/renders').glob('*.mp4'): shutil.copy(f, out / f.name)
+for f in (RS / 'project/renders/segments').glob('*.mp4'): shutil.copy(f, out / ('seg-' + f.name))   # single shots (calibration runs have no full video)
 shutil.copy(Path.home() / '.reel-studio/gpu-probe.json', out / 'gpu-probe.json')
 print('DONE', [p.name for p in out.iterdir()])
 # 6. free the working disk: only out/ (the mp4 and the probe) stays as the kernel output; the toolkit copy, node_modules and caches are removed so nothing heavy is kept or downloaded

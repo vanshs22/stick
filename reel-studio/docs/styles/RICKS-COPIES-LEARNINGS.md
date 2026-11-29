@@ -26,3 +26,14 @@ look and process, weak on story logic (doors, walking, camera motive), which is 
 
 ## Still to build (not done)
 `still_check.mjs`, `style_table.py`, `look.light: lite|full`, the mistakes file, foot-slide check from frames.
+
+
+## mromidev/claude-animated-shorts (the closest match: 2D characters in a colourful 3D world), numbers we adopted
+- World ink near-black (#0b0a0c), about 3 px at 1080 wide, nearly constant with distance; silhouettes, depth jumps and normal creases only, no line on wall/floor joins. Character cards carry their own plum ink and are never outlined by the world ink. Ink is its own pass BEFORE the blur.
+- No film grain (the reference has none). Bloom only on HDR emissives (threshold 1.0). Fog = horizon colour.
+- Depth of field on about a third of the screen time: close-ups, mediums and inserts soft (focus on the eyes), establishing and wides sharp.
+- Camera: hard cuts on big jumps; everything else a smootherstep glide of 18-40 frames; EVERY hold creeps in (0.15-0.35 % per frame); impacts get decaying flip kicks; rolls of 4-5 degrees; no hand-held float; foreground props in about a third of the shots; props nearer than 2 m to the lens become unreadable blobs.
+- Characters: bean head, 3.5 head-heights tall, legs 1.4 head-heights, walk bob 3-7 %, lean 1-7 degrees, planted feet, blinks every 0.5-2.3 s lasting 4 frames, no blush or eye highlights.
+- Light: day has cool tint ONLY in the shade; golden is a backlit low sun with violet-blue shadows (never brown). Sub-pixel passes: MSAA 4.
+- Process: measure the reference first (numbers, not adjectives), one owner per file, side-by-side sheets vs reference frames, a score and numbered fix list per round, `short_qa` on every frame (black, white, frozen, pop frames). Frozen spans of 12 frames or more are flagged: a flat hold must creep.
+- Our additions on top: sub-frame accumulation (16 passes: AA, soft ink, depth of field, shutter motion blur) rendered on the Kaggle T4 at 30 fps, and the machine-checked logic gates (door crossing, walking speed, camera clearance).

@@ -1,0 +1,26 @@
+{
+  "title": "Closing Time",
+  "topic": "a customer who believes a CLOSED sign on a bakery door that was never locked, while a stranger strolls past humming",
+  "platform": "instagram-reels",
+  "aspect": "9:16",
+  "duration_sec": 22,
+  "language": "en",
+  "audience": "beginners who want to make things with free tools",
+  "goal": "one small human joke in 22 seconds that makes people comment",
+  "style_pack": "stickman-world",
+  "voice": {
+    "engine": "kokoro",
+    "voice": "am_michael",
+    "speed": 1.1
+  },
+  "music": {
+    "direction": "light"
+  },
+  "captions": {
+    "preset": "soft-lower"
+  },
+  "cta": {
+    "keyword": "CLOSED",
+    "text": "Comment CLOSED"
+  }
+}

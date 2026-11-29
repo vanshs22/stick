@@ -808,6 +808,62 @@
     "3 m in 1.5 s"
    ],
    "check": "logic"
+  },
+  {
+   "id": "takes-not-cuts",
+   "when": "consecutive lines in one place",
+   "do": "Merge them into one take of 3-6 s; travel between subjects with push, pull-back and arc inside the take; at most one hard cut per film; dissolve (3-6 frames) at place or inside/outside changes.",
+   "parameters": {
+    "avg_shot_s": 4.2,
+    "moves_per_10s": 4.5,
+    "move_mix": {
+     "push": 0.53,
+     "pull": 0.22,
+     "tilt": 0.13,
+     "lateral": 0.12
+    },
+    "velocity_peak_at": 0.4
+   },
+   "evidence": [
+    {
+     "note": "measured",
+     "ref": "animated-shorts-kit-references-03_CAMERA"
+    }
+   ]
+  },
+  {
+   "id": "every-hold-creeps",
+   "when": "any hold",
+   "do": "Creep in about 5 percent a second so the picture never freezes; frozen spans of 12 frames or more are QA failures.",
+   "parameters": {
+    "creep_pct_per_s": 5,
+    "cap_pct": 20
+   },
+   "evidence": [
+    {
+     "note": "measured",
+     "ref": "mromidev"
+    }
+   ]
+  },
+  {
+   "id": "dof-by-framing",
+   "when": "choosing aperture",
+   "do": "Depth of field on about a third of the screen time: wides and mediums sharp, MCU/CU/insert soft with focus on the eyes.",
+   "parameters": {
+    "cu_blur_px_1080": [
+     12,
+     14
+    ],
+    "mcu": 11,
+    "wide": 0
+   },
+   "evidence": [
+    {
+     "note": "measured",
+     "ref": "mromidev"
+    }
+   ]
   }
  ]
 }

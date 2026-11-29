@@ -1,5 +1,5 @@
 import React, {useEffect, useLayoutEffect, useRef} from 'react';
-import {AbsoluteFill, delayRender, continueRender, useVideoConfig} from 'remotion';
+import {AbsoluteFill, delayRender, continueRender, useVideoConfig, getInputProps} from 'remotion';
 import * as THREE from 'three';
 import {talkAt, useShotTime} from '../engine/time';
 import timeline from '../data/timeline.json';
@@ -30,8 +30,10 @@ export const Stage3D: React.FC<ShotProps & {world?: string; worldOpts?: Entry; c
   const cast: Entry[] = castIn.map((c) => ({...c, look: {...(PD.cast?.[c.kind || 'human'] || {}), ...(c.look || {})}}));   // the pack's costume is the default: one character, one look, every shot
   const look = {...(PD.look || {}), ...(lookIn || {})};
   const ref = useRef<HTMLCanvasElement>(null);
-  const {width, height} = useVideoConfig();
-  const {t, lt, d} = useShotTime(shot);
+  const {width, height, fps} = useVideoConfig();
+  const {t: t0, lt: lt0, d} = useShotTime(shot);
+  const accRef = useRef<HTMLCanvasElement>(null);
+  const accum = Math.max(1, Math.min(64, Number((getInputProps() as any).accum) || Number(look.accum) || 1));   // sub-frame passes per output frame: jittered camera (AA, depth of field, soft ink) and shutter-time offsets (motion blur)
   const dpr = typeof window !== 'undefined' ? Math.min(1, window.devicePixelRatio || 1) : 1;
   const W = Math.round(width * dpr), H = Math.round(height * dpr);
   const S = useRef<any>(null);
@@ -56,7 +58,8 @@ export const Stage3D: React.FC<ShotProps & {world?: string; worldOpts?: Entry; c
         S.current = {E, wd, actors, props, cam, mirrors};
       }
       const {E, wd, actors, props, cam, mirrors} = S.current;
-      doRender = () => {
+      const pass = (dt: number, jx: number, jy: number) => {
+      const t = t0 + dt, lt = Math.max(0, lt0 + dt);
       const hasSpeakers = ((timeline as any).words || []).some((w: any) => w.speaker);
       const byId: Record<string, any> = {};
       [...actors, ...props].forEach((a: any) => (byId[a.id] = a));
@@ -67,11 +70,21 @@ export const Stage3D: React.FC<ShotProps & {world?: string; worldOpts?: Entry; c
       (mirrors || []).forEach((m: any) => { const a: THREE.Object3D[] = [], b: THREE.Object3D[] = []; m.src.traverse((o: any) => a.push(o)); m.copy.traverse((o: any) => b.push(o)); a.forEach((o, i) => { const q = b[i]; if (!q) return; q.position.copy(o.position); q.quaternion.copy(o.quaternion); q.scale.copy(o.scale); q.visible = o.visible; }); });
       const subjects: Entry = {...wd.subjects};
       [...actors, ...props].forEach((a: any) => (subjects[a.id] = a.subject()));
-      const c = cameraAt(camera, subjects, lt, d, width / height);
-      cam.fov = c.fov; cam.aspect = width / height; cam.position.set(...(c.pos as [number, number, number])); cam.up.set(0, 1, 0); cam.lookAt(...(c.look as [number, number, number])); if (c.roll) cam.rotateZ((c.roll * Math.PI) / 180); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
+      const c = cameraAt(camera, subjects, lt, d, width / height, {ref: !!wd.look?.ref});
+      cam.fov = c.fov; cam.aspect = width / height; cam.position.set(...(c.pos as [number, number, number])); cam.up.set(0, 1, 0); cam.lookAt(...(c.look as [number, number, number])); if (c.roll) cam.rotateZ((c.roll * Math.PI) / 180); if (accum > 1) cam.setViewOffset(W, H, jx, jy, W, H); else cam.clearViewOffset(); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
       actors.forEach((a: any) => a.faceCamera?.(cam));
       wd.faceCamera?.(cam);
-      E.render(wd.scene, cam, {...wd.look, ...look, focus: c.focusDist, aperture: look?.aperture ?? c.aperture, t});
+      E.render(wd.scene, cam, {...wd.look, ...look, focus: c.focusDist, aperture: look?.aperture ?? c.aperture, ...(c.maxblur != null ? {maxblur: c.maxblur} : {}), t});
+      };
+      const halton = (i: number, b: number) => { let f = 1, r = 0; for (let n = i + 1; n > 0; n = Math.floor(n / b)) { f /= b; r += f * (n % b); } return r; };
+      doRender = () => {
+        if (accum <= 1) { pass(0, 0, 0); return; }
+        const acc = accRef.current!, a2 = acc.getContext('2d')!, shutter = 0.5 / fps;   // 180 degree shutter
+        for (let k = 0; k < accum; k++) {
+          pass(((k + 0.5) / accum - 0.5) * shutter, halton(k, 2) - 0.5, halton(k, 3) - 0.5);
+          a2.globalAlpha = 1 / (k + 1); if (k === 0) a2.clearRect(0, 0, W, H); a2.drawImage(canvas, 0, 0, W, H);   // running average of the passes
+        }
+        a2.globalAlpha = 1;
       };
       doRender();
     } finally {
@@ -79,7 +92,7 @@ export const Stage3D: React.FC<ShotProps & {world?: string; worldOpts?: Entry; c
       const waits = [...((S.current?.props || []) as any[]), ...((S.current?.actors || []) as any[])].map((q) => q.ready).filter(Boolean);
       if (waits.length && doRender && !S.current.loaded) Promise.all(waits).then(() => { S.current.loaded = true; doRender && doRender(); continueRender(h); }).catch(() => continueRender(h)); else continueRender(h);
     }
-  }, [t]);
+  }, [t0]);
   useEffect(() => () => { try { S.current?.E.renderer.dispose(); S.current?.E.renderer.forceContextLoss(); } catch (e) { /* ignore */ } }, []);
-  return <AbsoluteFill style={{background: '#000'}}><canvas ref={ref} width={W} height={H} style={{width: '100%', height: '100%'}} /></AbsoluteFill>;
+  return <AbsoluteFill style={{background: '#000'}}><canvas ref={ref} width={W} height={H} style={{width: '100%', height: '100%'}} />{accum > 1 ? <canvas ref={accRef} width={W} height={H} style={{position: 'absolute', left: 0, top: 0, width: '100%', height: '100%'}} /> : null}</AbsoluteFill>;
 };

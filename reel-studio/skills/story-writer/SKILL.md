@@ -61,3 +61,10 @@ Hooks over 14 words; stats instead of one exact detail; a moral in the last line
 ## 10. One image per line (added after the stuck first Pull)
 Write 6+ lines per 15 s, each line a different picture (new place, character, object or angle). Give every line a `stage` with something that MOVES: a walk of 2 m or more, a pose change, a prop acting. A film where people stand and talk is a slideshow. A door someone enters needs an interior and an inside shot. Gate: `node tools/story_motion_check.mjs storyboard.json`.
 
+
+
+## 11. Takes and the references' pace (added from the Drive kits and GitHub repos)
+- Write for TAKES: group 2-3 consecutive lines of one place under one `take` id; the staging must be continuous across them (one cast, one door state, actions in order) so the camera can travel subject to subject in one shot. Average shot 4.2 s; one hard cut at most; dissolve at a place change.
+- Hook: one sentence of 16 words or fewer built on a contradiction or a strange action ("He pushed a door that said pull."), no intro. Arc: someone does something that looks stupid, it gets worse, the turn, a deadpan last line; end 0.1-0.5 s after the last word, no goodbye. Small exact numbers, things in threes.
+- Pick a NEW structure, opening, signature shot and ending for every story (at least 4 of the 6 must differ from the previous film).
+- Props that justify the action must be on screen (a loaf for a bakery run, a box for a delivery): nothing is mimed.

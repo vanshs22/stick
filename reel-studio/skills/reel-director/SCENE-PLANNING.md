@@ -91,3 +91,16 @@ Measured in docs/styles/CAMERA-LOGIC-MEASURED.md (`tools/reference/camera_logic.
 6. **Enter means the cut inside** (section 10): the walk continues through the opening, the next shot is inside.
 7. Check order: `plan_scenes` (ledger, choreography, world_sim, walk and reach proofs) -> `check_cinematography` (0 major) -> `story_motion_check` -> stills of every shot -> render -> `camera_logic.py` on the video and compare with the table.
 
+
+
+## 12. TAKES: how the 80 % copies and the references really cut (learned from ALL shared kits, docs/styles/learn/*.md)
+Measured in the references (animated-shorts-kit 03_CAMERA_GRAMMAR, mromidev reports): average shot 4.2 s, about ONE hard cut per film, every other edit a 3-6 frame dissolve at a place or time change, the camera moving 77 % of the time, a move to a new picture about every 2.2 s (push-in 53 %, pull-back 22 %, tilt 13 %, lateral 12 %), velocity peak at about 40 % of the move, moves land ON the key word. Subject-to-subject travel happens INSIDE one take (push on the speaker, pull back and arc to the next); it is never a cut.
+- Script: mark consecutive lines of one place with the same `take` id (`"take": "T2"`). `tools/lib/scene_planner.mjs mergeTakes` turns them into ONE shot: one continuous staging (actions retimed onto the take clock, the cast persists, later parts' poses and moods appended) and the camera keys of every part joined into one glide (the closing key of a part is dropped, the next part's opening framing lands 20 % into its line). Aim for takes of 3-6 s covering 2-3 lines; keep a single line as its own shot only for a punchline or a place change.
+- Transitions: `dissolve` (0.17 s) at place and inside/outside changes (it used to render as a hard cut: fixed), at most one hard cut elsewhere, whip only to hide a staging change or on a reveal.
+- Ledger: the cut joins the LAST picture of a take to the FIRST of the next; flag only the same framing + angle + subject across that join.
+- Depth of field on about a third of the screen time (reference): wides and mediums sharp, MCU/CU/insert soft with the focus on the eyes (`cinema.js` `opts.ref`, set by the style-2 worlds only).
+- Every hold creeps in (about 5 % per second, capped at 20 %); a static hold reads as a freeze.
+- `story_motion_check` density now counts pictures (distinct subject+framing keys), not cuts: at least 4.5 per 10 s.
+
+## 13. Look numbers to match (reference, 1080x1920; full list docs/styles/learn/mromidev-measured.md and drive-kits.md)
+World ink #0b0a0c, 3.1 px (2.2 px at 90 m), strength 1.0, silhouettes + depth jumps + creases only, no line on wall/floor joins; no film grain; neutral tone map (whites reach 0.97); bloom only above 1.0; vignette day 0.14, golden 0.25, night 0.54; character ink #241726 with the heavy side bottom-right; heads luma 0.93; walk bob 3-7 %, lean 1-7 degrees, step 9-12 frames; blinks every 0.5-2.3 s lasting 4 frames; fog = horizon colour; golden = backlit low sun with violet-blue shadows. Gate every look pass by numbers (mean, p10, p95, saturation of 20 reference frames vs 20 of ours, fix the biggest column) and by an eye review of a contact sheet before any critic script.
