@@ -9,6 +9,7 @@ const head = new Map<string, number>(), hist = new Map<string, string[]>(), out 
 for (let f = 0; f < TOTAL; f++) {
   const rt = f / 30, of = oldF(rt), st = stage(of), vel = velocities(of, st), c = camAt(rt);
   st.people.forEach((p, i) => {
+    if ((p as any).bg) return;   // background extras far off-axis are exempt
     const v = vel[i]; if (!v || Math.hypot(v.x, v.z) < 0.0015) { head.delete(p.who); hist.delete(p.who); return; }
     const {view, dir} = viewOf(p, c.p, v), tag = `${view}${dir}`, h = hist.get(p.who) ?? []; h.push(tag); if (h.length > 15) h.shift(); hist.set(p.who, h);
     const flips = h.filter((x, k) => k && x !== h[k - 1]).length;

@@ -31,6 +31,26 @@ const BEATSECS = (() => { const sc = fs.existsSync(opt('script', '')) ? fs.readF
     for (const n of names) { if (ser(sheet.beats[n].cars) !== ref) bad.push(`beat ${n}: parked cars differ from beat ${names[0]} (colour/position/shape must be identical in every shot: continuity)`); if (serm(sheet.beats[n].meters) !== refm) bad.push(`beat ${n}: meters differ from beat ${names[0]}`); } }
   { const lex = sheet.nouns || {}, sc = fs.existsSync(opt('script', '')) ? fs.readFileSync(opt('script', ''), 'utf8') : '';   // every named object must get a camera key on it in its beat (the camera lands on the noun)
     for (const m of sc.matchAll(/\[(\w+)\]([^\[]*)/g)) for (const [w, sub] of Object.entries(lex)) if (new RegExp('\\b' + w + 's?\\b', 'i').test(m[2]) && sheet.beats[m[1]] && !(sheet.beats[m[1]].camera || []).some((k) => String(k.sub) === sub || (Array.isArray(k.sub) && k.sub.includes(sub)))) bad.push(`beat ${m[1]}: the line says "${w}" but no camera key frames ${sub}`); }
+  { const SC = JSON.parse(fs.readFileSync(path.join(TK, 'tools/lib/world_scale.json'), 'utf8')), inb = (z, bands) => bands.some(([a, b]) => z >= a && z <= b);   // real-world scale + placement
+    for (const o of sheet.scenery || []) { const R = SC[o.kind]; if (!R) { bad.push(`scenery kind ${o.kind} is not in world_scale.json`); continue; }
+      if (R.height && o.h != null && (o.h < R.height[0] || o.h > R.height[1])) bad.push(`scenery ${o.kind} at ${o.p}: height ${o.h} m outside ${R.height} (real-world scale)`);
+      if (R.z && !inb(o.p[1], R.z)) bad.push(`scenery ${o.kind} at z ${o.p[1]}: allowed bands ${JSON.stringify(R.z)} (not in the road, not inside a shop)`); }
+    for (const row of [(o) => o.p[1] < 14, (o) => o.p[1] >= 14]) { const tr = (sheet.scenery || []).filter((o) => o.kind === 'tree' && row(o)).map((o) => o.p[0]).sort((a, b) => a - b); for (let i = 1; i < tr.length; i++) if (tr[i] - tr[i - 1] < SC.tree.spacing[0]) bad.push(`trees ${tr[i - 1]} and ${tr[i]} closer than ${SC.tree.spacing[0]} m on one sidewalk`); }
+    if (!(sheet.scenery || []).some((o) => o.kind === 'tree')) warn.push('no trees in the scenery: real streets have them (sidewalk pits every 8-12 m)');
+    if (!(sheet.extras || []).length) warn.push('no background people: a real street is never empty'); }
+  { const VB = JSON.parse(fs.readFileSync(path.join(TK, 'tools/lib/kit_verbs.json'), 'utf8')), sc2 = fs.existsSync(opt('script', '')) ? fs.readFileSync(opt('script', ''), 'utf8') : '';   // verb grammar: the line says it, the cast must DO it
+    for (const m of sc2.matchAll(/\[(\w+)\]([^\[]*)/g)) { const b = sheet.beats[m[1]]; if (!b) continue; const acts = new Set((b.cast || []).flatMap((c) => (c.acts || []).map((a) => 'act:' + a[1]))), holds = new Set((b.holds || []).map((h) => 'hold:' + h.prop));
+      for (const [k, v] of Object.entries(VB)) { if (k.startsWith('_')) continue; if (!/\?/.test(m[2]) && new RegExp('\\b(' + k + ')\\b', 'i').test(m[2]) && !v.need.some((q) => acts.has(q) || holds.has(q))) bad.push(`beat ${m[1]}: the line says "${k.split('|')[0]}" but the cast has none of ${v.need.join(' / ')} (show: ${v.show})`); } } }
+  { const WHY = ['hook', 'establish', 'reveal', 'emphasis', 'reaction', 'follow', 'pov', 'transition', 'geography'], ks = names.flatMap((n) => (sheet.beats[n].camera || []).map((c, i) => ({ n, i, ...c })));   // cinematic motive per key
+    for (const k of ks) { if (!k.why) { bad.push(`beat ${k.n} key ${k.i + 1} (${k.sub}): no "why" (motive: ${WHY.join('|')})`); continue; } if (!WHY.includes(k.why)) bad.push(`beat ${k.n} key ${k.i + 1}: why "${k.why}" is not in ${WHY.join('|')}`);
+      if ((k.el ?? 6) >= 14 && !['establish', 'geography', 'follow', 'reveal'].includes(k.why)) bad.push(`beat ${k.n} key ${k.i + 1}: a high angle (el ${k.el}) needs motive establish/geography/follow/reveal, not ${k.why}`);
+      if ((k.el ?? 6) <= 1 && !['reveal', 'emphasis', 'hook', 'reaction'].includes(k.why)) bad.push(`beat ${k.n} key ${k.i + 1}: a low angle (el ${k.el}) means power/threat: motive reveal/emphasis/hook/reaction, not ${k.why}`);
+      if (k.why === 'reveal' && !/^(prop:|car:|meter:)/.test(String(k.sub))) bad.push(`beat ${k.n} key ${k.i + 1}: a reveal frames an object (prop:/car:), not ${k.sub}`);
+      if (k.why === 'reaction' && !['MCU', 'CU', 'ECU', 'MS'].includes(k.size)) bad.push(`beat ${k.n} key ${k.i + 1}: a reaction is MS or closer`); }
+    if (!ks.some((k) => k.why === 'establish')) warn.push('no establishing key: the viewer never sees where we are'); if (!ks.some((k) => k.why === 'reveal')) warn.push('no reveal key (object close-up)');
+    for (let i = 1; i < ks.length; i++) if (ks[i].n === ks[i - 1].n && ks[i].why === ks[i - 1].why && ks[i].sub === ks[i - 1].sub) warn.push(`beat ${ks[i].n}: two ${ks[i].why} keys on ${ks[i].sub} in a row: say something new or drop one`);
+    // axis (180 degree) rule: dialogue beats keep the lens on one side of the action line
+    for (const n of names) { const b = sheet.beats[n], two = (b.cast || []).filter((c) => !c.route).length >= 2, ss = (b.camera || []).filter((k) => !String(k.sub).startsWith('prop:') && !String(k.sub).startsWith('car:')).map((k) => Math.sign(Math.sin(((k.az ?? 15) - 180) * Math.PI / 180) || 1)); if (two && new Set(ss).size > 1) warn.push(`beat ${n}: camera crosses the action axis (az sides ${[...new Set(ss)]}): keep one side in a two-person beat unless a motive says otherwise`); } }
   if (!sheet.atmos) warn.push('no atmos (dust/light shafts): references carry depth cues in every shot');
   if (!sheet.kicks || !sheet.kicks.length) warn.push('no camera kick on an impact word');
   for (const w of warn) console.log('LINT warn', w); if (bad.length) { for (const w of bad) console.log('LINT FAIL', w); process.exit(1); } }
@@ -55,9 +75,13 @@ for (const n of names) {
       sw += `      ${cy(`[${c.at[0]}, 0, ${c.at[1]}]`)}P.push({who: '${id2}', p: [${c.at[0]}, 0, ${c.at[1]}], ...seq(lf, [${acts}]), gaze: ${gaze}});\n`;
     }
   }
-  for (const k of b.cars || []) sw += k.drive ? `      K.push({p: [${k.drive.from[0]} + (${k.drive.to[0]} - ${k.drive.from[0]}) * s.t, 0, ${k.drive.from[1]}], ry: ${k.ry ?? 1.5708}, col: '${k.col ?? '#a8443a'}'});\n` : `      K.push(${JSON.stringify(k)});\n`;   // drive: a car crossing the street in the background (parallax)
+  for (const k of b.cars || []) sw += k.drive ? `      K.push({p: [${k.drive.from[0]} + (${k.drive.to[0]} - ${k.drive.from[0]}) * s.t, 0, ${k.drive.from[1]}], ry: ${k.ry ?? 0}, col: '${k.col ?? '#a8443a'}'});\n` : `      K.push(${JSON.stringify(k)});\n`;   // drive: a car crossing the street in the background (parallax)
   for (const m of b.meters || []) { const { coinCycle, ...mm } = m; sw += coinCycle ? `      Mt.push({...${JSON.stringify(mm)}, coin: (lf / 30 * ${coinCycle}) % 1});\n` : `      Mt.push(${JSON.stringify(mm)});\n`; }   // coinCycle: a coin drops into the slot every 1/coinCycle seconds
   if (b.things) sw += `      Object.assign(T, ${JSON.stringify(b.things)});\n`;
+  for (const h of b.holds || []) {   // HOLDS: a hand reaches a world target next to its owner; the prop is drawn at the same point (set.tsx), so it is in the fingers by construction
+    const side = h.side ?? (h.at[0] <= 0 ? 'R' : 'L'), t0 = h.t0 ?? 0, t1 = h.t1 ?? 1, ramp = h.ramp ?? 0.05, wob = h.wander ? `+ Math.sin(lf * 0.55) * ${h.wander} , Math.cos(lf * 0.43) * ${h.wander * 0.6}` : '';
+    sw += `      { const o: any = P.find((q) => q.who === '${h.who}'); if (o && s.t >= ${t0} && s.t <= ${t1}) { const kk = Math.max(0, Math.min(1, (s.t - ${t0}) / ${ramp}, (${t1} - s.t) / ${ramp})), w: V3 = [o.p[0] + ${h.at[0]}${h.wander ? ` + Math.sin(lf * 0.55) * ${h.wander}` : ''}, o.p[1] + ${h.at[1]}${h.wander ? ` + Math.cos(lf * 0.43) * ${h.wander * 0.6}` : ''}, o.p[2] + ${h.at[2]}]; o.hands = {...(o.hands || {}), ${side}: w, k: kk, pose: '${h.pose ?? 'fist'}'}; (T as any).holds = [...((T as any).holds || []), {prop: '${h.prop}', who: '${h.who}', side: '${side}', p: w, t: lf / 30}]; } }\n`;
+  }
   sw += `      break; }\n`;
 }
 const stage = `// GENERATED by tools/kit_scaffold.mjs from beats.json (${id}). Edit the beat sheet, not this file.
@@ -76,11 +100,11 @@ function route(pts: Pt[], pace: number, lf: number, start = 0): {p: V3; moving: 
   for (let i = 1; i < pts.length; i++) { const L = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); if (d <= L) { const u = d / L; return {p: [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * u, 0, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * u], moving: true}; } d -= L; }
   const e = pts[pts.length - 1]; return {p: [e[0], 0, e[1]], moving: false};
 }
-export function stage(f: number): Stage {
+const EXTRAS: any[] = ${JSON.stringify(sheet.extras || [])}, SH0 = 0;   // background people walk the far/near sidewalks on global frames\nexport function stage(f: number): Stage {
   const s = shotAt(f), lf = s.lf, P: PersonP[] = [], K: CarP[] = [], Mt: MeterP[] = [], T: Things = {};
   switch (s.name) {
 ${sw}  }
-  autoGaze(P, Mt);
+  for (const e of EXTRAS) { const r = e.route ? route(e.route, e.pace ?? 1.2, f - SH0, 0) : null; P.push({who: e.who, p: r ? r.p : [e.at[0], 0, e.at[1]], act: r && r.moving ? 'walk' : 'idle', pace: e.pace ?? 1.2, expr: 'neutral', bg: true} as any); }\n  autoGaze(P, Mt);
   return {people: P, carts: [], extra: [], cars: K, meters: Mt, things: T, clock: ${sheet.clock ?? 5.8}, nStoryCars: K.length};
 }
 `;
@@ -138,15 +162,15 @@ const padAt = (p01: number) => { const k = Math.round(Math.min(1, Math.max(0, p0
   let left = Math.round(NSEG * k / 24), tip: [number, number] = [60, 380];
   for (const q of STROKES) { if (left <= 0) break; const n = Math.min(left, q.length); g.beginPath(); g.moveTo(q[0][0], q[0][1]); for (let i = 1; i < n; i++) g.lineTo(q[i][0], q[i][1]); g.stroke(); tip = q[n - 1]; left -= n; }
   const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; const r = {tx, tip}; padCache.set(k, r); return r; };
-export const PadProp: React.FC<{f: number}> = ({f}) => {
-  const sh = shotAt(oldF(f / 30)), pd = PADS.find((q) => q.beat === sh.name); if (!pd) return null;
+export const PadProp: React.FC<{f: number; st: Stage}> = ({f, st}) => {
+  const sh = shotAt(oldF(f / 30)), pd = PADS.find((q) => q.beat === sh.name); if (!pd) return null; const hl: any[] = (st.things as any).holds || [], hp = hl.find((q) => q.prop === 'pad'), hn = hl.find((q) => q.prop === 'pen'), at: any = hp ? [hp.p[0], hp.p[1] + 0.12, hp.p[2]] : pd.p;
   const u = Math.min(1, sh.lf / Math.max(1, sh.len)), pr = (pd.from ?? 1) + ((pd.to ?? pd.from ?? 1) - (pd.from ?? 1)) * u, {tx, tip} = padAt(pr), sc = pd.s ?? 1, writing = pr < 0.999;
   const px = (tip[0] / 512 - 0.5) * 0.3 * sc, py = (0.5 - tip[1] / 640) * 0.375 * sc;
-  return (<group position={pd.p} rotation={[0, pd.ry ?? 0, 0]}>
+  return (<><group position={at} rotation={[0, pd.ry ?? 0, 0]}>
     <mesh scale={[0.3 * sc, 0.375 * sc, 1]}><planeGeometry args={[1, 1]} /><meshBasicMaterial map={tx} side={THREE.DoubleSide} /></mesh>
-    {writing && <group position={[px, py, 0.012 * sc]} rotation={[0, 0, -0.75]}><mesh position={[0, 0.07 * sc, 0]}><cylinderGeometry args={[0.011 * sc, 0.011 * sc, 0.14 * sc, 10]} /><meshBasicMaterial color="#c23a2b" /></mesh><mesh position={[0, 0.005 * sc, 0]}><coneGeometry args={[0.011 * sc, 0.03 * sc, 10]} /><meshBasicMaterial color="#241726" /></mesh></group>}
-  </group>); };
-export const CoinsProp: React.FC<{st: Stage}> = ({st}) => { const cs = (st.things as any).coins; if (!cs) return null;
+    {writing && !hn && <group position={[px, py, 0.012 * sc]} rotation={[0, 0, -0.75]}><mesh position={[0, 0.07 * sc, 0]}><cylinderGeometry args={[0.011 * sc, 0.011 * sc, 0.14 * sc, 10]} /><meshBasicMaterial color="#c23a2b" /></mesh><mesh position={[0, 0.005 * sc, 0]}><coneGeometry args={[0.011 * sc, 0.03 * sc, 10]} /><meshBasicMaterial color="#241726" /></mesh></group>}
+  </group>{writing && hn && <group position={[hn.p[0], hn.p[1], hn.p[2]]} rotation={[0, 0, -0.75]}><mesh position={[0, 0.07, 0]}><cylinderGeometry args={[0.011, 0.011, 0.14, 10]} /><meshBasicMaterial color="#c23a2b" /></mesh><mesh position={[0, 0.005, 0]}><coneGeometry args={[0.011, 0.03, 10]} /><meshBasicMaterial color="#241726" /></mesh></group>}</>); };
+export const CoinsProp: React.FC<{st: Stage}> = ({st}) => { const cs = ((st.things as any).holds || []).filter((q: any) => q.prop === 'coins').map((q: any) => ({...q, n: 5})); if (!cs.length) return null;
   return (<>{cs.map((c: any, i: number) => Array.from({length: c.n}, (_, j) => <mesh key={i + '_' + j} position={[c.p[0] + (j % 3 - 1) * 0.07, c.p[1] + Math.floor(j / 3) * 0.05, c.p[2] + Math.sin(c.t * 5 + j) * 0.008]} rotation={[1.2, 0, j]}><cylinderGeometry args={[0.055, 0.055, 0.012, 14]} /><meshToonMaterial color="#f2c23a" /></mesh>))}</>); };
 const AT: any = ${JSON.stringify(sheet.atmos || null)};
 const dustGeo = (() => { let g: THREE.BufferGeometry | null = null; return () => { if (g) return g; g = new THREE.BufferGeometry(); const n = 220, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const s = Math.sin(i * 12.9898) * 43758.5453; a[i * 3] = (s - Math.floor(s)) ; a[i * 3 + 1] = (Math.sin(i * 78.233) * 43758.5453) % 1; a[i * 3 + 2] = (Math.sin(i * 39.346) * 43758.5453) % 1; } g.setAttribute('position', new THREE.BufferAttribute(a, 3)); return g; }; })();
@@ -161,13 +185,47 @@ export const Atmos: React.FC<{f: number}> = ({f}) => {
     {(AT.shafts ?? []).map((q: any, i: number) => <mesh key={i} position={q.p} rotation={[0, 0, q.rz ?? -0.5]} scale={[q.w ?? 1.4, q.h ?? 9, 1]}><planeGeometry args={[1, 1]} /><meshBasicMaterial map={tx} transparent opacity={(q.o ?? 0.16) * (0.85 + 0.15 * Math.sin(f * 0.02 + i))} depthWrite={false} blending={THREE.AdditiveBlending} side={THREE.DoubleSide} /></mesh>)}
   </>); };
 `;
-  st = st.replace('{st.meters.map((m, i) => <Meter key={i} c={m} />)}', '{st.meters.map((m, i) => <Meter key={i} c={m} />)}\n  <PadProp f={f} />\n  <CoinsProp st={st} />\n  <Atmos f={f} />');
+  st = st.replace('{st.meters.map((m, i) => <Meter key={i} c={m} />)}', '{st.meters.map((m, i) => <Meter key={i} c={m} />)}\n  <PadProp f={f} st={st} />\n  <CoinsProp st={st} />\n  <Atmos f={f} />');
+}
+// REAL-WORLD SCENERY (ours, real sizes in metres): trees in sidewalk pits, benches, traffic lights, extra parked/driving cars with their own colours. Each has a contact shadow disc and sits on y 0.
+if (sheet.scenery && !/SceneryProp/.test(st)) {
+  st = st.replace("import type {Stage} from './stage';", "import type {Stage} from './stage';\nimport {LOOK_RAMP} from '../../engine/look/look';");
+  st += `
+const SCN: any[] = ${JSON.stringify(sheet.scenery)};
+const tmat = (c: string) => new THREE.MeshToonMaterial({color: c, gradientMap: LOOK_RAMP});
+const Pit: React.FC<{r?: number}> = ({r = 0.6}) => <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.012, 0]}><circleGeometry args={[r, 20]} /><meshBasicMaterial color="#000" transparent opacity={0.22} depthWrite={false} /></mesh>;
+const Tree: React.FC<{p: [number, number]; h: number; seed: number}> = ({p, h, seed}) => { const M = React.useMemo(() => ({bark: tmat('#6b4a32'), g1: tmat('#4e8a3a'), g2: tmat('#5fa045'), g3: tmat('#3f7432'), pit: tmat('#8d7a60')}), []); const r = h * 0.3, rnd = (i: number) => { const x = Math.sin(seed * 12.9 + i * 78.2) * 43758.5; return x - Math.floor(x); };
+  return (<group position={[p[0], 0, p[1]]}><Pit r={r * 0.9} /><mesh material={M.pit} position={[0, 0.04, 0]}><cylinderGeometry args={[0.7, 0.7, 0.08, 14]} /></mesh>
+    <mesh material={M.bark} position={[0, h * 0.27, 0]} castShadow><cylinderGeometry args={[0.16, 0.26, h * 0.54, 10]} /></mesh>
+    {[0, 1, 2, 3, 4, 5].map((i) => { const a = i * 1.1 + seed, rr = r * (0.55 + 0.3 * rnd(i)), y = h * (0.62 + 0.2 * rnd(i + 9)); return <mesh key={i} material={[M.g1, M.g2, M.g3][i % 3]} position={[Math.cos(a) * rr * 0.7, y, Math.sin(a) * rr * 0.7]} scale={[rr, rr * 0.85, rr]} castShadow><icosahedronGeometry args={[1, 1]} /></mesh>; })}
+    <mesh material={M.g2} position={[0, h * 0.86, 0]} scale={[r * 0.7, r * 0.6, r * 0.7]} castShadow><icosahedronGeometry args={[1, 1]} /></mesh></group>); };
+const Bench: React.FC<{p: [number, number]; ry: number}> = ({p, ry}) => { const w = React.useMemo(() => tmat('#8a5a34'), []), m = React.useMemo(() => tmat('#2c2c34'), []);
+  return (<group position={[p[0], 0, p[1]]} rotation={[0, ry, 0]}><Pit r={0.9} />{[-0.75, 0.75].map((x) => <mesh key={x} material={m} position={[x, 0.22, 0]}><boxGeometry args={[0.06, 0.44, 0.42]} /></mesh>)}
+    <mesh material={w} position={[0, 0.46, 0]} castShadow><boxGeometry args={[1.7, 0.06, 0.45]} /></mesh><mesh material={w} position={[0, 0.78, 0.2]} rotation={[0.12, 0, 0]} castShadow><boxGeometry args={[1.7, 0.4, 0.05]} /></mesh></group>); };
+const TLight: React.FC<{p: [number, number]; ry: number}> = ({p, ry}) => { const m = React.useMemo(() => tmat('#2f3a34'), []);
+  return (<group position={[p[0], 0, p[1]]} rotation={[0, ry, 0]}><Pit r={0.35} /><mesh material={m} position={[0, 1.8, 0]} castShadow><cylinderGeometry args={[0.06, 0.08, 3.6, 8]} /></mesh>
+    <mesh material={m} position={[0, 3.55, 0.12]} castShadow><boxGeometry args={[0.34, 0.95, 0.28]} /></mesh>
+    {['#d83a2c', '#e6b030', '#3aa05a'].map((c, i) => <mesh key={i} position={[0, 3.82 - i * 0.3, 0.27]}><circleGeometry args={[0.11, 14]} /><meshBasicMaterial color={c} /></mesh>)}</group>); };
+export const SceneryProp: React.FC = () => (<>{SCN.map((o, i) => o.kind === 'tree' ? <Tree key={i} p={o.p} h={o.h ?? 7} seed={i + 1} /> : o.kind === 'bench' ? <Bench key={i} p={o.p} ry={o.ry ?? 0} /> : o.kind === 'tlight' ? <TLight key={i} p={o.p} ry={o.ry ?? 0} /> : null)}</>);
+`;
+  st = st.replace('<PadProp f={f} st={st} />', '<SceneryProp />\n  <PadProp f={f} st={st} />');
 }
 fs.writeFileSync(path.join(V, 'set.tsx'), st);
 // 6. checks (the kit's gates + our slide and walk-view checks)
-fs.mkdirSync(path.join(kit, 'src/engine/check'), { recursive: true }); for (const f of ['check_slide.ts', 'check_walkview.ts', 'check_camz.ts']) fs.copyFileSync(path.join(TK, 'examples-kit/_engine_checks', f), path.join(kit, 'src/engine/check', f));
+fs.mkdirSync(path.join(kit, 'src/engine/check'), { recursive: true }); for (const f of ['check_slide.ts', 'check_walkview.ts', 'check_camz.ts', 'check_holds.ts']) fs.copyFileSync(path.join(TK, 'examples-kit/_engine_checks', f), path.join(kit, 'src/engine/check', f));
+// 7. SOUND (Drive cartoon-audio-short rules): music 50 % of the voice, SFX on words, music stops before the twist + sting; mixed into public/<id>/voice.wav (the dry voice stays where it is)
+if (sheet.sound) {
+  const t = fs.readFileSync(path.join(V, 'timeline.ts'), 'utf8'), WORDS = JSON.parse(t.match(/export const WORDS: [^=]*= (\[.*\]);/)[1]), SR = JSON.parse(t.match(/export const SHOT_REAL: [^=]*= (\{.*\});/)[1]), nm = (x) => x.toLowerCase().replace(/[^a-z0-9']/g, '');
+  const at = (beat, w) => { if (!w || w === 'start') return SR[beat]; const q = WORDS.find((x) => x[1] >= SR[beat] - 0.01 && nm(x[0]) === nm(w)); return q ? q[1] : SR[beat]; };
+  const cues = { dur: 0, musicStop: sheet.sound.musicStop ? at(sheet.sound.musicStop.beat, sheet.sound.musicStop.at) : null, sfx: (sheet.sound.sfx || []).map((x) => ({ t: at(x.beat, x.at), kind: x.kind })) };
+  const dry = path.resolve(opt('voice', '')); fs.writeFileSync(path.join(V, 'cues.json'), JSON.stringify(cues, null, 1));
+  const r = spawnSync('python3', [path.join(TK, 'tools/kit_sound.py'), dry, path.join(V, 'cues.json'), path.join(kit, 'public', id, 'voice.wav')], { encoding: 'utf8' }); console.log(r.stdout.trim() || r.stderr.trim());
+}
+{ const rows = ['# PLAN (generated from the beat sheet)', '', '| beat | line | set | camera (why, size, angle, move) | cast / holds | sfx |', '|---|---|---|---|---|---|'], sc3 = fs.existsSync(opt('script', '')) ? fs.readFileSync(opt('script', ''), 'utf8') : '', line = {}; for (const m of sc3.matchAll(/\[(\w+)\]([^\[]*)/g)) line[m[1]] = m[2].trim();
+  for (const n of names) { const b = sheet.beats[n]; rows.push(`| ${n} | ${line[n] || ''} | ${(b.cars || []).length} cars, ${(b.meters || []).length} meter | ${(b.camera || []).map((k) => `${k.why || '?'}: ${k.size} az${k.az ?? 15} el${k.el ?? 6} on ${k.sub}${k.at && k.at !== 'start' ? ' @' + k.at : ''}`).join('<br>')} | ${(b.cast || []).map((c) => c.who + (c.route ? ' walks' : ' ' + (c.acts || []).map((a) => a[1]).join('>'))).join('; ')}${(b.holds || []).length ? '<br>holds: ' + (b.holds || []).map((h) => h.who + ' ' + h.prop).join(', ') : ''} | ${(sheet.sfx || []).filter((x) => x.beat === n).map((x) => x.at + ':' + x.kind).join(', ')} |`); }
+  fs.writeFileSync(path.join(V, 'PLAN.md'), rows.join('\n') + '\n'); if (opt('plan', '')) fs.writeFileSync(path.resolve(opt('plan', '')), rows.join('\n') + '\n'); }
 console.log(`wrote ${V}: timeline.ts stage.ts takes.ts solids.ts look.ts set.tsx (${names.length} beats)`);
 if (a.includes('--no-check')) process.exit(0);
-const run = (f) => new Promise((res) => { const p = spawnSync('npx', ['tsx', '--tsconfig', `src/videos/${id}/tsconfig.json`, `src/engine/check/${f}`], { cwd: kit, env: { ...process.env, VIDEO: id }, encoding: 'utf8', timeout: 290000 }); res((p.stdout + p.stderr).trim().split('\n').filter((l) => /FAIL|PASS|WALKVIEW|SLIDE|CAMZ|WAIVED|warn/.test(l)).slice(-12).join('\n')); });
-const out = await Promise.all(['gates.ts', 'check_slide.ts', 'check_walkview.ts', 'check_camz.ts'].map(run));
+const run = (f) => new Promise((res) => { const p = spawnSync('npx', ['tsx', '--tsconfig', `src/videos/${id}/tsconfig.json`, `src/engine/check/${f}`], { cwd: kit, env: { ...process.env, VIDEO: id }, encoding: 'utf8', timeout: 290000 }); res((p.stdout + p.stderr).trim().split('\n').filter((l) => /FAIL|PASS|WALKVIEW|SLIDE|CAMZ|HOLDS|WAIVED|warn/.test(l)).slice(-12).join('\n')); });
+const out = await Promise.all(['gates.ts', 'check_slide.ts', 'check_walkview.ts', 'check_camz.ts', 'check_holds.ts'].map(run));
 console.log(out.join('\n')); process.exit(/FAIL/.test(out.join('\n')) ? 1 : 0);
