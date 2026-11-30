@@ -47,7 +47,8 @@
   "Alternate scale every cut: wide, close, insert, medium, POV; reaction close-up after every surprise; faces change on beat words; blinks every 2-4 s; listeners react.",
   "Camera is never still: push 10-25 %, whip pan 4-6 frames with blur, crash zoom 3-4 frames on a shock word, handheld shake only on panic.",
   "Captions: ONE word at a time, white, thick black outline, centred at 72 % height; faces and signs stay in the upper half; in a close-up keep the chin above 62 % of the frame.",
-  "Sound: foley on everything visible, onomatopoeia words get a hit, whoosh on place changes and whips, instrumental music 14-21 dB under the voice and ducked on speech; no ambience hiss."
+  "Sound: foley on everything visible, onomatopoeia words get a hit, whoosh on place changes and whips, instrumental music 14-21 dB under the voice and ducked on speech; no ambience hiss.",
+  "Full merged Roblox rulebook (script shapes and numbers, hook, shots, camera constants, bounce-style animation springs, sound, QA loop): skills/roblox-story/SKILL.md; script check: node tools/roblox_script_check.mjs."
  ],
  "components": [
   "Stage3D"

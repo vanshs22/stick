@@ -100,6 +100,7 @@ if (full) {
     const f = path.join(P, 'review/storyboard/S01.png'); if (!fs.existsSync(f) || fs.statSync(f).size < 20000) throw new Error('still missing or empty'); return `${fs.statSync(f).size} bytes`;
   });
 }
+await t('roblox script check: a staccato town script passes, a long-sentence stickman script fails', async () => { const { spawnSync } = await import('node:child_process'), run = (f, fam) => spawnSync(process.execPath, [path.join(TK, 'tools/roblox_script_check.mjs'), path.join(TK, f), '--family', fam], { encoding: 'utf8' }).status; const a = run('examples/roblox-town-sample/script.txt', 'town'), b = run('examples/first-meters/script.txt', 'town'); if (a !== 0 || b !== 1) throw new Error(`sample exit ${a} (want 0), first-meters exit ${b} (want 1)`); return 'town sample passes, 30-word sentences fail'; });
 fs.rmSync(tmp, { recursive: true, force: true });
 for (const [ok, n, m] of res) console.log(`${ok ? 'PASS' : 'FAIL'}  ${n}${m ? '  ' + m : ''}`);
 const bad = res.filter((r) => !r[0]).length; console.log(bad ? `\n${bad} check(s) failed. See TROUBLESHOOTING.md or run: node tools/doctor.mjs` : `\nAll ${res.length} checks passed.`); process.exit(bad ? 1 : 0);
