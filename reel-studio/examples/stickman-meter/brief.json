@@ -1,26 +1,26 @@
 {
-  "title": "The Meter",
-  "topic": "a woman sprints back to her parking meter with coins; the cop beside her car is only sketching it",
-  "platform": "instagram-reels",
-  "aspect": "9:16",
-  "duration_sec": 22,
-  "language": "en",
-  "audience": "beginners who want to make things with free tools",
-  "goal": "one small human joke in 22 seconds that makes people comment",
-  "style_pack": "stickman-world",
-  "voice": {
-    "engine": "kokoro",
-    "voice": "am_michael",
-    "speed": 1.1
-  },
-  "music": {
-    "direction": "light"
-  },
-  "captions": {
-    "preset": "soft-lower"
-  },
-  "cta": {
-    "keyword": "PANIC",
-    "text": "Comment PANIC"
-  }
+ "title": "The Meter",
+ "topic": "a woman keeps feeding a parking meter that says expired; the sign says no parking and the red car is not even hers",
+ "platform": "instagram-reels",
+ "aspect": "9:16",
+ "duration_sec": 24,
+ "language": "en",
+ "audience": "beginners who want to make things with free tools",
+ "goal": "escalating gag with a twist in 24 seconds",
+ "style_pack": "stickman-world",
+ "voice": {
+  "engine": "kokoro",
+  "voice": "am_michael",
+  "speed": 1.1
+ },
+ "music": {
+  "direction": "light"
+ },
+ "captions": {
+  "preset": "soft-lower"
+ },
+ "cta": {
+  "keyword": "PANIC",
+  "text": "Comment PANIC"
+ }
 }

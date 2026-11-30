@@ -74,3 +74,6 @@ Before writing, check the world exists: kit places are a downtown street (cars, 
 
 ## 12. Reference story grammar (3 shorts re-measured)
 One visual idea per line (the key noun must be drawable and readable: a sign, a bell, a drawing). Chain cause and effect and escalate each beat; the twist reframes the first image; end on a calm, ironic image. Plan the scale ladder (wide, mid, face, macro on the object) and where the camera follows the object. Details: `docs/styles/kit/REFERENCE-GRAMMAR.md`.
+
+## 13. Escalating-gag template for kit stories (used for The Meter v2)
+Hook = a contradiction in one line ("Rosa fed the meter. It still said expired."). Then escalate in threes: again / again / five coins; then the worst moment (a kick, a cop); conflict (ticket, begging, a shrug); the PIVOT line "You see, ..." that reveals the rule (the sign said no parking); consequence (the red car was not hers); twist shown in a wide image (hers was the blue one, ticket on the windshield); CTA question. Each line = one drawable noun the camera lands on (meter, coins, ticket pad, sign, red car, blue car). Props the kit can draw: meter (flag, coin drop), cars, ticket, placards with any text, newspaper, coins, card table, horse, rope, bulb.

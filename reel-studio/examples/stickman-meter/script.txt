@@ -1,8 +1,8 @@
-[meter] The meter said two minutes.
-[sprint] Rosa sprinted back with a handful of coins.
-[cop] A cop stood right beside her car. Notebook out. Pen moving.
-[skid] She skidded to a stop.
-[plead] Officer, please, it's only two minutes!
-[look] He looked up, confused.
-[sketch] He had just been drawing her car. He sketches parked cars on his lunch break.
-[cta] Worst parking panic you ever had? Comment it.
+[meter] Rosa fed the meter. It still said expired.
+[feed] She fed it again. And again. Five coins. Expired.
+[kick] She kicked it. A cop appeared.
+[ticket] He wrote a ticket. She begged. He shrugged.
+[sign] You see, the meter was fine. The sign said no parking.
+[stranger] The red car was not hers.
+[hers] Hers was the blue one, behind the sign.
+[cta] Ever paid for the wrong thing? Comment it.

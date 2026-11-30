@@ -32,6 +32,11 @@ Beat-sheet features: `cars[].drive` (a car crossing the street for parallax), `p
 - A background car that drives past must keep at least 3 m from every parked car (LOGIC gate).
 - Rosa "sprints": the rig has no run cycle; a pace-2.6 walk is the fastest honest motion. Say "hurried" in the story or accept the limit.
 
+## Gates the kit does not have (ours)
+- `check_camz.ts`: the lens must stay at z >= 4.4 on the street side; shop fronts and awnings are not solids, so a camera at z 3.5 renders a full-screen orange slab and still passes CAMIN. Car keys use size MCU with fov 90+ (MS at fov 80 asks for 8 m of distance).
+- Never filter `warn` lines out of the gate output; and look at stills at the END of each key, not mid-move.
+- Beat sheet `things` (placards with any text = readable sign and a foreground pole, ticket on a car), `meters[].coinCycle` (coin drops into the slot), `padKind: ticket` (live-written ticket), lint FAIL for a beat over 3.4 s with fewer than ceil(secs/3.4) camera keys.
+
 ## Staging rules learned from the random script
 - A held prop (pad, sign) must sit at waist height, never touching the chin: the kit's ink/depth pass draws a dark halo on the face where a near object meets it (found by bisecting stills: shading off, atmos off, still there).
 - SET FIT: the story may only use places and props the kit has (downtown street with cars, meters, hydrants, clock; grocery front/interior; 20 characters). Re-stage the story, not the kit.
