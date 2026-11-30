@@ -1425,12 +1425,12 @@
     },
     {
      "at": "block",
-     "sub": "prop:pad",
-     "size": "CU",
+     "sub": "cop",
+     "size": "MCU",
      "az": 176,
      "el": 3,
-     "fov": 38,
-     "why": "reveal"
+     "fov": 40,
+     "why": "emphasis"
     }
    ],
    "motions": [
@@ -1607,10 +1607,10 @@
     {
      "at": "start",
      "sub": "rancher",
-     "size": "MCU",
+     "size": "MS",
      "az": 186,
-     "el": 4,
-     "fov": 42,
+     "el": 2,
+     "fov": 58,
      "why": "emphasis"
     },
     {
