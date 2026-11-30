@@ -1,0 +1,78 @@
+{
+ "id": "world-story-blocky",
+ "name": "Blocky \"In this world\" story",
+ "family": "3d",
+ "cadence": "world-story-3d",
+ "formats": [
+  "9:16",
+  "16:9"
+ ],
+ "description": "Roblox-style blocky toy characters with painted faces in a hazy textured 3D town, one impossible rule that runs the whole world, a result-first hook, a cut every 1-3 s and one white caption word at a time. Learned from the kreelux SensBlox/Xenost pipeline, town-story-engine, blocky-shorts and blocky-3d-story-video (third-party: techniques only, no assets copied).",
+ "tokens": {
+  "colors": {
+   "bg": "#8CC8F6",
+   "ink": "#111111",
+   "ink2": "#111111",
+   "muted": "#4a6a8a",
+   "card": "#FFFFFF",
+   "accent": "#FFDC1F",
+   "accentSoft": "#FFE60044",
+   "good": "#4E9A5B",
+   "bad": "#C94A3A"
+  },
+  "fonts": {
+   "sans": "Inter",
+   "serif": "InstrumentSerif",
+   "mono": "JetBrainsMono"
+  },
+  "safe_zone": {
+   "top": 180,
+   "bottom": 1380,
+   "caption_y": 1440,
+   "right_margin": 120,
+   "content_top": 260,
+   "content_bottom": 1340
+  },
+  "caption": {
+   "fill": "#FFE600"
+  },
+  "chrome": "sticker"
+ },
+ "effects": {},
+ "rules": [
+  "Hook (0-3 s): the result first, an ordinary action plus an impossible, vivid consequence ending on the most visual word; the weird thing is ON SCREEN in the first 2 s; frame 0 is mid-action and mid-camera-move.",
+  "Beat sheet: HOOK, RULE ('You see, in this world...'), 2-3 society examples (each its own place), 'But' pivot with a number, escalation ladder doubling every 8-12 s with onomatopoeia, 'Then I noticed something' (win using the rule itself), payoff, 2-6 word button that reopens the loop.",
+  "Numbers: 60-120 s, about 4.3 words per second (255-280 wpm after silence trim), 68-75 words in the first 15 s, cuts 46-60 per minute (average shot 0.9-1.3 s), 14-18 cuts in the first 15 s, pauses over 0.6 s: none. Town-engine variant (20-35 s, 60-110 words): a cut or camera change at least every 3 s.",
+  "Every noun gets a picture; every line plays in the place it names; backgrounds are never empty (extras walk lanes, set dressing fills every angle); cut on the word that introduces a new image.",
+  "Alternate scale every cut: wide, close, insert, medium, POV; reaction close-up after every surprise; faces change on beat words; blinks every 2-4 s; listeners react.",
+  "Camera is never still: push 10-25 %, whip pan 4-6 frames with blur, crash zoom 3-4 frames on a shock word, handheld shake only on panic.",
+  "Captions: ONE word at a time, white, thick black outline, centred at 72 % height; faces and signs stay in the upper half; in a close-up keep the chin above 62 % of the frame.",
+  "Sound: foley on everything visible, onomatopoeia words get a hit, whoosh on place changes and whips, instrumental music 14-21 dB under the voice and ducked on speech; no ambience hiss."
+ ],
+ "components": [
+  "Stage3D"
+ ],
+ "camera_language": "Hook: low or wide angle with the action crossing frame, kick or punch on the impact, whip or fast follow; no establishing wide. Framing model (town-story-engine measured): head top at 34 % from the top, sizes wide 0.25 / medium 0.52 / close 0.85 / xclose 1.45 of frame height, group wides span 90 % of the width, zoom mostly by lens (0.15 dolly share), punch +12 % in 10 frames (bell curve), shout -15 % anticipation then +25 % in 3 frames, impact kick back 20 % + 7 % drop + 4 degree roll, whip peak ramp 0.25/0.70/1.0 over its last 3 frames then cut.",
+ "typography": "One word per caption, Fredoka Bold or Montserrat Black, white with black outline.",
+ "transitions": [
+  "cut",
+  "whip",
+  "crash-zoom"
+ ],
+ "audio_direction": "punchy bed, whoosh on place change or whip, hit on each onomatopoeia",
+ "pitfalls": [
+  "Close-ups that crop the head (push only 8 % on a close-up).",
+  "table between two characters seen side-on (use over-the-shoulder then front two-shot).",
+  "one set for two minutes (plan 6 places)."
+ ],
+ "references": [
+  "kreelux roblox-animated-shorts-claude-blender",
+  "town-story-engine",
+  "blocky-shorts",
+  "blocky-3d-story-video"
+ ],
+ "defaults": {
+  "captions": "one-word",
+  "music": "bed"
+ }
+}

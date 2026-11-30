@@ -396,9 +396,18 @@
     {
      "at": "start",
      "sub": "magee",
-     "size": "MCU",
-     "az": 188,
+     "size": "WS",
+     "az": 182,
      "el": 5,
+     "fov": 64,
+     "why": "establish"
+    },
+    {
+     "at": "bolts",
+     "sub": "magee",
+     "size": "FS",
+     "az": 188,
+     "el": 3,
      "fov": 42,
      "why": "hook"
     },
@@ -581,10 +590,10 @@
     {
      "at": "start",
      "sub": "car:1",
-     "size": "MS",
-     "az": 180,
-     "el": 14,
-     "fov": 100,
+     "size": "WS",
+     "az": 12,
+     "el": 18,
+     "fov": 74,
      "why": "establish"
     },
     {
@@ -748,11 +757,20 @@
     {
      "at": "start",
      "sub": "goldman",
-     "size": "MCU",
+     "size": "WS",
+     "az": 12,
+     "el": 22,
+     "fov": 46,
+     "why": "establish"
+    },
+    {
+     "at": "first",
+     "sub": "goldman",
+     "size": "MS",
      "az": 184,
      "el": 4,
-     "fov": 42,
-     "why": "emphasis"
+     "fov": 58,
+     "why": "establish"
     },
     {
      "at": "nickel",
@@ -915,6 +933,15 @@
     {
      "at": "start",
      "sub": "shopper",
+     "size": "WS",
+     "az": 12,
+     "el": 22,
+     "fov": 46,
+     "why": "establish"
+    },
+    {
+     "at": "jokes",
+     "sub": "shopper",
      "size": "MS",
      "az": 176,
      "el": 4,
@@ -922,7 +949,7 @@
      "why": "emphasis"
     },
     {
-     "at": "iron",
+     "at": "eats",
      "sub": "prop:meterA",
      "size": "CU",
      "az": 184,
@@ -1053,11 +1080,11 @@
     {
      "at": "start",
      "sub": "magee",
-     "size": "MCU",
-     "az": 186,
-     "el": 4,
-     "fov": 42,
-     "why": "follow"
+     "size": "WS",
+     "az": 182,
+     "el": 5,
+     "fov": 64,
+     "why": "establish"
     },
     {
      "at": "bolts",
@@ -1240,20 +1267,20 @@
     {
      "at": "start",
      "sub": "car:3",
-     "size": "MS",
-     "az": 180,
-     "el": 14,
-     "fov": 100,
+     "size": "WS",
+     "az": 12,
+     "el": 18,
+     "fov": 74,
      "why": "establish"
     },
     {
      "at": "single",
      "sub": "youngman",
-     "size": "MCU",
+     "size": "MS",
      "az": 172,
      "el": 4,
-     "fov": 38,
-     "why": "emphasis"
+     "fov": 58,
+     "why": "establish"
     },
     {
      "at": "dial",
@@ -1417,20 +1444,20 @@
     {
      "at": "start",
      "sub": "cop",
+     "size": "WS",
+     "az": 182,
+     "el": 5,
+     "fov": 64,
+     "why": "follow"
+    },
+    {
+     "at": "walks",
+     "sub": "cop",
      "size": "MS",
      "az": 180,
      "el": 4,
      "fov": 42,
      "why": "follow"
-    },
-    {
-     "at": "block",
-     "sub": "cop",
-     "size": "MCU",
-     "az": 176,
-     "el": 3,
-     "fov": 40,
-     "why": "emphasis"
     }
    ],
    "motions": [
@@ -1607,20 +1634,29 @@
     {
      "at": "start",
      "sub": "rancher",
-     "size": "MS",
+     "size": "WS",
+     "az": 12,
+     "el": 22,
+     "fov": 46,
+     "why": "establish"
+    },
+    {
+     "at": "kicks",
+     "sub": "rancher",
+     "size": "FS",
      "az": 186,
      "el": 2,
-     "fov": 58,
+     "fov": 60,
      "why": "emphasis"
     },
     {
      "at": "shouts",
-     "sub": "rancher",
+     "sub": "prop:meterA",
      "size": "CU",
-     "az": 182,
+     "az": 176,
      "el": 3,
      "fov": 38,
-     "why": "emphasis"
+     "why": "reveal"
     }
    ],
    "motions": []
@@ -1846,11 +1882,11 @@
    "camera": [
     {
      "at": "start",
-     "sub": "prop:gap",
-     "size": "MCU",
-     "az": 180,
-     "el": 5,
-     "fov": 44,
+     "sub": "car:3",
+     "size": "WS",
+     "az": 12,
+     "el": 18,
+     "fov": 74,
      "why": "establish"
     },
     {
@@ -1865,10 +1901,10 @@
     {
      "at": "shoppers",
      "sub": "woman",
-     "size": "MCU",
-     "az": 182,
+     "size": "MS",
+     "az": 184,
      "el": 4,
-     "fov": 42,
+     "fov": 58,
      "why": "follow"
     }
    ],
@@ -2016,10 +2052,19 @@
     {
      "at": "start",
      "sub": "goldman",
+     "size": "WS",
+     "az": 182,
+     "el": 5,
+     "fov": 64,
+     "why": "establish"
+    },
+    {
+     "at": "shopkeeper",
+     "sub": "goldman",
      "size": "MCU",
      "az": 184,
      "el": 4,
-     "fov": 42,
+     "fov": 58,
      "why": "follow"
     },
     {

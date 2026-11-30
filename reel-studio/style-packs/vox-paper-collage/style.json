@@ -1,0 +1,72 @@
+{
+ "id": "vox-paper-collage",
+ "name": "Vox paper-collage explainer",
+ "family": "2d",
+ "cadence": "paper-collage-explainer",
+ "formats": [
+  "9:16",
+  "16:9"
+ ],
+ "description": "Warm textured paper, cut-out pictures with a white border and drop shadow, masking tape, graph-paper panels, film grain, slow camera drift, big Oswald headlines that slam in on their word with a yellow highlighter swipe and hand-drawn red arrows and circles that draw themselves. Learned from the Lumenstick Vox plugin (third-party, techniques only).",
+ "tokens": {
+  "colors": {
+   "bg": "#E9DFC8",
+   "ink": "#111111",
+   "ink2": "#111111",
+   "muted": "#4a6a8a",
+   "card": "#FFFFFF",
+   "accent": "#FFD400",
+   "accentSoft": "#FFE60044",
+   "good": "#4E9A5B",
+   "bad": "#C94A3A"
+  },
+  "fonts": {
+   "sans": "Inter",
+   "serif": "InstrumentSerif",
+   "mono": "JetBrainsMono"
+  },
+  "safe_zone": {
+   "top": 180,
+   "bottom": 1380,
+   "caption_y": 1440,
+   "right_margin": 120,
+   "content_top": 260,
+   "content_bottom": 1340
+  },
+  "caption": {
+   "fill": "#FFE600"
+  },
+  "chrome": "sticker"
+ },
+ "effects": {},
+ "rules": [
+  "Hook paradox, context with a date and place, the problem, the reveal, a hopeful resolution; 45-75 s; 9:16 unless asked.",
+  "One scene per sentence or idea, 2-9 s each; every sentence gets a visual idea (cut-out object, self-drawing diagram, map with a highlighted place, tally, document with a highlighted line, before/after).",
+  "Real photos only from Wikimedia/public domain inside a CutOut with credits; layout: art between y 140 and 1330, headlines over about 100 px with 20+ characters split, thumbnail text in the top quarter.",
+  "Sound cue sheet: curious pizzicato, tense drone and pulse, a hard stop on the reveal, hopeful resolve; whooshes on scene changes, paper and tape sounds on cut-outs, pen scratches on drawn marks, a low hit on the headline slam.",
+  "No captions in the plain Vox look; render stills per scene and at key words, check overlaps and overflow before the full render."
+ ],
+ "components": [
+  "BigStat"
+ ],
+ "camera_language": "Slow drift and gentle push on paper; scenes change on the sentence; headline slams on its word; self-drawing arrows and circles; never a flat full-screen photo.",
+ "typography": "Oswald headlines, small typewriter tags.",
+ "transitions": [
+  "cut",
+  "slide",
+  "slam"
+ ],
+ "audio_direction": "pizzicato to drone to hard stop to hopeful resolve; paper, tape, pen sounds",
+ "pitfalls": [
+  "Headline overflow on 1080 px width.",
+  "overlapping cut-outs.",
+  "photo without credits."
+ ],
+ "references": [
+  "Lumenstick Vox-Style-Animation plugin"
+ ],
+ "defaults": {
+  "captions": "one-word",
+  "music": "bed"
+ }
+}
