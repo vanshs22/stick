@@ -27,7 +27,7 @@ const BEATSECS = (() => { const sc = fs.existsSync(opt('script', '')) ? fs.readF
       if (secs > 2.5 && (b.cast || []).filter((c) => !c.route).length && acts < Math.ceil(secs / 1.6)) warn.push(`beat ${n} (~${secs.toFixed(1)} s): only ${acts} acts for standing cast; the references change pose/expression every 0.5-1.5 s`); } }
   if (!keys.some((k) => String(k.sub).startsWith('prop:'))) warn.push('no macro on the story object (prop: key): the references cut to the key noun (bell, sign, drawing) in a close-up');
   for (const n of names) { const ks = sheet.beats[n].camera || []; for (let i = 1; i < ks.length; i++) if (ks[i].size === ks[i - 1].size && Math.abs((ks[i].az ?? 15) - (ks[i - 1].az ?? 15)) < 25) warn.push(`beat ${n}: keys ${i} and ${i + 1} share size and angle: climb the scale ladder (WS>MS>CU>macro) or change the angle`); }
-  { const ser = (a) => JSON.stringify((a || []).filter((q) => !q.drive)); const ref = ser(sheet.beats[names[0]].cars), serm = (a) => JSON.stringify((a || []).map((q) => q.p)), refm = serm(sheet.beats[names[0]].meters);
+  { const ser = (a) => JSON.stringify((a || []).filter((q) => !q.drive && !q.dyn)); const ref = ser(sheet.beats[names[0]].cars), serm = (a) => JSON.stringify((a || []).map((q) => q.p)), refm = serm(sheet.beats[names[0]].meters);
     for (const n of names) { if (ser(sheet.beats[n].cars) !== ref) bad.push(`beat ${n}: parked cars differ from beat ${names[0]} (colour/position/shape must be identical in every shot: continuity)`); if (serm(sheet.beats[n].meters) !== refm) bad.push(`beat ${n}: meters differ from beat ${names[0]}`); } }
   { const lex = sheet.nouns || {}, sc = fs.existsSync(opt('script', '')) ? fs.readFileSync(opt('script', ''), 'utf8') : '';   // every named object must get a camera key on it in its beat (the camera lands on the noun)
     for (const m of sc.matchAll(/\[(\w+)\]([^\[]*)/g)) for (const [w, sub] of Object.entries(lex)) if (new RegExp('\\b' + w + 's?\\b', 'i').test(m[2]) && sheet.beats[m[1]] && !(sheet.beats[m[1]].camera || []).some((k) => String(k.sub) === sub || (Array.isArray(k.sub) && k.sub.includes(sub)))) bad.push(`beat ${m[1]}: the line says "${w}" but no camera key frames ${sub}`); }
@@ -39,14 +39,15 @@ const BEATSECS = (() => { const sc = fs.existsSync(opt('script', '')) ? fs.readF
     if (!(sheet.scenery || []).some((o) => o.kind === 'tree')) warn.push('no trees in the scenery: real streets have them (sidewalk pits every 8-12 m)');
     if (!(sheet.extras || []).length) warn.push('no background people: a real street is never empty'); }
   { const VB = JSON.parse(fs.readFileSync(path.join(TK, 'tools/lib/kit_verbs.json'), 'utf8')), sc2 = fs.existsSync(opt('script', '')) ? fs.readFileSync(opt('script', ''), 'utf8') : '';   // verb grammar: the line says it, the cast must DO it
-    for (const m of sc2.matchAll(/\[(\w+)\]([^\[]*)/g)) { const b = sheet.beats[m[1]]; if (!b) continue; const acts = new Set((b.cast || []).flatMap((c) => (c.acts || []).map((a) => 'act:' + a[1]))), holds = new Set((b.holds || []).map((h) => 'hold:' + h.prop));
-      for (const [k, v] of Object.entries(VB)) { if (k.startsWith('_')) continue; if (!/\?/.test(m[2]) && new RegExp('\\b(' + k + ')\\b', 'i').test(m[2]) && !v.need.some((q) => acts.has(q) || holds.has(q))) bad.push(`beat ${m[1]}: the line says "${k.split('|')[0]}" but the cast has none of ${v.need.join(' / ')} (show: ${v.show})`); } } }
+    for (const m of sc2.matchAll(/\[(\w+)\]([^\[]*)/g)) { const b = sheet.beats[m[1]]; if (!b) continue; const acts = new Set((b.cast || []).flatMap((c) => (c.acts || []).map((a) => 'act:' + a[1]))), holds = new Set([...(b.holds || []).map((h) => 'hold:' + h.prop), ...(b.motions || []).flatMap((q) => ({ coinInsert: ['hold:coins'], writeTicket: ['hold:pen', 'hold:pad'], tearPlace: ['hold:ticket'], crank: ['hold:wrench'] }[q.name] || []))]);
+      for (const [k, v] of Object.entries(VB)) { if (k.startsWith('_')) continue; if (!/\?/.test(m[2]) && !(sheet.verbWaivers || []).some((w) => w.beat === m[1] && k.split('|').includes(w.verb)) && new RegExp('\\b(' + k + ')\\b', 'i').test(m[2].replace(/"[^"]*"/g, '')) && !v.need.some((q) => acts.has(q) || holds.has(q))) bad.push(`beat ${m[1]}: the line says "${k.split('|')[0]}" but the cast has none of ${v.need.join(' / ')} (show: ${v.show})`); } } }
   { const WHY = ['hook', 'establish', 'reveal', 'emphasis', 'reaction', 'follow', 'pov', 'transition', 'geography'], ks = names.flatMap((n) => (sheet.beats[n].camera || []).map((c, i) => ({ n, i, ...c })));   // cinematic motive per key
     for (const k of ks) { if (!k.why) { bad.push(`beat ${k.n} key ${k.i + 1} (${k.sub}): no "why" (motive: ${WHY.join('|')})`); continue; } if (!WHY.includes(k.why)) bad.push(`beat ${k.n} key ${k.i + 1}: why "${k.why}" is not in ${WHY.join('|')}`);
       if ((k.el ?? 6) >= 14 && !['establish', 'geography', 'follow', 'reveal'].includes(k.why)) bad.push(`beat ${k.n} key ${k.i + 1}: a high angle (el ${k.el}) needs motive establish/geography/follow/reveal, not ${k.why}`);
       if ((k.el ?? 6) <= 1 && !['reveal', 'emphasis', 'hook', 'reaction'].includes(k.why)) bad.push(`beat ${k.n} key ${k.i + 1}: a low angle (el ${k.el}) means power/threat: motive reveal/emphasis/hook/reaction, not ${k.why}`);
       if (k.why === 'reveal' && !/^(prop:|car:|meter:)/.test(String(k.sub))) bad.push(`beat ${k.n} key ${k.i + 1}: a reveal frames an object (prop:/car:), not ${k.sub}`);
       if (k.why === 'reaction' && !['MCU', 'CU', 'ECU', 'MS'].includes(k.size)) bad.push(`beat ${k.n} key ${k.i + 1}: a reaction is MS or closer`); }
+    for (const k of ks) { const pu = k.opts?.push ?? 1, ar = k.opts?.arc ?? 0; if (pu > 1.04 && !['emphasis', 'reveal', 'hook', 'tension'].includes(k.why)) bad.push(`beat ${k.n} key ${k.i + 1}: push ${pu} without a push motive (${k.why}): pushes are for emphasis/reveal/hook`); if (ar && !['follow', 'reveal', 'establish'].includes(k.why)) bad.push(`beat ${k.n} key ${k.i + 1}: orbit ${ar} without a reason (${k.why}): an orbit is for follow/reveal/establish`); }
     if (!ks.some((k) => k.why === 'establish')) warn.push('no establishing key: the viewer never sees where we are'); if (!ks.some((k) => k.why === 'reveal')) warn.push('no reveal key (object close-up)');
     for (let i = 1; i < ks.length; i++) if (ks[i].n === ks[i - 1].n && ks[i].why === ks[i - 1].why && ks[i].sub === ks[i - 1].sub) warn.push(`beat ${ks[i].n}: two ${ks[i].why} keys on ${ks[i].sub} in a row: say something new or drop one`);
     // axis (180 degree) rule: dialogue beats keep the lens on one side of the action line
@@ -55,6 +56,7 @@ const BEATSECS = (() => { const sc = fs.existsSync(opt('script', '')) ? fs.readF
   if (!sheet.kicks || !sheet.kicks.length) warn.push('no camera kick on an impact word');
   for (const w of warn) console.log('LINT warn', w); if (bad.length) { for (const w of bad) console.log('LINT FAIL', w); process.exit(1); } }
 fs.rmSync(V, { recursive: true, force: true }); fs.cpSync(path.join(kit, 'src/videos/01_example'), V, { recursive: true });
+fs.copyFileSync(path.join(TK, 'tools/lib/motions.ts'), path.join(V, 'motions.ts'));   // our motion library (min-jerk hand motions, object states)
 // 1. timeline from the real voice (the kit's own tool)
 fs.mkdirSync(path.join(kit, 'public', id), { recursive: true }); fs.copyFileSync(path.resolve(opt('voice', '')), path.join(kit, 'public', id, 'voice.wav'));
 const tl = spawnSync('python3', [path.join(kit, 'src/engine/tools/timeline.py'), path.resolve(opt('script', '')), path.resolve(opt('words', '')), path.join(kit, 'public', id, 'voice.wav'), path.join(V, 'timeline.ts')], { encoding: 'utf8' }); if (tl.status) { console.error(tl.stderr); process.exit(1); }
@@ -69,18 +71,22 @@ for (const n of names) {
     const gaze = c.gaze === 'cam' ? `'cam'` : c.gaze ? JSON.stringify(c.gaze) : 'undefined';
     const cy = c.carry?.coins ? (pv) => `T.coins = [{p: [${pv}[0] + ${c.carry.coins[0]}, ${c.carry.coins[1]}, ${pv}[2] + ${c.carry.coins[2]}], n: 5, t: lf / 30}]; ` : () => '';   // carried prop follows its owner every frame
     if (c.route) {
-      sw += `      { const r = route(${JSON.stringify(c.route)}, ${pace}, lf, ${c.start ?? 0}); ${cy('r.p')}P.push({who: '${id2}', p: r.p, act: r.moving ? 'walk' : '${after[0]}', pace: ${pace}, expr: r.moving ? '${exprMove}' : '${after[1]}', gaze: ${gaze}}); }\n`;
+      sw += `      { const r = route(${JSON.stringify(c.route)}, ${pace}, lf, ${c.start ?? 0}); ${cy('r.p')}P.push({...(${c.bg ? '{bg: true}' : '{}'}), who: '${id2}', p: r.p, act: r.moving ? 'walk' : '${after[0]}', pace: ${pace}, expr: r.moving ? '${exprMove}' : '${after[1]}', gaze: ${gaze}}); }\n`;
     } else {
       const acts = (c.acts || [[0, 'idle', c.expr ?? 'neutral']]).map(([t, ac, ex]) => `[${when(n, t)}, '${ac}', '${ex}']`).join(', ');
       sw += `      ${cy(`[${c.at[0]}, 0, ${c.at[1]}]`)}P.push({who: '${id2}', p: [${c.at[0]}, 0, ${c.at[1]}], ...seq(lf, [${acts}]), gaze: ${gaze}});\n`;
     }
   }
-  for (const k of b.cars || []) sw += k.drive ? `      K.push({p: [${k.drive.from[0]} + (${k.drive.to[0]} - ${k.drive.from[0]}) * s.t, 0, ${k.drive.from[1]}], ry: ${k.ry ?? 0}, col: '${k.col ?? '#a8443a'}'});\n` : `      K.push(${JSON.stringify(k)});\n`;   // drive: a car crossing the street in the background (parallax)
+  for (const k of b.cars || []) sw += k.drive?.path ? `      { const q = pathAt(${JSON.stringify(k.drive.path)}, Math.max(0, Math.min(1, (s.t - ${k.drive.t0 ?? 0}) / ${(k.drive.t1 ?? 1) - (k.drive.t0 ?? 0)}))); K.push({p: [q[0], 0, q[1]], ry: ${k.ry ?? 0}, col: '${k.col ?? '#a8443a'}'}); }\n` : k.drive ? `      K.push({p: [${k.drive.from[0]} + (${k.drive.to[0]} - ${k.drive.from[0]}) * Math.max(0, Math.min(1, (s.t - ${k.drive.t0 ?? 0}) / ${(k.drive.t1 ?? 1) - (k.drive.t0 ?? 0)})), 0, ${k.drive.from[1]}], ry: ${k.ry ?? 0}, col: '${k.col ?? '#a8443a'}'});\n` : `      K.push(${JSON.stringify(k)});\n`;   // drive: a car crossing the street in the background (parallax)
   for (const m of b.meters || []) { const { coinCycle, ...mm } = m; sw += coinCycle ? `      Mt.push({...${JSON.stringify(mm)}, coin: (lf / 30 * ${coinCycle}) % 1});\n` : `      Mt.push(${JSON.stringify(mm)});\n`; }   // coinCycle: a coin drops into the slot every 1/coinCycle seconds
   if (b.things) sw += `      Object.assign(T, ${JSON.stringify(b.things)});\n`;
   for (const h of b.holds || []) {   // HOLDS: a hand reaches a world target next to its owner; the prop is drawn at the same point (set.tsx), so it is in the fingers by construction
     const side = h.side ?? (h.at[0] <= 0 ? 'R' : 'L'), t0 = h.t0 ?? 0, t1 = h.t1 ?? 1, ramp = h.ramp ?? 0.05, wob = h.wander ? `+ Math.sin(lf * 0.55) * ${h.wander} , Math.cos(lf * 0.43) * ${h.wander * 0.6}` : '';
     sw += `      { const o: any = P.find((q) => q.who === '${h.who}'); if (o && s.t >= ${t0} && s.t <= ${t1}) { const kk = Math.max(0, Math.min(1, (s.t - ${t0}) / ${ramp}, (${t1} - s.t) / ${ramp})), w: V3 = [o.p[0] + ${h.at[0]}${h.wander ? ` + Math.sin(lf * 0.55) * ${h.wander}` : ''}, o.p[1] + ${h.at[1]}${h.wander ? ` + Math.cos(lf * 0.43) * ${h.wander * 0.6}` : ''}, o.p[2] + ${h.at[2]}]; o.hands = {...(o.hands || {}), ${side}: w, k: kk, pose: '${h.pose ?? 'fist'}'}; (T as any).holds = [...((T as any).holds || []), {prop: '${h.prop}', who: '${h.who}', side: '${side}', p: w, t: lf / 30}]; } }\n`;
+  }
+  for (const m of b.motions || []) {   // MOTIONS: a named human motion (tools/lib/motions.ts) from t0 for dur seconds, in the beat's local time
+    const dur = m.dur ?? 2, par = JSON.stringify(m.params || {}), fn = m.name;
+    sw += `      { const o: any = P.find((q) => q.who === '${m.who}'); const tt = lf / 30 - ${m.t0 ?? 0}; if (o && tt >= 0 && tt <= ${dur}) applyOut(o, (MO as any).${fn}(tt, o.p, {...${par}, dur: ${dur}${m.carryEnd !== undefined ? '' : ''}}), MO.envelope(tt, ${dur}), T, Mt, ${m.meter ?? -1}); }\n`;
   }
   sw += `      break; }\n`;
 }
@@ -88,6 +94,7 @@ const stage = `// GENERATED by tools/kit_scaffold.mjs from beats.json (${id}). E
 import {TOTAL, shotAt, W, type V3} from '../../engine/core/clock';
 import {autoGaze} from '../../engine/core/staging';
 import {PersonP, seq} from '../../engine/chars/rig';
+import * as MO from './motions';
 import type {CarP, MeterP, Things} from '../../engine/kits/downtown/street';
 import type {CartP} from '../../engine/kits/grocery/store';
 export {TOTAL, shotAt};
@@ -96,16 +103,29 @@ export type Stage = {people: PersonP[]; carts: CartP[]; extra: string[]; cars: C
 const STEP = 0.62;
 type Pt = [number, number];
 function route(pts: Pt[], pace: number, lf: number, start = 0): {p: V3; moving: boolean} {
+  if (lf <= start) return {p: [pts[0][0], 0, pts[0][1]], moving: false};
   let d = Math.max(0, lf - start) / 30 * STEP * pace;
   for (let i = 1; i < pts.length; i++) { const L = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); if (d <= L) { const u = d / L; return {p: [pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * u, 0, pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * u], moving: true}; } d -= L; }
   const e = pts[pts.length - 1]; return {p: [e[0], 0, e[1]], moving: false};
 }
-const EXTRAS: any[] = ${JSON.stringify(sheet.extras || [])}, SH0 = 0;   // background people walk the far/near sidewalks on global frames\nexport function stage(f: number): Stage {
+const EXTRAS: any[] = ${JSON.stringify(sheet.extras || [])}, SH0 = 0;   // background people walk the far/near sidewalks on global frames\n/** merge one motion's output into the frame: hand IK targets (eased in/out), prop transforms, meter parameters */
+function applyOut(o: any, r: MO.Out, k: number, T: any, Mt: any[], mi: number) {
+  if (r.hand) { o.hands = {...(o.hands || {}), ...(r.hand.L ? {L: r.hand.L} : {}), ...(r.hand.R ? {R: r.hand.R} : {}), k, pose: r.hand.pose || 'fist'}; }
+  if (r.props) T.holds = [...(T.holds || []), ...r.props];
+  if (mi >= 0 && Mt[mi]) { if (r.meterCoin !== undefined) Mt[mi].coin = r.meterCoin; if (r.meterRise !== undefined) Mt[mi].rise = r.meterRise; }
+  if (r.look && !o.gaze) o.gaze = r.look;
+}
+function pathAt(pts: Pt[], u: number): Pt {   // a car follows a polyline at constant speed (pull out of a lane, glide along it, pull into a space)
+  const L = pts.slice(1).map((q, i) => Math.hypot(q[0] - pts[i][0], q[1] - pts[i][1])), tot = L.reduce((a, b) => a + b, 0); let d = u * tot;
+  for (let i = 0; i < L.length; i++) { if (d <= L[i] || i === L.length - 1) { const k = L[i] ? Math.min(1, d / L[i]) : 1; return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * k, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * k]; } d -= L[i]; }
+  return pts[pts.length - 1];
+}
+export function stage(f: number): Stage {
   const s = shotAt(f), lf = s.lf, P: PersonP[] = [], K: CarP[] = [], Mt: MeterP[] = [], T: Things = {};
   switch (s.name) {
 ${sw}  }
   for (const e of EXTRAS) { const r = e.route ? route(e.route, e.pace ?? 1.2, f - SH0, 0) : null; P.push({who: e.who, p: r ? r.p : [e.at[0], 0, e.at[1]], act: r && r.moving ? 'walk' : 'idle', pace: e.pace ?? 1.2, expr: 'neutral', bg: true} as any); }\n  autoGaze(P, Mt);
-  return {people: P, carts: [], extra: [], cars: K, meters: Mt, things: T, clock: ${sheet.clock ?? 5.8}, nStoryCars: K.length};
+  return {people: P, carts: [], extra: [], cars: K, meters: Mt, things: T, clock: ${Array.isArray(sheet.clock) ? `${sheet.clock[0]} + (${sheet.clock[1]} - ${sheet.clock[0]}) * f / TOTAL` : sheet.clock ?? 5.8}, nStoryCars: K.length};
 }
 `;
 fs.writeFileSync(path.join(V, 'stage.ts'), stage);
@@ -119,8 +139,8 @@ let tk = '';
 for (const n of names) {
   const b = sheet.beats[n], keys = (b.camera || []).map((c, i) => {
     const sub = Array.isArray(c.sub) ? (c.sub.length === 1 ? `'${c.sub[0]}'` : JSON.stringify(c.sub)) : `'${c.sub}'`, at = c.at === 'start' || c.at == null ? `R.${n}` : `T('${n}', '${c.at}')`;
-    const kd = Math.max(1.2, (BEATSECS[n] || 3) / Math.max(1, (b.camera || []).length)), auto = +Math.min(1.22, Math.max(1.05, 1 + 0.045 * kd)).toFixed(3);   // reference creep: 0.15 %/frame at least, so a 2 s hold needs about 1.09
-    const o = { ...(c.opts || {}) }; o.push = Math.max(o.push ?? 0, auto); if (o.arc === undefined && !o.move) { const kd2 = Math.max(1.5, kd); o.arc = +((c.az ?? 15) >= 90 ? 1 : -1) * Math.min(14, 4 + 3 * kd2) * ((i + n.length) % 2 ? 1 : -1); }   // translation, not only zoom: the references orbit/drift the camera (push alone reads as a still) const cutKey = o.cut; delete o.cut; const same = i > 0 && JSON.stringify(c.sub) === JSON.stringify(b.camera[i - 1].sub);   // a new subject is a CUT on the word (a dolly would drift past scenery); the same subject glides
+    const kd = Math.max(1.2, (BEATSECS[n] || 3) / Math.max(1, (b.camera || []).length)), PUSHY = ['emphasis', 'reveal', 'hook', 'tension'].includes(c.why), auto = PUSHY ? +Math.min(1.1, 1 + 0.03 * kd).toFixed(3) : 1.02;   // pushes only on emphasis/reveal/hook (the references push on the named object); every other hold only breathes (1.02 over the key is invisible)
+    const o = { ...(c.opts || {}) }; o.push = Math.max(o.push ?? 0, auto);   // no automatic orbit: an arc exists only when the sheet asks for it and says why
     const cutKey = o.cut; delete o.cut; const same = i > 0 && JSON.stringify(c.sub) === JSON.stringify(b.camera[i - 1].sub);   // a new subject is a CUT on the word (a dolly drifts past scenery); the same subject glides
     if (i && !o.move && !cutKey && same) { o.move = 'dolly'; o.dur = o.dur ?? 0.8; o.lead = o.lead ?? 0.3; }
     return `    K(${at}, ${sub}, '${c.size}', ${c.az ?? 15}, ${c.el ?? 6}, ${c.fov ?? 40}, ${JSON.stringify(o).replace(/"([a-z0-9]+)":/gi, '$1:').replace(/"/g, "'")})`;
@@ -143,7 +163,9 @@ export const FLASHES: Flash[] = [];
 `);
 // 4. solids (street + the grocery set, so people and cameras cannot pass through the shop door leaves, counter, boards) and look
 const gp = fs.readFileSync(path.join(TK, 'examples-kit/lastloaf/solids.ts'), 'utf8'); fs.writeFileSync(path.join(V, 'solids.ts'), gp.replace(/(export const GATE_WAIVERS[^=]*= \[)/, `$1\n${(sheet.waivers || []).map((w) => '  ' + JSON.stringify(w) + ',').join('\n')}`));   // waivers need a written reason (sheet.waivers: [{key, kind, why}])
-const lk = fs.readFileSync(path.join(V, 'look.ts'), 'utf8').replace(/export const TOD: \[number, Tod\]\[\] = \[\[0, '[a-z]+'\]\];/, `export const TOD: [number, Tod][] = [[0, '${sheet.tod || 'golden'}']];`); fs.writeFileSync(path.join(V, 'look.ts'), lk);
+const lkSR = JSON.parse(fs.readFileSync(path.join(V, 'timeline.ts'), 'utf8').match(/export const SHOT_REAL: [^=]*= (\{.*\});/)[1]);
+const todList = [[0, sheet.tod || 'golden'], ...(sheet.todAt || []).map((x) => [Math.round(lkSR[x.beat] * 30), x.tod])];   // light per beat: todAt: [{beat, tod}] (day for the story, golden for the closing-time button)
+const lk = fs.readFileSync(path.join(V, 'look.ts'), 'utf8').replace(/export const TOD: \[number, Tod\]\[\] = \[\[0, '[a-z]+'\]\];/, `export const TOD: [number, Tod][] = ${JSON.stringify(todList)};`); fs.writeFileSync(path.join(V, 'look.ts'), lk);
 // 5. set.tsx: voice + cars + meters
 let st = fs.readFileSync(path.join(V, 'set.tsx'), 'utf8').replace(/voice: null/, `voice: '${id}/voice.wav'`).replace("({d, f, st, tod}) =>", "({d, f, st, tod, cam}) =>").replace("import {Car} from '../../engine/kits/downtown/street';", "import {Car, ThingsView} from '../../engine/kits/downtown/street';");
 if (!/Meter/.test(st)) st = st.replace("import {Car, ThingsView} from '../../engine/kits/downtown/street';", "import {Car, Meter, ThingsView} from '../../engine/kits/downtown/street';").replace('{st.cars.map((c, i) => <Car key={i} c={c} />)}', '{st.cars.map((c, i) => <Car key={i} c={c} />)}\n  {st.meters.map((m, i) => <Meter key={i} c={m} />)}\n  <ThingsView t={{...st.things, coins: undefined}} f={f} cam={cam} />');
@@ -152,8 +174,10 @@ if ((sheet.pad || sheet.atmos) && !/PadProp|Atmos/.test(st)) {
   st = st.replace("import type {Stage} from './stage';", "import type {Stage} from './stage';\nimport {shotAt} from './stage';\nimport {oldF} from '../../engine/camera/camera';");
   st += `
 const PADS: any[] = ${JSON.stringify(sheet.pad || [])};
+import {padLines as MOLINES_FN} from './motions';
+const MOLINES = MOLINES_FN(5);
 const KIND = '${sheet.padKind || 'car'}', TITLE = ${JSON.stringify(sheet.padTitle || 'ROSA CAR')};
-const STROKES: [number, number][][] = KIND === 'ticket' ? [0, 1, 2, 3, 4, 5].map((i) => Array.from({length: 22}, (_, j) => [70 + j * 17, 200 + i * 52 + Math.sin(j * 1.3 + i) * 7] as [number, number])) : (() => { const L = (a: [number, number], b: [number, number], n = 10) => Array.from({length: n + 1}, (_, i) => [a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n] as [number, number]);
+const STROKES: [number, number][][] = KIND === 'ticket' ? MOLINES.map((ln) => ln.map(([u, v]) => [u * 512, v * 640] as [number, number])) : (() => { const L = (a: [number, number], b: [number, number], n = 10) => Array.from({length: n + 1}, (_, i) => [a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n] as [number, number]);
   const arc = (cx: number, cy: number, r: number, n = 18) => Array.from({length: n + 1}, (_, i) => [cx + Math.cos(i / n * 6.3) * r, cy + Math.sin(i / n * 6.3) * r] as [number, number]);
   return [[...L([60, 380], [60, 330]), ...L([60, 330], [150, 270]), ...L([150, 270], [300, 270]), ...L([300, 270], [395, 330]), ...L([395, 330], [455, 340]), ...L([455, 340], [455, 380]), ...L([455, 380], [60, 380], 20)], [...L([170, 280], [150, 330]), ...L([150, 330], [380, 330], 14), ...L([380, 330], [330, 282]), ...L([330, 282], [170, 280], 12)], arc(145, 388, 38), arc(145, 388, 12, 10), arc(385, 388, 38), arc(385, 388, 12, 10), ...[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => L([80 + i * 40, 470], [100 + i * 40, 500], 3))]; })();
 const NSEG = STROKES.reduce((a, q) => a + q.length, 0);
@@ -165,16 +189,18 @@ const padAt = (p01: number) => { const k = Math.round(Math.min(1, Math.max(0, p0
   let left = Math.round(NSEG * k / 24), tip: [number, number] = [60, 380];
   for (const q of STROKES) { if (left <= 0) break; const n = Math.min(left, q.length); g.beginPath(); g.moveTo(q[0][0], q[0][1]); for (let i = 1; i < n; i++) g.lineTo(q[i][0], q[i][1]); g.stroke(); tip = q[n - 1]; left -= n; }
   const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; const r = {tx, tip}; padCache.set(k, r); return r; };
-export const PadProp: React.FC<{f: number; st: Stage}> = ({f, st}) => {
-  const sh = shotAt(oldF(f / 30)), pd = PADS.find((q) => q.beat === sh.name); if (!pd) return null; const hl: any[] = (st.things as any).holds || [], hp = hl.find((q) => q.prop === 'pad'), hn = hl.find((q) => q.prop === 'pen'), at: any = hp ? [hp.p[0], hp.p[1] + 0.12, hp.p[2]] : pd.p;
-  const u = Math.min(1, sh.lf / Math.max(1, sh.len)), pr = (pd.from ?? 1) + ((pd.to ?? pd.from ?? 1) - (pd.from ?? 1)) * u, {tx, tip} = padAt(pr), sc = pd.s ?? 1, writing = pr < 0.999;
-  const px = (tip[0] / 512 - 0.5) * 0.3 * sc, py = (0.5 - tip[1] / 640) * 0.375 * sc;
-  return (<><group position={at} rotation={[0, pd.ry ?? 0, 0]}>
-    <mesh scale={[0.3 * sc, 0.375 * sc, 1]}><planeGeometry args={[1, 1]} /><meshBasicMaterial map={tx} side={THREE.DoubleSide} /></mesh>
-    {writing && !hn && <group position={[px, py, 0.012 * sc]} rotation={[0, 0, -0.75]}><mesh position={[0, 0.07 * sc, 0]}><cylinderGeometry args={[0.011 * sc, 0.011 * sc, 0.14 * sc, 10]} /><meshBasicMaterial color="#c23a2b" /></mesh><mesh position={[0, 0.005 * sc, 0]}><coneGeometry args={[0.011 * sc, 0.03 * sc, 10]} /><meshBasicMaterial color="#241726" /></mesh></group>}
-  </group>{writing && hn && <group position={[hn.p[0], hn.p[1], hn.p[2]]} rotation={[0, 0, -0.75]}><mesh position={[0, 0.07, 0]}><cylinderGeometry args={[0.011, 0.011, 0.14, 10]} /><meshBasicMaterial color="#c23a2b" /></mesh><mesh position={[0, 0.005, 0]}><coneGeometry args={[0.011, 0.03, 10]} /><meshBasicMaterial color="#241726" /></mesh></group>}</>); };
-export const CoinsProp: React.FC<{st: Stage}> = ({st}) => { const cs = ((st.things as any).holds || []).filter((q: any) => q.prop === 'coins').map((q: any) => ({...q, n: 5})); if (!cs.length) return null;
-  return (<>{cs.map((c: any, i: number) => Array.from({length: c.n}, (_, j) => <mesh key={i + '_' + j} position={[c.p[0] + (j % 3 - 1) * 0.07, c.p[1] + Math.floor(j / 3) * 0.05, c.p[2] + Math.sin(c.t * 5 + j) * 0.008]} rotation={[1.2, 0, j]}><cylinderGeometry args={[0.055, 0.055, 0.012, 14]} /><meshToonMaterial color="#f2c23a" /></mesh>))}</>); };
+export const PadProp: React.FC<{f: number; st: Stage}> = ({f, st}) => {   // every held / placed prop is drawn from the motion state at the exact world point the hand reaches
+  const hl: any[] = (st.things as any).holds || []; if (!hl.length) return null;
+  const sc = 0.7, W = 0.3 * sc, H = 0.375 * sc;
+  return (<>{hl.map((h, i) => {
+    if (h.prop === 'pad') { const {tx} = padAt(h.prog ?? 0); return <group key={i} position={h.p} rotation={[0, Math.PI, 0]}><mesh scale={[W, H, 1]}><planeGeometry args={[1, 1]} /><meshBasicMaterial map={tx} side={THREE.DoubleSide} /></mesh></group>; }
+    if (h.prop === 'ticket') { const {tx} = padAt(1); return <group key={i} position={h.p} rotation={[0, Math.PI, h.state === 'HELD' ? 0.08 : 0]}><mesh scale={[W, H, 1]}><planeGeometry args={[1, 1]} /><meshBasicMaterial map={tx} side={THREE.DoubleSide} /></mesh></group>; }
+    if (h.prop === 'pen') return <group key={i} position={h.p} rotation={[0, 0, h.rot ?? -0.75]}><mesh position={[0, 0.07, 0]}><cylinderGeometry args={[0.011, 0.011, 0.14, 10]} /><meshBasicMaterial color="#c23a2b" /></mesh><mesh position={[0, 0.005, 0]}><coneGeometry args={[0.011, 0.03, 10]} /><meshBasicMaterial color="#241726" /></mesh></group>;
+    if (h.prop === 'coin') return <mesh key={i} position={h.p} rotation={[1.2, 0, 0.4]}><cylinderGeometry args={[0.045, 0.045, 0.012, 14]} /><meshToonMaterial color="#f2c23a" /></mesh>;
+    if (h.prop === 'coins') return <group key={i}>{Array.from({length: 5}, (_, j) => <mesh key={j} position={[h.p[0] + (j % 3 - 1) * 0.06, h.p[1] + Math.floor(j / 3) * 0.04, h.p[2]]} rotation={[1.2, 0, j]}><cylinderGeometry args={[0.045, 0.045, 0.012, 14]} /><meshToonMaterial color="#f2c23a" /></mesh>)}</group>;
+    if (h.prop === 'wrench') return <group key={i} position={h.p} rotation={[0, 0, h.rot ?? 0]}><mesh position={[-0.1, 0, 0]}><boxGeometry args={[0.24, 0.035, 0.02]} /><meshToonMaterial color="#8b9097" /></mesh><mesh position={[-0.23, 0, 0]}><torusGeometry args={[0.035, 0.014, 6, 10]} /><meshToonMaterial color="#8b9097" /></mesh></group>;
+    return null; })}</>); };
+export const CoinsProp: React.FC<{st: Stage}> = () => null;
 const AT: any = ${JSON.stringify(sheet.atmos || null)};
 const dustGeo = (() => { let g: THREE.BufferGeometry | null = null; return () => { if (g) return g; g = new THREE.BufferGeometry(); const n = 220, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) { const s = Math.sin(i * 12.9898) * 43758.5453; a[i * 3] = (s - Math.floor(s)) ; a[i * 3 + 1] = (Math.sin(i * 78.233) * 43758.5453) % 1; a[i * 3 + 2] = (Math.sin(i * 39.346) * 43758.5453) % 1; } g.setAttribute('position', new THREE.BufferAttribute(a, 3)); return g; }; })();
 const shaftTex = (() => { let t: THREE.CanvasTexture | null = null; return () => { if (t) return t; const c = document.createElement('canvas'); c.width = 64; c.height = 256; const g = c.getContext('2d')!; const gr = g.createLinearGradient(0, 0, 64, 0); gr.addColorStop(0, 'rgba(255,235,190,0)'); gr.addColorStop(0.5, 'rgba(255,235,190,1)'); gr.addColorStop(1, 'rgba(255,235,190,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 256); const v = g.createLinearGradient(0, 0, 0, 256); v.addColorStop(0, 'rgba(0,0,0,1)'); v.addColorStop(1, 'rgba(0,0,0,0)'); g.globalCompositeOperation = 'destination-in'; g.fillStyle = v; g.fillRect(0, 0, 64, 256); t = new THREE.CanvasTexture(c); return t; }; })();
