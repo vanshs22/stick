@@ -1,0 +1,1576 @@
+{
+ "id": "meter",
+ "tod": "golden",
+ "clock": 5.8,
+ "padKind": "ticket",
+ "padTitle": "TICKET",
+ "props": {
+  "meter": [
+   [
+    4.8,
+    1.2,
+    8.6
+   ],
+   0.45
+  ],
+  "pad": [
+   [
+    3.5,
+    0.67,
+    7.8
+   ],
+   0.3
+  ],
+  "sign": [
+   [
+    -4.4,
+    1.55,
+    7.4
+   ],
+   0.45
+  ]
+ },
+ "pad": [
+  {
+   "beat": "ticket",
+   "p": [
+    3.5,
+    0.62,
+    7.8
+   ],
+   "ry": 3.1416,
+   "s": 0.7,
+   "from": 0.04,
+   "to": 1.0
+  }
+ ],
+ "atmos": {
+  "c": [
+   2,
+   1.8,
+   7
+  ],
+  "r": [
+   10,
+   4,
+   9
+  ],
+  "shafts": [
+   {
+    "p": [
+     -1.5,
+     4.5,
+     12.6
+    ],
+    "rz": -0.45,
+    "w": 1.8,
+    "h": 10,
+    "o": 0.16
+   },
+   {
+    "p": [
+     5.5,
+     4.5,
+     13
+    ],
+    "rz": -0.5,
+    "w": 1.4,
+    "h": 10,
+    "o": 0.12
+   }
+  ]
+ },
+ "nouns": {
+  "meter": "prop:meter",
+  "sign": "prop:sign",
+  "ticket": "prop:pad",
+  "car": "car:0",
+  "coins": "woman"
+ },
+ "beats": {
+  "meter": {
+   "why": "hook: the meter says expired; she feeds it",
+   "cars": [
+    {
+     "p": [
+      3.0,
+      0,
+      11.6
+     ],
+     "ry": 3.1416,
+     "col": "#b8352b"
+    },
+    {
+     "p": [
+      -3.6,
+      0,
+      11.6
+     ],
+     "ry": 3.1416,
+     "col": "#2f5f9a"
+    },
+    {
+     "p": [
+      -16,
+      0,
+      11.6
+     ],
+     "ry": 3.1416,
+     "col": "#c9c2b0"
+    },
+    {
+     "p": [
+      14,
+      0,
+      11.6
+     ],
+     "ry": 3.1416,
+     "col": "#7a4a8a"
+    },
+    {
+     "p": [
+      -6,
+      0,
+      16.6
+     ],
+     "ry": 0,
+     "col": "#d4a43a"
+    },
+    {
+     "p": [
+      9,
+      0,
+      16.6
+     ],
+     "ry": 0,
+     "col": "#4a7a4a"
+    }
+   ],
+   "meters": [
+    {
+     "p": [
+      4.8,
+      0,
+      8.6
+     ],
+     "flag": 1,
+     "coinCycle": 0.7
+    }
+   ],
+   "things": {
+    "placards": [
+     {
+      "p": [
+       -4.4,
+       1.55,
+       7.4
+      ],
+      "text": "NO PARKING",
+      "tilt": 0
+     }
+    ]
+   },
+   "cast": [
+    {
+     "who": "woman",
+     "at": [
+      5.25,
+      7.9
+     ],
+     "acts": [
+      [
+       0,
+       "idle",
+       "neutral"
+      ],
+      [
+       50,
+       "point",
+       "worried"
+      ]
+     ],
+     "gaze": [
+      3.3,
+      1.5,
+      7.9
+     ]
+    }
+   ],
+   "camera": [
+    {
+     "at": "start",
+     "sub": "prop:meter",
+     "size": "CU",
+     "az": 208,
+     "el": 5,
+     "fov": 38,
+     "why": "hook"
+    },
+    {
+     "at": "still",
+     "sub": "woman",
+     "size": "MS",
+     "az": 188,
+     "el": 4,
+     "fov": 42,
+     "why": "reaction"
+    }
+   ],
+   "holds": [
+    {
+     "who": "woman",
+     "prop": "coins",
+     "at": [
+      -0.2,
+      0.6,
+      -0.05
+     ],
+     "t0": 0,
+     "t1": 0.3
+    },
+    {
+     "who": "woman",
+     "prop": "coins",
+     "at": [
+      -0.34,
+      0.95,
+      0.45
+     ],
+     "t0": 0.3,
+     "t1": 1
+    }
+   ],
+   "sfx": []
+  },
+  "feed": {
+   "why": "worse: again and again, five coins, still expired",
+   "cars": [
+    {
+     "p": [
+      3.0,
+      0,
+      11.6
+     ],
+     "ry": 3.1416,
+     "col": "#b8352b"
+    },
+    {
+     "p": [
+      -3.6,
+      0,
+      11.6
+     ],
+     "ry": 3.1416,
+     "col": "#2f5f9a"
+    },
+    {
+     "p": [
+      -16,
+      0,
+      11.6
+     ],
+     "ry": 3.1416,
+     "col": "#c9c2b0"
+    },
+    {
+     "p": [
+      14,
+      0,
+      11.6
+     ],
+     "ry": 3.1416,
+     "col": "#7a4a8a"
+    },
+    {
+     "p": [
+      -6,
+      0,
+      16.6
+     ],
+     "ry": 0,
+     "col": "#d4a43a"
+    },
+    {
+     "p": [
+      9,
+      0,
+      16.6
+     ],
+     "ry": 0,
+     "col": "#4a7a4a"
+    },
+    {
+     "drive": {
+      "from": [
+       -12,
+       13.7
+      ],
+      "to": [
+       14,
+       13.7
+      ]
+     },
+     "ry": 0,
+     "col": "#e8e0cf"
+    }
+   ],
+   "meters": [
+    {
+     "p": [
+      4.8,
+      0,
+      8.6
+     ],
+     "flag": 1,
+     "coinCycle": 1.1
+    }
+   ],
+   "things": {
+    "placards": [
+     {
+      "p": [
+       -4.4,
+       1.55,
+       7.4
+      ],
+      "text": "NO PARKING",
+      "tilt": 0
+     }
+    ]
+   },
+   "cast": [
+    {
+     "who": "woman",
+     "at": [
+      5.25,
+      7.9
+     ],
+     "acts": [
+      [
+       0,
+       "idle",
+       "worried"
+      ],
+      [
+       60,
+       "shrug",
+       "worried"
+      ],
+      [
+       110,
+       "point",
+       "angry"
+      ]
+     ],
+     "gaze": [
+      3.3,
+      1.5,
+      7.9
+     ]
+    }
+   ],
+   "camera": [
+    {
+     "at": "start",
+     "sub": "woman",
+     "size": "MS",
+     "az": 192,
+     "el": 4,
+     "fov": 42,
+     "why": "follow"
+    },
+    {
+     "at": "Five",
+     "sub": "prop:meter",
+     "size": "CU",
+     "az": 208,
+     "el": 4,
+     "fov": 38,
+     "why": "emphasis"
+    },
+    {
+     "at": "Expired",
+     "sub": "woman",
+     "size": "MCU",
+     "az": 200,
+     "el": 3,
+     "fov": 40,
+     "why": "reaction"
+    }
+   ],
+   "holds": [
+    {
+     "who": "woman",
+     "prop": "coins",
+     "at": [
+      -0.34,
+      0.95,
+      0.45
+     ],
+     "t0": 0,
+     "t1": 1
+    }
+   ],
+   "sfx": []
+  },
+  "kick": {
+   "why": "worst: she kicks it, a cop walks in",
+   "cars": [
+    {
+     "p": [
+      3.0,
+      0,
+      11.6
+     ],
+     "ry": 3.1416,
+     "col": "#b8352b"
+    },
+    {
+     "p": [
+      -3.6,
+      0,
+      11.6
+     ],
+     "ry": 3.1416,
+     "col": "#2f5f9a"
+    },
+    {
+     "p": [
+      -16,
+      0,
+      11.6
+     ],
+     "ry": 3.1416,
+     "col": "#c9c2b0"
+    },
+    {
+     "p": [
+      14,
+      0,
+      11.6
+     ],
+     "ry": 3.1416,
+     "col": "#7a4a8a"
+    },
+    {
+     "p": [
+      -6,
+      0,
+      16.6
+     ],
+     "ry": 0,
+     "col": "#d4a43a"
+    },
+    {
+     "p": [
+      9,
+      0,
+      16.6
+     ],
+     "ry": 0,
+     "col": "#4a7a4a"
+    }
+   ],
+   "meters": [
+    {
+     "p": [
+      4.8,
+      0,
+      8.6
+     ],
+     "flag": 1
+    }
+   ],
+   "things": {
+    "placards": [
+     {
+      "p": [
+       -4.4,
+       1.55,
+       7.4
+      ],
+      "text": "NO PARKING",
+      "tilt": 0
+     }
+    ]
+   },
+   "cast": [
+    {
+     "who": "woman",
+     "at": [
+      5.25,
+      7.9
+     ],
+     "acts": [
+      [
+       0,
+       "idle",
+       "angry"
+      ],
+      [
+       18,
+       "kick",
+       "angry"
+      ],
+      [
+       60,
+       "idle",
+       "shock"
+      ]
+     ],
+     "gaze": [
+      3.3,
+      1.5,
+      7.9
+     ]
+    },
+    {
+     "who": "cop",
+     "route": [
+      [
+       1.9,
+       7.9
+      ],
+      [
+       3.3,
+       7.9
+      ]
+     ],
+     "pace": 1.6,
+     "after": [
+      "idle",
+      "neutral"
+     ]
+    }
+   ],
+   "camera": [
+    {
+     "at": "start",
+     "sub": "woman",
+     "size": "MS",
+     "az": 176,
+     "el": 3,
+     "fov": 42,
+     "opts": {
+      "push": 1.08
+     },
+     "why": "emphasis"
+    },
+    {
+     "at": "cop",
+     "sub": "cop",
+     "size": "MS",
+     "az": 205,
+     "el": 5,
+     "fov": 42,
+     "why": "follow"
+    }
+   ],
+   "holds": [],
+   "sfx": []
+  },
+  "ticket": {
+   "why": "conflict: he writes, she begs, he shrugs",
+   "cars": [
+    {
+     "p": [
+      3.0,
+      0,
+      11.6
+     ],
+     "ry": 3.1416,
+     "col": "#b8352b"
+    },
+    {
+     "p": [
+      -3.6,
+      0,
+      11.6
+     ],
+     "ry": 3.1416,
+     "col": "#2f5f9a"
+    },
+    {
+     "p": [
+      -16,
+      0,
+      11.6
+     ],
+     "ry": 3.1416,
+     "col": "#c9c2b0"
+    },
+    {
+     "p": [
+      14,
+      0,
+      11.6
+     ],
+     "ry": 3.1416,
+     "col": "#7a4a8a"
+    },
+    {
+     "p": [
+      -6,
+      0,
+      16.6
+     ],
+     "ry": 0,
+     "col": "#d4a43a"
+    },
+    {
+     "p": [
+      9,
+      0,
+      16.6
+     ],
+     "ry": 0,
+     "col": "#4a7a4a"
+    }
+   ],
+   "meters": [
+    {
+     "p": [
+      4.8,
+      0,
+      8.6
+     ],
+     "flag": 1
+    }
+   ],
+   "things": {
+    "placards": [
+     {
+      "p": [
+       -4.4,
+       1.55,
+       7.4
+      ],
+      "text": "NO PARKING",
+      "tilt": 0
+     }
+    ]
+   },
+   "cast": [
+    {
+     "who": "woman",
+     "at": [
+      5.25,
+      7.9
+     ],
+     "acts": [
+      [
+       0,
+       "talk",
+       "worried"
+      ],
+      [
+       70,
+       "talk",
+       "worried"
+      ],
+      [
+       110,
+       "slump",
+       "tired"
+      ]
+     ],
+     "gaze": [
+      3.3,
+      1.5,
+      7.9
+     ]
+    },
+    {
+     "who": "cop",
+     "at": [
+      3.3,
+      7.9
+     ],
+     "acts": [
+      [
+       0,
+       "idle",
+       "neutral"
+      ],
+      [
+       60,
+       "talk",
+       "smug"
+      ],
+      [
+       125,
+       "shrug",
+       "smug"
+      ]
+     ],
+     "gaze": [
+      5.25,
+      1.5,
+      7.9
+     ]
+    }
+   ],
+   "camera": [
+    {
+     "at": "start",
+     "sub": "prop:pad",
+     "size": "CU",
+     "az": 180,
+     "el": 3,
+     "fov": 38,
+     "why": "reveal"
+    },
+    {
+     "at": "begged",
+     "sub": "woman",
+     "size": "MCU",
+     "az": 170,
+     "el": 4,
+     "fov": 40,
+     "why": "reaction"
+    },
+    {
+     "at": "shrugged",
+     "sub": "cop",
+     "size": "MCU",
+     "az": 160,
+     "el": 3,
+     "fov": 40,
+     "why": "reaction"
+    }
+   ],
+   "holds": [
+    {
+     "who": "woman",
+     "prop": "coins",
+     "side": "L",
+     "at": [
+      0.33,
+      0.75,
+      -0.05
+     ],
+     "t0": 0.3,
+     "t1": 1
+    },
+    {
+     "who": "cop",
+     "prop": "pad",
+     "side": "L",
+     "at": [
+      0.2,
+      0.55,
+      -0.08
+     ],
+     "t0": 0,
+     "t1": 1
+    },
+    {
+     "who": "cop",
+     "prop": "pen",
+     "side": "R",
+     "at": [
+      0.12,
+      0.68,
+      -0.12
+     ],
+     "wander": 0.03,
+     "t0": 0,
+     "t1": 1
+    }
+   ],
+   "sfx": []
+  },
+  "sign": {
+   "why": "pivot: the meter was fine; the sign said no parking",
+   "cars": [
+    {
+     "p": [
+      3.0,
+      0,
+      11.6
+     ],
+     "ry": 3.1416,
+     "col": "#b8352b"
+    },
+    {
+     "p": [
+      -3.6,
+      0,
+      11.6
+     ],
+     "ry": 3.1416,
+     "col": "#2f5f9a"
+    },
+    {
+     "p": [
+      -16,
+      0,
+      11.6
+     ],
+     "ry": 3.1416,
+     "col": "#c9c2b0"
+    },
+    {
+     "p": [
+      14,
+      0,
+      11.6
+     ],
+     "ry": 3.1416,
+     "col": "#7a4a8a"
+    },
+    {
+     "p": [
+      -6,
+      0,
+      16.6
+     ],
+     "ry": 0,
+     "col": "#d4a43a"
+    },
+    {
+     "p": [
+      9,
+      0,
+      16.6
+     ],
+     "ry": 0,
+     "col": "#4a7a4a"
+    }
+   ],
+   "meters": [
+    {
+     "p": [
+      4.8,
+      0,
+      8.6
+     ],
+     "flag": 0
+    }
+   ],
+   "things": {
+    "placards": [
+     {
+      "p": [
+       -4.4,
+       1.55,
+       7.4
+      ],
+      "text": "NO PARKING",
+      "tilt": 0
+     }
+    ]
+   },
+   "cast": [
+    {
+     "who": "woman",
+     "at": [
+      5.25,
+      7.9
+     ],
+     "acts": [
+      [
+       0,
+       "idle",
+       "surprised"
+      ],
+      [
+       80,
+       "idle",
+       "shock"
+      ]
+     ]
+    },
+    {
+     "who": "cop",
+     "at": [
+      3.3,
+      7.9
+     ],
+     "acts": [
+      [
+       0,
+       "idle",
+       "smug"
+      ],
+      [
+       70,
+       "point",
+       "smug"
+      ]
+     ],
+     "gaze": [
+      5.25,
+      1.5,
+      7.9
+     ]
+    }
+   ],
+   "camera": [
+    {
+     "at": "start",
+     "sub": "prop:meter",
+     "size": "CU",
+     "az": 208,
+     "el": 4,
+     "fov": 38,
+     "why": "emphasis"
+    },
+    {
+     "at": "sign",
+     "sub": "prop:sign",
+     "size": "CU",
+     "az": 180,
+     "el": 2,
+     "fov": 42,
+     "opts": {
+      "move": "dolly"
+     },
+     "why": "reveal"
+    }
+   ],
+   "holds": [],
+   "sfx": []
+  },
+  "stranger": {
+   "why": "consequence: the red car is not hers",
+   "cars": [
+    {
+     "p": [
+      3.0,
+      0,
+      11.6
+     ],
+     "ry": 3.1416,
+     "col": "#b8352b"
+    },
+    {
+     "p": [
+      -3.6,
+      0,
+      11.6
+     ],
+     "ry": 3.1416,
+     "col": "#2f5f9a"
+    },
+    {
+     "p": [
+      -16,
+      0,
+      11.6
+     ],
+     "ry": 3.1416,
+     "col": "#c9c2b0"
+    },
+    {
+     "p": [
+      14,
+      0,
+      11.6
+     ],
+     "ry": 3.1416,
+     "col": "#7a4a8a"
+    },
+    {
+     "p": [
+      -6,
+      0,
+      16.6
+     ],
+     "ry": 0,
+     "col": "#d4a43a"
+    },
+    {
+     "p": [
+      9,
+      0,
+      16.6
+     ],
+     "ry": 0,
+     "col": "#4a7a4a"
+    }
+   ],
+   "meters": [
+    {
+     "p": [
+      4.8,
+      0,
+      8.6
+     ],
+     "flag": 0
+    }
+   ],
+   "things": {
+    "placards": [
+     {
+      "p": [
+       -4.4,
+       1.55,
+       7.4
+      ],
+      "text": "NO PARKING",
+      "tilt": 0
+     }
+    ],
+    "ticket": {
+     "p": [
+      -3.6,
+      1.2,
+      10.7
+     ],
+     "s": 4
+    }
+   },
+   "cast": [
+    {
+     "who": "woman",
+     "at": [
+      5.25,
+      7.9
+     ],
+     "acts": [
+      [
+       0,
+       "idle",
+       "shock"
+      ],
+      [
+       40,
+       "shrug",
+       "surprised"
+      ]
+     ]
+    },
+    {
+     "who": "cop",
+     "at": [
+      3.3,
+      7.9
+     ],
+     "acts": [
+      [
+       0,
+       "idle",
+       "neutral"
+      ]
+     ]
+    }
+   ],
+   "camera": [
+    {
+     "at": "start",
+     "sub": "car:0",
+     "size": "MCU",
+     "az": 180,
+     "el": 14,
+     "fov": 92,
+     "opts": {
+      "arc": 0
+     },
+     "why": "establish"
+    },
+    {
+     "at": "hers",
+     "sub": "woman",
+     "size": "MS",
+     "az": 215,
+     "el": 3,
+     "fov": 40,
+     "why": "reaction"
+    }
+   ],
+   "holds": [],
+   "sfx": []
+  },
+  "hers": {
+   "why": "twist: hers is the blue one with the ticket",
+   "cars": [
+    {
+     "p": [
+      3.0,
+      0,
+      11.6
+     ],
+     "ry": 3.1416,
+     "col": "#b8352b"
+    },
+    {
+     "p": [
+      -3.6,
+      0,
+      11.6
+     ],
+     "ry": 3.1416,
+     "col": "#2f5f9a"
+    },
+    {
+     "p": [
+      -16,
+      0,
+      11.6
+     ],
+     "ry": 3.1416,
+     "col": "#c9c2b0"
+    },
+    {
+     "p": [
+      14,
+      0,
+      11.6
+     ],
+     "ry": 3.1416,
+     "col": "#7a4a8a"
+    },
+    {
+     "p": [
+      -6,
+      0,
+      16.6
+     ],
+     "ry": 0,
+     "col": "#d4a43a"
+    },
+    {
+     "p": [
+      9,
+      0,
+      16.6
+     ],
+     "ry": 0,
+     "col": "#4a7a4a"
+    }
+   ],
+   "meters": [
+    {
+     "p": [
+      4.8,
+      0,
+      8.6
+     ],
+     "flag": 0
+    }
+   ],
+   "things": {
+    "placards": [
+     {
+      "p": [
+       -4.4,
+       1.55,
+       7.4
+      ],
+      "text": "NO PARKING",
+      "tilt": 0
+     }
+    ],
+    "ticket": {
+     "p": [
+      -3.6,
+      1.2,
+      10.7
+     ],
+     "s": 4
+    }
+   },
+   "cast": [
+    {
+     "who": "woman",
+     "at": [
+      5.25,
+      7.9
+     ],
+     "acts": [
+      [
+       0,
+       "slump",
+       "tired"
+      ]
+     ]
+    },
+    {
+     "who": "cop",
+     "at": [
+      3.3,
+      7.9
+     ],
+     "acts": [
+      [
+       0,
+       "idle",
+       "neutral"
+      ]
+     ]
+    }
+   ],
+   "camera": [
+    {
+     "at": "start",
+     "sub": "car:1",
+     "size": "MCU",
+     "az": 180,
+     "el": 14,
+     "fov": 92,
+     "opts": {
+      "arc": 0
+     },
+     "why": "reveal"
+    },
+    {
+     "at": "behind",
+     "sub": "prop:sign",
+     "size": "CU",
+     "az": 170,
+     "el": 2,
+     "fov": 42,
+     "opts": {
+      "move": "dolly"
+     },
+     "why": "emphasis"
+    }
+   ],
+   "holds": [],
+   "sfx": []
+  },
+  "cta": {
+   "why": "her face to camera",
+   "cars": [
+    {
+     "p": [
+      3.0,
+      0,
+      11.6
+     ],
+     "ry": 3.1416,
+     "col": "#b8352b"
+    },
+    {
+     "p": [
+      -3.6,
+      0,
+      11.6
+     ],
+     "ry": 3.1416,
+     "col": "#2f5f9a"
+    },
+    {
+     "p": [
+      -16,
+      0,
+      11.6
+     ],
+     "ry": 3.1416,
+     "col": "#c9c2b0"
+    },
+    {
+     "p": [
+      14,
+      0,
+      11.6
+     ],
+     "ry": 3.1416,
+     "col": "#7a4a8a"
+    },
+    {
+     "p": [
+      -6,
+      0,
+      16.6
+     ],
+     "ry": 0,
+     "col": "#d4a43a"
+    },
+    {
+     "p": [
+      9,
+      0,
+      16.6
+     ],
+     "ry": 0,
+     "col": "#4a7a4a"
+    }
+   ],
+   "meters": [
+    {
+     "p": [
+      4.8,
+      0,
+      8.6
+     ],
+     "flag": 0
+    }
+   ],
+   "things": {
+    "placards": [
+     {
+      "p": [
+       -4.4,
+       1.55,
+       7.4
+      ],
+      "text": "NO PARKING",
+      "tilt": 0
+     }
+    ],
+    "ticket": {
+     "p": [
+      -3.6,
+      1.2,
+      10.7
+     ],
+     "s": 4
+    }
+   },
+   "cast": [
+    {
+     "who": "woman",
+     "at": [
+      5.25,
+      7.9
+     ],
+     "acts": [
+      [
+       0,
+       "shrug",
+       "surprised"
+      ],
+      [
+       80,
+       "idle",
+       "worried"
+      ]
+     ],
+     "gaze": "cam"
+    },
+    {
+     "who": "cop",
+     "at": [
+      3.3,
+      7.9
+     ],
+     "expr": "smug"
+    }
+   ],
+   "camera": [
+    {
+     "at": "start",
+     "sub": "woman",
+     "size": "MCU",
+     "az": 172,
+     "el": 4,
+     "fov": 38,
+     "why": "reaction"
+    },
+    {
+     "at": "wrong",
+     "sub": "woman",
+     "size": "CU",
+     "az": 165,
+     "el": 2,
+     "fov": 36,
+     "why": "emphasis"
+    }
+   ],
+   "holds": [],
+   "sfx": []
+  }
+ },
+ "kicks": [
+  {
+   "beat": "kick",
+   "word": "kicked",
+   "a": 1.0,
+   "z": 0.03
+  }
+ ],
+ "scenery": [
+  {
+   "kind": "tree",
+   "p": [
+    -11,
+    8.45
+   ],
+   "h": 6.5
+  },
+  {
+   "kind": "tree",
+   "p": [
+    10,
+    8.45
+   ],
+   "h": 7.2
+  },
+  {
+   "kind": "tree",
+   "p": [
+    -24,
+    19.4
+   ],
+   "h": 8
+  },
+  {
+   "kind": "tree",
+   "p": [
+    -12,
+    19.4
+   ],
+   "h": 9
+  },
+  {
+   "kind": "tree",
+   "p": [
+    0,
+    19.4
+   ],
+   "h": 7.5
+  },
+  {
+   "kind": "tree",
+   "p": [
+    12,
+    19.4
+   ],
+   "h": 8.5
+  },
+  {
+   "kind": "tree",
+   "p": [
+    24,
+    19.4
+   ],
+   "h": 7
+  },
+  {
+   "kind": "bench",
+   "p": [
+    4,
+    19.1
+   ],
+   "ry": 3.1416
+  },
+  {
+   "kind": "tlight",
+   "p": [
+    22,
+    18.1
+   ],
+   "ry": 0
+  },
+  {
+   "kind": "tlight",
+   "p": [
+    22,
+    18.1
+   ],
+   "ry": 3.1416
+  }
+ ],
+ "extras": [
+  {
+   "who": "man",
+   "route": [
+    [
+     -26,
+     20.9
+    ],
+    [
+     26,
+     20.9
+    ]
+   ],
+   "pace": 1.1
+  },
+  {
+   "who": "grandma",
+   "route": [
+    [
+     22,
+     20.6
+    ],
+    [
+     -22,
+     20.6
+    ]
+   ],
+   "pace": 0.9
+  }
+ ],
+ "sound": {
+  "musicStop": {
+   "beat": "stranger",
+   "at": "The"
+  },
+  "sfx": [
+   {
+    "beat": "meter",
+    "at": "start",
+    "kind": "coin"
+   },
+   {
+    "beat": "feed",
+    "at": "again",
+    "kind": "coin"
+   },
+   {
+    "beat": "feed",
+    "at": "Five",
+    "kind": "coin"
+   },
+   {
+    "beat": "feed",
+    "at": "Expired",
+    "kind": "ting"
+   },
+   {
+    "beat": "kick",
+    "at": "kicked",
+    "kind": "thunk"
+   },
+   {
+    "beat": "kick",
+    "at": "cop",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "ticket",
+    "at": "wrote",
+    "kind": "scribble"
+   },
+   {
+    "beat": "ticket",
+    "at": "ticket",
+    "kind": "scribble"
+   },
+   {
+    "beat": "ticket",
+    "at": "shrugged",
+    "kind": "whoosh"
+   },
+   {
+    "beat": "sign",
+    "at": "sign",
+    "kind": "ting"
+   },
+   {
+    "beat": "stranger",
+    "at": "red",
+    "kind": "sting"
+   },
+   {
+    "beat": "hers",
+    "at": "Hers",
+    "kind": "ting"
+   },
+   {
+    "beat": "feed",
+    "at": "start",
+    "kind": "car"
+   }
+  ]
+ },
+ "waivers": [
+  {
+   "key": "feed_10",
+   "kind": "FGBLOCK",
+   "why": "a background extra walking the far sidewalk (about 15 m away, soft by depth of field) crosses behind the meter close-up for one frame; the subject stays readable before and after"
+  }
+ ]
+}

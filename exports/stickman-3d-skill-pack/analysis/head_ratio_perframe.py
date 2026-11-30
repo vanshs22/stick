@@ -1,0 +1,20 @@
+import cv2,sys,glob,json,numpy as np
+U='/root/.claude/uploads/5e1c497f-ebbe-506a-a6e6-8c7f1a7c9297/'
+src=sys.argv[1]; v=glob.glob(U+src+'*.mp4')[0] if len(src)==8 else src
+c=cv2.VideoCapture(v); out=[]; i=0
+while True:
+    ok,f=c.read()
+    if not ok: break
+    s=cv2.resize(f,(216,384)); hsv=cv2.cvtColor(s,cv2.COLOR_BGR2HSV)
+    m=((hsv[...,1]<70)&(hsv[...,2]>165)).astype(np.uint8)*255
+    m=cv2.morphologyEx(m,cv2.MORPH_OPEN,np.ones((5,5),np.uint8))
+    cs,_=cv2.findContours(m,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE); best=0;cy=-1
+    for k in cs:
+        a=cv2.contourArea(k)
+        if a<80: continue
+        p=cv2.arcLength(k,True); circ=4*np.pi*a/(p*p+1e-6); x,y,w,h=cv2.boundingRect(k)
+        if circ>0.6 and 0.7<w/h<1.35 and a>best: best=a; d=(w+h)/2; cy=y+h/2
+    out.append((best and d/216, cy/384 if best else -1))
+json.dump(out,open('/tmp/an/pf/head_'+(src if len(src)==8 else 'ours')+'.json','w'))
+a=np.array([o[0] for o in out]); n=len(a)
+print(src[-12:], n,'frames  no-head %.0f%%  small<.12 %.0f%%  med .12-.3 %.0f%%  big .3-.5 %.0f%%  huge>.5 %.0f%%  median(with head) %.2f'%(100*np.mean(a==0),100*np.mean((a>0)&(a<.12)),100*np.mean((a>=.12)&(a<.3)),100*np.mean((a>=.3)&(a<.5)),100*np.mean(a>=.5),np.median(a[a>0])))

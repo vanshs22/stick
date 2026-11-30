@@ -1,0 +1,8 @@
+[meter] Rosa fed the meter. It still said expired.
+[feed] She fed it again. And again. Five coins. Expired.
+[kick] She kicked it. A cop appeared.
+[ticket] He wrote a ticket. She begged. He shrugged.
+[sign] You see, the meter was fine. The sign said no parking.
+[stranger] The red car was not hers.
+[hers] Hers was the blue one, behind the sign.
+[cta] Ever paid for the wrong thing? Comment it.

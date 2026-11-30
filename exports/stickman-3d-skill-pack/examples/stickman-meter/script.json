@@ -1,0 +1,103 @@
+{
+ "title": "The Meter",
+ "language": "en",
+ "voice": "am_michael",
+ "lines": [
+  {
+   "id": "L01",
+   "text": "Rosa fed the meter. It still said expired.",
+   "beat": "hook",
+   "emotion": "neutral",
+   "emphasis": [],
+   "visual_hint": "",
+   "stage": {},
+   "delivery": {
+    "pause_after": 0.4
+   }
+  },
+  {
+   "id": "L02",
+   "text": "She fed it again. And again. Five coins. Expired.",
+   "beat": "step",
+   "emotion": "neutral",
+   "emphasis": [],
+   "visual_hint": "",
+   "stage": {},
+   "delivery": {
+    "pause_after": 0.4
+   }
+  },
+  {
+   "id": "L03",
+   "text": "She kicked it. A cop appeared.",
+   "beat": "step",
+   "emotion": "neutral",
+   "emphasis": [],
+   "visual_hint": "",
+   "stage": {},
+   "delivery": {
+    "pause_after": 0.4
+   }
+  },
+  {
+   "id": "L04",
+   "text": "He wrote a ticket. She begged. He shrugged.",
+   "beat": "step",
+   "emotion": "neutral",
+   "emphasis": [],
+   "visual_hint": "",
+   "stage": {},
+   "delivery": {
+    "pause_after": 0.4
+   }
+  },
+  {
+   "id": "L05",
+   "text": "You see, the meter was fine. The sign said no parking.",
+   "beat": "mechanism",
+   "emotion": "neutral",
+   "emphasis": [],
+   "visual_hint": "",
+   "stage": {},
+   "delivery": {
+    "pause_after": 0.4
+   }
+  },
+  {
+   "id": "L06",
+   "text": "The red car was not hers.",
+   "beat": "mechanism",
+   "emotion": "neutral",
+   "emphasis": [],
+   "visual_hint": "",
+   "stage": {},
+   "delivery": {
+    "pause_after": 0.4
+   }
+  },
+  {
+   "id": "L07",
+   "text": "Hers was the blue one, behind the sign.",
+   "beat": "twist",
+   "emotion": "neutral",
+   "emphasis": [],
+   "visual_hint": "",
+   "stage": {},
+   "delivery": {
+    "pause_after": 0.4
+   }
+  },
+  {
+   "id": "L08",
+   "text": "Ever paid for the wrong thing? Comment it.",
+   "beat": "cta",
+   "emotion": "neutral",
+   "emphasis": [],
+   "visual_hint": "",
+   "stage": {},
+   "delivery": {
+    "pause_after": 0.4
+   }
+  }
+ ]
+}
