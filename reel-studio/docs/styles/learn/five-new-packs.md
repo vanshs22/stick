@@ -34,8 +34,8 @@ Remotion kits: paper textures + grain, `CutOut` with white border and shadow, `T
 Locked motion numbers (glide 0.5-0.9 s ease (0.65,0,0.35,1), push 3-7 % per beat, print drop spring {15,140,0.9}), bans (hard cuts, captions, music beds, cartoon people), nation colour map, per-chapter continuous desk world. Calm documentary cadence.
 
 ## 5. What this changes for us (done in this round)
-1. New cadence profiles in `skills/camera-grammar/profiles.json`: world-story-3d, realistic-3d-story, paper-collage-explainer, archival-dossier, stickman-world-story (our measured kit numbers).
-2. New style packs: `world-story-blocky`, `zack-realistic-3d`, `vox-paper-collage`, `archival-dossier`.
+1. New cadence profiles in `skills/camera-grammar/profiles.json`: world-story-3d (Roblox merged), realistic-3d-story (Zack), stickman-world-story (our measured kit numbers).
+2. Two style packs only (as asked): `zack-realistic-3d` and `world-story-blocky` (ALL the Roblox sources merged into one style). The Vox collage and Dossier files were in the same Drive folder but are not Roblox: their notes stay above for reference only, no pack was made.
 3. **Budgets are per style, not global.** Rick's-Clips stickman: place/prop/car/POV >= 40 % of the film, character close-ups <= 12 %. Zack realistic: face close-ups are the content (>= 45 %) but need a macro insert every 3-4 shots. Roblox world story: shots 0.9-3 s, close and tight hook. `kit_scaffold.mjs` reads `meta.style` from the beat sheet and applies the matching budget.
 4. The framing model and move constants of the town engine are the reference for any beat-driven camera we write (punch, shout, kick, slap, whip); `skills/camera-grammar` links here.
 5. Honest limits: no Blender here (Zack pack cannot be rendered); the blocky engine is a separate three.js renderer; our kit engine keeps flat character cards, 2-bone arms and low-poly scenery.

@@ -107,7 +107,7 @@ Fixed character bank (20) and sets (grocery interior and front, downtown street 
 - Review rule: contact moments (coin, pen, tear, tuck, kick, crank) are viewed at EVERY frame (30 fps); everything else at 10 fps.
 
 ## Styles and budgets (five new reference packs, `docs/styles/learn/five-new-packs.md`)
-- Pick the cadence first (`skills/camera-grammar/profiles.json`): `stickman-world-story` (this kit), `world-story-3d` (Roblox "In this world", 0.9-3 s shots, close tight hook), `realistic-3d-story` (Zack: faces are the content, one eased dolly per shot, no pan), `paper-collage-explainer`, `archival-dossier`. Packs: `world-story-blocky`, `zack-realistic-3d`, `vox-paper-collage`, `archival-dossier`.
+- Pick the cadence first (`skills/camera-grammar/profiles.json`): `stickman-world-story` (this kit), `world-story-3d` (Roblox "In this world", 0.9-3 s shots, close tight hook), `realistic-3d-story` (Zack: faces are the content, one eased dolly per shot, no pan). Packs: `world-story-blocky` (all Roblox sources merged) and `zack-realistic-3d`.
 - Shot-size budgets are PER STYLE: set `meta.style` in `beats.json`; the scaffold lint applies the matching budget. Stickman default: character close-ups <= 12 % of the film, place/prop/wide >= 40 %.
 - After every render run `python3 tools/qa_head_ratio.py out.mp4`: references have no character head in 45-56 % of frames and a head wider than 30 % of the frame in only 2-4 %. First-meters round 3 had 18 % no-head and 18 % big heads: that is the "too much zoom on characters" defect.
 - Never aim a camera key at a prop that a motion moves (it frames the old spot); a kick needs an MS-or-wider key; the first key of every beat establishes the place (wide, high or street-side lens; CAMZ needs a wide fov on the shop side).

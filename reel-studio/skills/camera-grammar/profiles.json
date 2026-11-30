@@ -140,43 +140,6 @@
    "handheld shake except on an impact"
   ]
  },
- "paper-collage-explainer": {
-  "use": "Vox-style paper collage explainers (cut-outs, tape, graph paper, grain)",
-  "aspect": "9:16",
-  "shot_len": [
-   2,
-   9
-  ],
-  "events_per_min": [
-   8,
-   20
-  ],
-  "max_hold": 5,
-  "motion": "slow camera drift on warm paper; every sentence gets a visual idea (cut-out, self-drawing diagram, map, tally, highlighted document line); headlines slam in on their word with a highlighter swipe",
-  "forbid": [
-   "flat full-screen photo without the cut-out treatment"
-  ]
- },
- "archival-dossier": {
-  "use": "vintage dossier documentaries: one continuous desk world per chapter",
-  "aspect": "9:16",
-  "shot_len": [
-   2,
-   8
-  ],
-  "events_per_min": [
-   8,
-   18
-  ],
-  "max_hold": 6,
-  "motion": "glide 0.5-0.9 s ease (0.65,0,0.35,1), push 3-7 % per beat, print drop spring {damping 15, stiffness 140, mass 0.9}; prints shrink aside before the next lands",
-  "forbid": [
-   "hard-cut slideshow",
-   "captions or subtitles",
-   "music beds",
-   "cartoon people"
-  ]
- },
  "stickman-world-story": {
   "use": "2D stickman cards in a stylised 3D world (our kit engine, Rick's Clips style: Coasters, Crash, Railroads, Grave Bell)",
   "aspect": "9:16",
