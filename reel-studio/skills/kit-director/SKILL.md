@@ -5,6 +5,24 @@ description: Make a high-quality 3D-world animated story short (2D toon characte
 # kit-director: a story as a kit video, gated by code, rendered on the GPU
 Why this path: the kit engine rendered untouched is far closer to the references (shaded ball faces, thick limbs, lit clothes, rich sets, real shadows, golden light) than our own three.js stage. Our director writes story, voice and QA; the kit renders. Details and lessons: `docs/styles/kit/KIT-ENGINE.md`. The kit itself (the user's shared Drive zip) is NOT part of this repo; its licence is unstated, so never commit or publish its files.
 
+## What each source contributes (A + D + C + the Drive cartoon-audio-short skill + ours)
+| source | what we use | what we corrected |
+|---|---|---|
+| A animated-shorts-kit | the engine: rig, sets, camera take API, gates, timeline tool | its gates know nothing of awnings, held props, verbs, scale |
+| D mromidev/claude-animated-shorts | numbers: DOF per size, grade, kicks, creep, glides, ink rules | its code is not ported |
+| C cartoon-shorts-kit | measuring scripts, detail rules (12-20 objects), one set per location | |
+| Drive cartoon-audio-short (+ Master Playbook v2) | per-shot PLAN table, reactions 0-3 frames before the word, illustrate every sentence literally, props carry jokes, size ladder, light per beat, twist sting, music 50 % of voice, characters never freeze, a visual change every 2-4 s | |
+| ours | beat sheet + scaffold, IK holds, verb grammar, motive/axis lint, scenery + scale table, sound, checks (slide walkview camz holds), Kaggle runner | |
+
+## Logic by construction (v14)
+- HOLDS: a prop in a hand is a `holds` entry (`who, prop, side, at[dx,dy,dz] from the owner's feet, t0..t1`). The stage gives the hand a WORLD target (`PersonP.hands`, our `applyHands` IK in the rig patch); the prop mesh is drawn at the same point; `check_holds.ts` fails when the hand is more than 7.5 cm from it. Reach is about 0.4 m from the shoulder: keep targets near the body. Writing = pad in one hand (`prop: pad`) + pen in the other with a small `wander`.
+- VERBS (`tools/lib/kit_verbs.json`): a line that says fed/kicked/wrote/begged/shrugged/pointed/waved/cheered/paid needs the matching act or hold in that beat (questions to the viewer are exempt). The rig has a `kick` act (our patch).
+- MOTIVE: every camera key has `why` (hook, establish, reveal, emphasis, reaction, follow, pov, transition, geography). High angle only for establish/geography/follow/reveal, low angle only for reveal/emphasis/hook/reaction, a reveal frames an object, a reaction is MS or closer, two-person beats stay on one side of the action axis (warn), a NEW SUBJECT is a hard cut (own take) on its word, the same subject glides.
+- SCENERY with real scale (`tools/lib/world_scale.json`): trees 5-12 m in sidewalk pits at least 6 m apart, benches, traffic lights, extra cars in the near and far lanes (long axis along x: `ry` 0 or PI; a driving car is `ry` 0), background people on the far sidewalk (`extras`, bg: exempt from the walk-view gate), all validated against the table.
+- SOUND (`sheet.sound`): music at -6 dB of the voice (gated RMS), SFX on words (coin, thunk, scribble, whoosh, ting, car, sting), music stops before the twist and a sting hits; mixed into `public/<id>/voice.wav`, the dry voice untouched.
+- PLAN.md is generated from the sheet (beat, line, set, camera motive/size/angle, cast acts, holds, sfx).
+- The FULL look (what the GPU renders) swaps `engine/chars_full` in for `engine/chars`: patch BOTH (the patch script does). Our first shading patch had no effect on renders for this reason; the dark halo on faces was a pad touching the chin, not the shading.
+
 ## Step 0 (once per kit copy): `node tools/kit_patch_look.mjs <kitDir>`
 Adds OUR form-shading pass to every character card: key light upper left, cool shadow on the right, neck and belly shadow, soft cloth folds, rim light, sphere shading on heads (references: clothes carry fold shadows, heads read as spheres). Idempotent; inserts only our lines (kit files are never committed).
 
