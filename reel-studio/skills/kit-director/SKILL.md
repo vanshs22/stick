@@ -73,7 +73,7 @@ Beat-sheet features: `cars[].drive` (a car crossing the street for parallax), `p
 6. SET COLLIDERS: every set piece a person or the camera can touch goes into `solids.ts` (door leaves, counter, boards, barrel, crates, shelves). The kit gates only know the street.
 7. CHECKS (all must pass; copy `examples-kit/_engine_checks/*.ts` into the kit's `src/engine/check/`): `gates.ts` (LOGIC FLOOR CAMIN CAMFACE CROP OCCL FGBLOCK), `check_slide.ts` (feet match ground speed, no walking in place, no gliding), `check_walkview.ts` (no head-on walking over 1 s, no view/mirror flicker). A waiver needs a written reason in `GATE_WAIVERS`.
 8. Stills per take (start, middle, end): `REMOTION_LOOK=full VIDEO=<id> npx remotion still src/index.ts Preview out/s.png --frame=N --gl=swangle --browser-executable=<chrome-headless-shell>`; look at them BEFORE the GPU run.
-9. GPU: `node tools/kaggle_run.mjs <kitDir> --user <u> --kit <kitDir> --video <id> --look full --concurrency 4` with `KAGGLE_API_TOKEN` in the environment (two racing submissions, auto-clean). About 5 minutes for 25 s.
+9. GPU: `node tools/kaggle_run.mjs <kitDir> --user <u> --kit <kitDir> --video <id> --look full --concurrency 4` with `KAGGLE_API_TOKEN` in the environment (one submission (two with --race), auto-clean). About 5 minutes for 25 s.
 10. Eye review of the mp4: contact sheet at 1 fps plus 10 fps crops of every walk, door and cut; write the mistakes, fix the story files (not the engine), re-run from step 7.
 
 ## Two small edits we made to the kit copy (describe, do not commit the kit)

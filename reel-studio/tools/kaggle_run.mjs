@@ -26,18 +26,20 @@ let cleaned = false; const cleanOnce = () => { if (cleaned) return; cleaned = tr
 for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(sig, () => { say(`${sig}: stopping the Kaggle session`); cleanOnce(); process.exit(130); });
 process.on('uncaughtException', (e) => { console.error(e); cleanOnce(); process.exit(1); });
 if (a.includes('--cleanup')) { cleanup(); process.exit(0); }
+// stale reel-* kernels from a run whose runner died (session resume, crash) are swept first: they would sit in the queue and hold the 2-session limit
+for (const m of (sh('kaggle', ['kernels', 'list', '--mine', '-v']).stdout || '').matchAll(/([\w-]+)\/(reel-[\w-]+)/g)) if (m[1] === user) run(['kernels', 'delete', `${m[1]}/${m[2]}`, '-y'], 'sweep stale kernel', true);
 const exists = sh('kaggle', ['datasets', 'status', `${user}/${slug}`]).status === 0;   // new version when the dataset is still there, else create
 if (exists) run(['datasets', 'version', '-p', path.join(out, 'dataset'), '-m', 'project', '--dir-mode', 'tar'], 'dataset version'); else run(['datasets', 'create', '-p', path.join(out, 'dataset'), '--dir-mode', 'tar'], 'dataset create');
 for (let i = 0; i < 60; i++) { const s = (sh('kaggle', ['datasets', 'status', `${user}/${slug}`]).stdout || '').trim(); if (/ready/i.test(s)) break; await new Promise((r) => setTimeout(r, 5000)); }   // a kernel pushed before the dataset is ready runs without it
 const cap = opt('timeout', a.includes('--probe-only') ? '600' : '2700');   // hard limit in seconds: a hung run frees its GPU session instead of sitting there for hours
 // QUEUE: the free GPU pool can be busy for minutes to an hour. Two sessions are allowed, so two submissions race (the P100 slot is only a retired alias of the T4); the first to start wins and the other is deleted. Nobody re-submits while queued (that only loses the place in line).
-const metaF = path.join(out, 'kernel/kernel-metadata.json'), meta0 = JSON.parse(fs.readFileSync(metaF, 'utf8')), maxQ = Number(opt('max-queue', 1500));
-const racers = [{ id: meta0.id, acc: opt('accelerator', 'NvidiaTeslaT4') }, ...(a.includes('--no-race') ? [] : [{ id: `${meta0.id}-b`, acc: 'NvidiaTeslaT4' }])];
+const metaF = path.join(out, 'kernel/kernel-metadata.json'), meta0 = JSON.parse(fs.readFileSync(metaF, 'utf8')), maxQ = Number(opt('max-queue', 600));   // seconds in the batch queue before giving up and cleaning (a stuck queue wastes nothing but your time)
+const racers = [{ id: meta0.id, acc: opt('accelerator', 'NvidiaTeslaT4') }, ...(a.includes('--race') ? [{ id: `${meta0.id}-b`, acc: 'NvidiaTeslaT4' }] : [])];   // ONE submission by default (two only with --race: the batch queue is Kaggle's, a second copy does not make it faster)
 for (const r of racers) { fs.writeFileSync(metaF, JSON.stringify({ ...meta0, id: r.id, title: r.id === meta0.id ? meta0.title : `${meta0.title} b` }, null, 1)); run(['kernels', 'push', '-p', path.join(out, 'kernel'), '--accelerator', r.acc, '-t', cap], 'kernel push', r !== racers[0]); }
 let started = false;
 for (let t = 0; t < maxQ && !started; t += 5) {
   for (const r of racers) { const s = (sh('kaggle', ['kernels', 'status', r.id]).stdout || ''); if (/running|complete/i.test(s)) { started = true; kid = r.id; say(`${new Date().toISOString().slice(11, 19)} started on ${r.acc} (${r.id})`); break; } }
-  if (!started) await new Promise((r) => setTimeout(r, 5000));
+  if (!started) { if (t > 0 && t % 60 === 0) say(`${new Date().toISOString().slice(11, 19)} still QUEUED after ${t} s (Kaggle batch GPU queue; gives up and cleans at ${maxQ} s)`); await new Promise((r) => setTimeout(r, 5000)); }
 }
 if (started) for (const r of racers) if (r.id !== kid) run(['kernels', 'delete', r.id, '-y'], 'delete the losing racer', true);
 if (!started) { console.error('the GPU queue never released a job: try again later or lower --queue-wait'); cleanOnce(); process.exit(1); }
