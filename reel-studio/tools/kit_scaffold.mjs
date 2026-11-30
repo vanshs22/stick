@@ -85,6 +85,11 @@ ${sw}  }
 }
 `;
 fs.writeFileSync(path.join(V, 'stage.ts'), stage);
+// 1b. KEY DURATIONS from the real word times: a move needs time to arrive and hold (a 0.8 s key never settled: the sign CU was a blur of the car next to it)
+{ const t = fs.readFileSync(path.join(V, 'timeline.ts'), 'utf8'), WORDS = JSON.parse(t.match(/export const WORDS: [^=]*= (\[.*\]);/)[1]), SR = JSON.parse(t.match(/export const SHOT_REAL: [^=]*= (\{.*\});/)[1]), nm = (x) => x.toLowerCase().replace(/[^a-z0-9']/g, ''), order = Object.keys(SR), end = (n) => { const i = order.indexOf(n); return i + 1 < order.length ? SR[order[i + 1]] : WORDS[WORDS.length - 1][2]; }, short = [];
+  for (const n of names) { const ks = sheet.beats[n].camera || [], ts = ks.map((c) => { if (c.at === 'start' || c.at == null) return SR[n]; const w = WORDS.find((q) => q[1] >= SR[n] - 0.01 && nm(q[0]) === nm(c.at)); return w ? w[1] : null; });
+    ts.forEach((a, i) => { const b = i + 1 < ts.length ? ts[i + 1] : end(n); if (a != null && b != null && b - a < 1.0) short.push(`beat ${n} key ${i + 1} (${ks[i].sub}) holds ${(b - a).toFixed(2)} s < 1.0 s: move the key earlier, drop it, or merge`); }); }
+  for (const m of short) console.log('LINT FAIL', m); if (short.length) process.exit(1); }
 // 3. takes.ts
 let tk = '';
 for (const n of names) {

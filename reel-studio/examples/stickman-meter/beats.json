@@ -177,7 +177,7 @@
      "fov": 38
     },
     {
-     "at": "expired",
+     "at": "still",
      "sub": "woman",
      "size": "MS",
      "az": 188,
@@ -661,14 +661,6 @@
      "opts": {
       "move": "dolly"
      }
-    },
-    {
-     "at": "parking",
-     "sub": "cop",
-     "size": "MS",
-     "az": 215,
-     "el": 4,
-     "fov": 42
     }
    ]
   },
@@ -878,7 +870,7 @@
      }
     },
     {
-     "at": "sign",
+     "at": "behind",
      "sub": "prop:sign",
      "size": "CU",
      "az": 170,
@@ -983,7 +975,7 @@
      "fov": 38
     },
     {
-     "at": "Comment",
+     "at": "wrong",
      "sub": "woman",
      "size": "CU",
      "az": 198,
