@@ -509,7 +509,7 @@
       ],
       [
        18,
-       "bounce",
+       "kick",
        "angry"
       ],
       [
@@ -1565,5 +1565,12 @@
     "kind": "car"
    }
   ]
- }
+ },
+ "waivers": [
+  {
+   "key": "feed_10",
+   "kind": "FGBLOCK",
+   "why": "a background extra walking the far sidewalk (about 15 m away, soft by depth of field) crosses behind the meter close-up for one frame; the subject stays readable before and after"
+  }
+ ]
 }

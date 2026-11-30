@@ -71,4 +71,8 @@ function applyHands(p: Pose, c: PersonP, view: View, dir: number, cam: THREE.Vec
   fs.writeFileSync(rf, r); console.log('patched rig.tsx: applyHands + PersonP.hands');
 }
 
+// ---- rig.tsx: KICK act (separate, idempotent) ----
+{ let r2 = fs.readFileSync(rf, 'utf8'); if (!r2.includes('kick: (c) =>')) {
+  r2 = r2.replace("| 'wink' | 'lookSide'", "| 'kick' | 'wink' | 'lookSide'").replace("const ACTS: Record<ActName, (c: Ctx) => Pose> = {", "const ACTS: Record<ActName, (c: Ctx) => Pose> = {\n  /** OUR PASS: a real kick: wind-up, one leg swings through (side view: thigh forward, front view: foot lifted), body leans back, settle */\n  kick: (c) => { const p = idle(c), u = Math.min(1, c.lf / 20), sw = Math.sin(Math.PI * Math.min(1, u * 1.15)) , wind = Math.sin(Math.PI * Math.min(1, u * 2)) * (u < 0.5 ? -0.25 : 0);\n    if (c.view === 'side') { p.lR = [1.15 * sw + wind, -0.25 * sw, 0, 0]; p.lL = [0.03, 0, 0, 0]; p.lean = -0.08 * sw; } else { p.lR = [0.035, 0, 0, 0.95 * sw]; p.tilt = -0.06 * sw; }\n    p.aL = blendArm(p.aL, armIK(0.22, 0.3, 1), 0.7 * sw); p.aR = blendArm(p.aR, armIK(-0.22, 0.3, 1), 0.7 * sw); return p; },",1);
+  if (!r2.includes('kick: (c) =>')) { console.error('rig.tsx: ACTS not found'); process.exit(1); } fs.writeFileSync(rf, r2); console.log('patched rig.tsx: kick act'); } else console.log('kick act already patched'); }
 }

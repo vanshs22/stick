@@ -120,10 +120,13 @@ for (const n of names) {
   const b = sheet.beats[n], keys = (b.camera || []).map((c, i) => {
     const sub = Array.isArray(c.sub) ? (c.sub.length === 1 ? `'${c.sub[0]}'` : JSON.stringify(c.sub)) : `'${c.sub}'`, at = c.at === 'start' || c.at == null ? `R.${n}` : `T('${n}', '${c.at}')`;
     const kd = Math.max(1.2, (BEATSECS[n] || 3) / Math.max(1, (b.camera || []).length)), auto = +Math.min(1.22, Math.max(1.05, 1 + 0.045 * kd)).toFixed(3);   // reference creep: 0.15 %/frame at least, so a 2 s hold needs about 1.09
-    const o = { ...(c.opts || {}) }; o.push = Math.max(o.push ?? 0, auto); if (o.arc === undefined && !o.move) { const kd2 = Math.max(1.5, kd); o.arc = +((c.az ?? 15) >= 90 ? 1 : -1) * Math.min(14, 4 + 3 * kd2) * ((i + n.length) % 2 ? 1 : -1); }   // translation, not only zoom: the references orbit/drift the camera (push alone reads as a still) const cutKey = o.cut; delete o.cut; if (i && !o.move && !cutKey) { o.move = 'dolly'; o.dur = o.dur ?? 0.8; o.lead = o.lead ?? 0.3; }
+    const o = { ...(c.opts || {}) }; o.push = Math.max(o.push ?? 0, auto); if (o.arc === undefined && !o.move) { const kd2 = Math.max(1.5, kd); o.arc = +((c.az ?? 15) >= 90 ? 1 : -1) * Math.min(14, 4 + 3 * kd2) * ((i + n.length) % 2 ? 1 : -1); }   // translation, not only zoom: the references orbit/drift the camera (push alone reads as a still) const cutKey = o.cut; delete o.cut; const same = i > 0 && JSON.stringify(c.sub) === JSON.stringify(b.camera[i - 1].sub);   // a new subject is a CUT on the word (a dolly would drift past scenery); the same subject glides
+    const cutKey = o.cut; delete o.cut; const same = i > 0 && JSON.stringify(c.sub) === JSON.stringify(b.camera[i - 1].sub);   // a new subject is a CUT on the word (a dolly drifts past scenery); the same subject glides
+    if (i && !o.move && !cutKey && same) { o.move = 'dolly'; o.dur = o.dur ?? 0.8; o.lead = o.lead ?? 0.3; }
     return `    K(${at}, ${sub}, '${c.size}', ${c.az ?? 15}, ${c.el ?? 6}, ${c.fov ?? 40}, ${JSON.stringify(o).replace(/"([a-z0-9]+)":/gi, '$1:').replace(/"/g, "'")})`;
   });
-  tk += `  {name: '${n}', why: ${JSON.stringify(b.why || n)}, keys: [\n${keys.join(',\n')}]},\n`;
+  const grp = []; (b.camera || []).forEach((c, i) => { if (i === 0 || JSON.stringify(c.sub) !== JSON.stringify(b.camera[i - 1].sub)) grp.push([]); grp[grp.length - 1].push(keys[i]); });   // a NEW SUBJECT is a hard cut on its word (its own take); the same subject glides inside one take
+  grp.forEach((g, gi) => { tk += `  {name: '${gi ? n + '_' + gi : n}', why: ${JSON.stringify(b.why || n)}, keys: [\n${g.join(',\n')}]},\n`; });
 }
 const props = Object.entries(sheet.props || {}).map(([k, v]) => `${k}: ${JSON.stringify(v)}`).join(', ');
 const kicks = (sheet.kicks || []).map((k) => `{t: T('${k.beat}', '${k.word}'), a: ${k.a ?? 1}, z: ${k.z ?? 0.03}}`).join(', ');
@@ -139,7 +142,7 @@ export const WHIPS: Whip[] = [];
 export const FLASHES: Flash[] = [];
 `);
 // 4. solids (street + the grocery set, so people and cameras cannot pass through the shop door leaves, counter, boards) and look
-const gp = fs.readFileSync(path.join(TK, 'examples-kit/lastloaf/solids.ts'), 'utf8'); fs.writeFileSync(path.join(V, 'solids.ts'), gp);
+const gp = fs.readFileSync(path.join(TK, 'examples-kit/lastloaf/solids.ts'), 'utf8'); fs.writeFileSync(path.join(V, 'solids.ts'), gp.replace(/(export const GATE_WAIVERS[^=]*= \[)/, `$1\n${(sheet.waivers || []).map((w) => '  ' + JSON.stringify(w) + ',').join('\n')}`));   // waivers need a written reason (sheet.waivers: [{key, kind, why}])
 const lk = fs.readFileSync(path.join(V, 'look.ts'), 'utf8').replace(/export const TOD: \[number, Tod\]\[\] = \[\[0, '[a-z]+'\]\];/, `export const TOD: [number, Tod][] = [[0, '${sheet.tod || 'golden'}']];`); fs.writeFileSync(path.join(V, 'look.ts'), lk);
 // 5. set.tsx: voice + cars + meters
 let st = fs.readFileSync(path.join(V, 'set.tsx'), 'utf8').replace(/voice: null/, `voice: '${id}/voice.wav'`).replace("({d, f, st, tod}) =>", "({d, f, st, tod, cam}) =>").replace("import {Car} from '../../engine/kits/downtown/street';", "import {Car, ThingsView} from '../../engine/kits/downtown/street';");
