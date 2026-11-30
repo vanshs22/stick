@@ -96,3 +96,12 @@ Beat-sheet features: `cars[].drive` (a car crossing the street for parallax), `p
 
 ## Known limits
 Fixed character bank (20) and sets (grocery interior and front, downtown street of 28 shops); the shop door is propped open; a run is a fast walk; the kit has no foreground-overlap objects.
+
+## Rules from the four-reference frame analysis (Coasters, Crash, Railroads, Grave Bell; details `docs/styles/learn/four-refs-analysis.md`)
+- 10-12 setups per 45 s, 2-4 s each; one slow reveal may run 8 s+ only while the camera travels; about 10 % pure holds (reaction/joke); every move has a motive (push = emphasis, pull = reveal, tilt = geography, travel = follow).
+- Motive vocabulary also has `macro` (insert on the mechanism: coin slot, dial, rail gap) and `crosssection`; low angles are allowed for `pov` and `macro`.
+- Every number in the script appears READABLE on a world prop (sign, newspaper, ticket, meter dial).
+- Depth stack in each shot: out-of-focus foreground, sharp mid, hazy far. Location/time jump = dissolve; same place = hard cut.
+- Colour per beat: one complementary pair, warm key + cool shade, night = cold base + warm practical lights.
+- Acting = eyes, brows, mouth, sweat/steam FX, hat as identity; a push-in scales the same card to a face fill.
+- Review rule: contact moments (coin, pen, tear, tuck, kick, crank) are viewed at EVERY frame (30 fps); everything else at 10 fps.
