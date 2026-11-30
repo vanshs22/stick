@@ -76,3 +76,14 @@ Angle rules: eye level for calm talk, low angle for power or danger (tree, car f
 7. Review rule: contact moments (coin, pen, tear, kick, crank) are reviewed at every frame at 30 fps, the rest at 10 fps.
 
 Honest limits (kit): our characters are flat cards with 2-bone arms and fist/open/point hands, no run cycle; the references' backgrounds use photoreal-stylised 3D assets (grass blades, tree with leaf cards, volumetric dust) that our scenery pack approximates with low-poly shapes. Close this gap by better scenery assets, not by camera tricks.
+
+## 7. Per-frame pass over every frame (7,418 frames, 30 fps; `tools/ref_perframe.py`)
+Every frame of the four videos: luminance, saturation, warm share, centre vs edge sharpness, frame difference, phase-correlation pan, optical-flow zoom.
+| | median zoom rate | push / pull / still frames | pan p50 | luminance | edge/centre sharpness |
+|---|---|---|---|---|---|
+| Coasters | 13 %/s | 60 / 23 / 13 % | 2.8 %w/s | 104 | 0.56 |
+| Crash | 7 | 53 / 28 / 12 | 2.3 | 111 | 0.71 |
+| Railroads | 15 | 64 / 23 / 9 | 4.1 | 117 | 0.67 |
+| Grave Bell | 10 | 52 / 32 / 11 | 3.4 | 107 | 0.55 |
+Learned: a push is SLOW and steady (7-15 % image scale per second, about 20-45 % over a 3 s setup), starts slightly fast and decelerates (start 1.3x, middle 0.8x, end about 1.1x of mean speed), and 9-13 % of frames are fully still. Edges are always softer than the centre (0.55-0.71 of the centre sharpness) = depth of field in every shot. Our old push (3 %/s) was too weak to read as a camera move; motive keys now push at 8 %/s (cap 1.35).
+Limit: this is numeric over every frame; the frames were viewed at 4 fps (every 8th frame) in strips and at 30 fps nowhere, because 7,400 full-size images do not fit a review.

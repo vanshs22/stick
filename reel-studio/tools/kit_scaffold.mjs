@@ -139,7 +139,7 @@ let tk = '';
 for (const n of names) {
   const b = sheet.beats[n], keys = (b.camera || []).map((c, i) => {
     const sub = Array.isArray(c.sub) ? (c.sub.length === 1 ? `'${c.sub[0]}'` : JSON.stringify(c.sub)) : `'${c.sub}'`, at = c.at === 'start' || c.at == null ? `R.${n}` : `T('${n}', '${c.at}')`;
-    const kd = Math.max(1.2, (BEATSECS[n] || 3) / Math.max(1, (b.camera || []).length)), PUSHY = ['emphasis', 'reveal', 'hook', 'tension'].includes(c.why), auto = PUSHY ? +Math.min(1.1, 1 + 0.03 * kd).toFixed(3) : 1.02;   // pushes only on emphasis/reveal/hook (the references push on the named object); every other hold only breathes (1.02 over the key is invisible)
+    const kd = Math.max(1.2, (BEATSECS[n] || 3) / Math.max(1, (b.camera || []).length)), PUSHY = ['emphasis', 'reveal', 'hook', 'tension'].includes(c.why), auto = PUSHY ? +Math.min(1.35, 1 + 0.08 * kd).toFixed(3) : 1.02;   // pushes only on emphasis/reveal/hook (the references push on the named object); every other hold only breathes (1.02 over the key is invisible)
     const o = { ...(c.opts || {}) }; o.push = Math.max(o.push ?? 0, auto);   // no automatic orbit: an arc exists only when the sheet asks for it and says why
     const cutKey = o.cut; delete o.cut; const same = i > 0 && JSON.stringify(c.sub) === JSON.stringify(b.camera[i - 1].sub);   // a new subject is a CUT on the word (a dolly drifts past scenery); the same subject glides
     if (i && !o.move && !cutKey && same) { o.move = 'dolly'; o.dur = o.dur ?? 0.8; o.lead = o.lead ?? 0.3; }
