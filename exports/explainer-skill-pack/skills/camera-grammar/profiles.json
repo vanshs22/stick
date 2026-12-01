@@ -1,0 +1,162 @@
+{
+ "_doc": "Cadence profiles shared by EVERY style. A style pack names one in style.json (\"cadence\"). shot_len = seconds a framing stays before the next picture (seconds); events_per_min = camera events (moves + cuts) when the style drives the camera with beats; max_hold = longest time with no camera event; aspect notes the frame the profile was measured on.",
+ "beat-short": {
+  "use": "vertical Shorts with a beat-driven 3D camera (inkbeat)",
+  "aspect": "9:16",
+  "shot_len": [
+   1.5,
+   6
+  ],
+  "events_per_min": [
+   48,
+   66
+  ],
+  "max_hold": 2.5,
+  "motion": "never still: drift 3 percent per second, a move about every second, push-through cuts",
+  "forbid": []
+ },
+ "cutaway-short": {
+  "use": "curiosity-loop Shorts with cross-section cutaways (zackd-cutaway)",
+  "aspect": "9:16",
+  "shot_len": [
+   2,
+   4
+  ],
+  "events_per_min": [
+   20,
+   36
+  ],
+  "max_hold": 4,
+  "motion": "a cut every 2-4 s (wide establishing then close detail), a punch-in zoom on each key beat, a macro push into the cutaway",
+  "forbid": [
+   "handheld shake except on an impact"
+  ]
+ },
+ "kids-song": {
+  "use": "toddler song and nursery-rhyme long-form (kidsong-3d)",
+  "aspect": "16:9",
+  "shot_len": [
+   2,
+   4
+  ],
+  "events_per_min": [
+   14,
+   30
+  ],
+  "max_hold": 5,
+  "motion": "gentle: slow pushes and slides, cuts land on the beat of the music, camera at toddler eye height",
+  "forbid": [
+   "whip pans",
+   "screen shake",
+   "flashing or strobing light",
+   "rapid zoom pulses",
+   "sharp edges"
+  ]
+ },
+ "film-cinematic": {
+  "use": "narrative or documentary long-form with motivated moves (anime-cinematic, pixar-soft, noir)",
+  "aspect": "16:9",
+  "shot_len": [
+   3,
+   8
+  ],
+  "events_per_min": [
+   8,
+   22
+  ],
+  "max_hold": 8,
+  "motion": "mostly held frames; a slow push, slide or pan only for a reason that can be said in one sentence; parallax over zoom",
+  "forbid": [
+   "decorative moves",
+   "orbits for their own sake"
+  ]
+ },
+ "longform-calm": {
+  "use": "calm explainers and talking heads, 16:9 or 9:16",
+  "aspect": "any",
+  "shot_len": [
+   3,
+   6
+  ],
+  "events_per_min": [
+   12,
+   24
+  ],
+  "max_hold": 6,
+  "motion": "classic coverage (master, medium, close, reverse), keep the 180 degree line, a slow push on about 1 shot in 3",
+  "forbid": [
+   "whips",
+   "orbits",
+   "hand-held drift",
+   "burned-in captions on long-form (ship an SRT)"
+  ]
+ },
+ "explainer-2d": {
+  "use": "2D card and diagram explainers (editorial, notebook, voxel, stickman packs)",
+  "aspect": "9:16",
+  "shot_len": [
+   1.5,
+   4
+  ],
+  "events_per_min": null,
+  "max_hold": 4,
+  "motion": "a new picture or a visible change every 1.5-3.5 s; slow push on 3D shots",
+  "forbid": []
+ },
+ "world-story-3d": {
+  "use": "Roblox-style 'In this world/town' blocky 3D story shorts (kreelux SensBlox/Xenost kit, town-story-engine, blocky-shorts)",
+  "aspect": "9:16",
+  "shot_len": [
+   0.9,
+   3.0
+  ],
+  "events_per_min": [
+   46,
+   60
+  ],
+  "max_hold": 3.0,
+  "motion": "never still: push 10-25 %, whip pan 4-6 frames with blur, crash zoom 3-4 frames on a shock word; hook starts mid-action and mid-move, 14-18 cuts in the first 15 s; one word on screen at a time",
+  "forbid": [
+   "establishing wide as the first shot",
+   "holds over 3 s",
+   "pauses over 0.6 s in the voice"
+  ]
+ },
+ "realistic-3d-story": {
+  "use": "realistic Blender story shorts (zack-3d-short: MPFB humans, Poly Haven sets)",
+  "aspect": "9:16",
+  "shot_len": [
+   1.5,
+   3.0
+  ],
+  "events_per_min": [
+   20,
+   40
+  ],
+  "max_hold": 3.0,
+  "motion": "ONE eased dolly or push-in per shot, zero sideways pan, no orbit drift, no shake; only about 1 in 7 transitions is a hard cut, the rest whip pans or zoom-throughs; DOF f/2.8 on close-ups focused on the eyes; a new framing on every beat (15 shots in 31.5 s)",
+  "forbid": [
+   "camera orbit",
+   "handheld shake except on an impact"
+  ]
+ },
+ "stickman-world-story": {
+  "use": "2D stickman cards in a stylised 3D world (our kit engine, Rick's Clips style: Coasters, Crash, Railroads, Grave Bell)",
+  "aspect": "9:16",
+  "shot_len": [
+   1.6,
+   4.0
+  ],
+  "events_per_min": [
+   18,
+   48
+  ],
+  "max_hold": 4.0,
+  "motion": "measured on 7418 frames: slow steady push 7-15 %/s (about 20-45 % per setup), starts slightly fast and decelerates, 9-13 % of frames fully still; pull-out reveals a place; camera moves from a state change, never from nowhere; no character head wider than 30 % of the frame for more than 4 % of the film; about half the frames have no character head (places, props, macro inserts, POV)",
+  "forbid": [
+   "push or orbit without a motive",
+   "close-up on every key",
+   "a hold over 4 s without a move"
+  ]
+ }
+}
