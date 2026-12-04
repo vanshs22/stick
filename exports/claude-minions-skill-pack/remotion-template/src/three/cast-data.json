@@ -1,0 +1,308 @@
+{
+ "_note": "Approximate sizes used by the Node-side cinematography checker (Stage3D measures the real bounding boxes at render time). Update when a character or prop is re-modelled.",
+ "heights": {
+  "human": 1.83,
+  "stick": 2.02,
+  "blocky": 1.8,
+  "critter": 1.3,
+  "voxel": 1.8,
+  "giftbox": 0.26,
+  "sidetable": 0.55,
+  "cube": 1.4,
+  "laptop": 0.7,
+  "trophy": 1.1,
+  "keywall": 3.0,
+  "pricestack": 1.6,
+  "neonring": 0.05,
+  "podium": 0.5,
+  "screen": 1.6,
+  "car": 1.5,
+  "bench": 0.9,
+  "hydrant": 0.75,
+  "bin": 0.9,
+  "roadsign": 2.2,
+  "plankfence": 1.2,
+  "hat3d": 0.3,
+  "stump": 0.5,
+  "shopdoor": 2.15,
+  "parcelbox": 0.4,
+  "cone": 0.65,
+  "crate": 0.9,
+  "planter": 0.8,
+  "mailbox": 1.4
+ },
+ "worlds": {
+  "home-studio": {
+   "desk": {
+    "pos": [
+     1.7,
+     0.8,
+     -2.45
+    ],
+    "height": 0.8,
+    "rotY": 0
+   },
+   "monitor": {
+    "pos": [
+     1.8,
+     0.9,
+     -2.6
+    ],
+    "height": 0.6,
+    "rotY": 0
+   },
+   "window": {
+    "pos": [
+     -1.6,
+     1.4,
+     -3.3
+    ],
+    "height": 1.7,
+    "rotY": 0
+   }
+  },
+  "block-yard": {
+   "house": {
+    "pos": [
+     1.2,
+     0,
+     -3.6
+    ],
+    "height": 3.2,
+    "rotY": 0
+   },
+   "door": {
+    "pos": [
+     1.2,
+     0.6,
+     -2.25
+    ],
+    "height": 1.2,
+    "rotY": 0
+   }
+  },
+  "workshop": {
+   "bench": {
+    "pos": [
+     0.4,
+     0.9,
+     -2.8
+    ],
+    "height": 0.8,
+    "rotY": 0
+   },
+   "pegboard": {
+    "pos": [
+     0.4,
+     2.35,
+     -3.3
+    ],
+    "height": 2.8,
+    "rotY": 0
+   }
+  },
+  "voxel-valley": {
+   "cabin": {
+    "pos": [
+     1.6,
+     0,
+     -3.0
+    ],
+    "height": 3.4,
+    "rotY": 0
+   },
+   "pond": {
+    "pos": [
+     -3.0,
+     0,
+     -1.0
+    ],
+    "height": 0.4,
+    "rotY": 0
+   },
+   "door": {
+    "pos": [
+     1.2,
+     0,
+     -3.0
+    ],
+    "height": 1.2,
+    "rotY": 0
+   }
+  },
+  "neon-stage": {
+   "stage": {
+    "pos": [
+     0,
+     0,
+     0.3
+    ],
+    "height": 1.4,
+    "rotY": 0
+   },
+   "city": {
+    "pos": [
+     0,
+     9,
+     -19
+    ],
+    "height": 18,
+    "rotY": 0
+   }
+  },
+  "country-field": {
+   "field": {
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "height": 1.9,
+    "rotY": 0
+   },
+   "oak": {
+    "pos": [
+     -7.5,
+     0,
+     -7
+    ],
+    "height": 9,
+    "rotY": 0
+   },
+   "barn": {
+    "pos": [
+     -26,
+     0,
+     -34
+    ],
+    "height": 5,
+    "rotY": 0
+   },
+   "windmill": {
+    "pos": [
+     30,
+     0,
+     -42
+    ],
+    "height": 13,
+    "rotY": 0
+   },
+   "horizon": {
+    "pos": [
+     0,
+     4,
+     -90
+    ],
+    "height": 20,
+    "rotY": 0
+   }
+  },
+  "city-street": {
+   "street": {
+    "pos": [
+     0,
+     0,
+     -10
+    ],
+    "height": 2,
+    "rotY": 0
+   },
+   "skyline": {
+    "pos": [
+     0,
+     12,
+     -60
+    ],
+    "height": 30,
+    "rotY": 0
+   },
+   "crosswalk": {
+    "pos": [
+     0,
+     0,
+     -8
+    ],
+    "height": 2,
+    "rotY": 0
+   },
+   "horizon": {
+    "pos": [
+     0,
+     4,
+     -120
+    ],
+    "height": 20,
+    "rotY": 0
+   }
+  }
+ },
+ "radii": {
+  "human": 0.25,
+  "stick": 0.22,
+  "blocky": 0.3,
+  "critter": 0.22,
+  "voxel": 0.3,
+  "cube": 0.4
+ },
+ "footprints": {
+  "giftbox": [
+   0.3,
+   0.3
+  ],
+  "sidetable": [
+   0.6,
+   0.6
+  ],
+  "laptop": [
+   0.4,
+   0.3
+  ],
+  "trophy": [
+   0.4,
+   0.4
+  ],
+  "keywall": [
+   2.5,
+   0.4
+  ],
+  "pricestack": [
+   0.7,
+   0.7
+  ],
+  "podium": [
+   1.0,
+   1.0
+  ],
+  "screen": [
+   1.6,
+   0.2
+  ],
+  "neonring": null
+ },
+ "world_footprints": {
+  "desk": [
+   1.4,
+   0.7
+  ],
+  "monitor": [
+   0.5,
+   0.2
+  ],
+  "house": [
+   3.0,
+   2.5
+  ],
+  "cabin": [
+   3.0,
+   3.0
+  ],
+  "bench": [
+   1.6,
+   0.7
+  ],
+  "pegboard": [
+   2.0,
+   0.1
+  ]
+ }
+}

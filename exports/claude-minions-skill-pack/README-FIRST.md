@@ -1,0 +1,2 @@
+# Claude-minions skill pack
+Skill: `skills/claude-minions/SKILL.md` (variant A neon-stage cubies = ready in the engine; variant B low-poly mascot + person = reference frames in `docs/variantB-*.jpg`, engine pieces still to build, listed in section 7 of the skill). Everything the skill points to is in this folder (3D engine in `remotion-template/`, overlay brain, storyboard/critic tools, style pack, examples, audio and camera docs). No videos, no credentials. Setup: `cd remotion-template && npm install`; Node 20+, Python 3 (numpy, opencv), ffmpeg.
